@@ -1,0 +1,40 @@
+.hero .hero-title,
+.hero .hero-copy {
+  animation: none;
+}
+
+.hero-word-window,
+.hero .hero-title-word,
+.hero-caption-line {
+  display: inline-block;
+}
+
+.hero-word-window {
+  /* The accent, italic overhang and baseline survive the final crop. */
+  clip-path: inset(-0.3em -0.17em -0.1em -0.15em);
+}
+
+.hero .hero-title-word {
+  transform-origin: 12% 92%;
+}
+
+.hero .hero-word-de {
+  transform-origin: 22% 95%;
+}
+
+.hero .hero-address .fine-rule {
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word-window {
+    clip-path: none;
+  }
+
+  .hero .hero-title-word,
+  .hero .hero-caption-line,
+  .hero .hero-address .fine-rule {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

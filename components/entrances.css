@@ -1,0 +1,16 @@
+/* Motion adds these attributes only while an element is entering the viewport. */
+[data-section-entrance="heading"] {
+  transform-origin: left bottom;
+}
+
+[data-section-entrance="rule"] {
+  transform-origin: left center;
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  [data-section-entrance] {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

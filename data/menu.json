@@ -1,0 +1,678 @@
+[
+  {
+    "name": "Бургундские улитки",
+    "category": "Закуски",
+    "grams": null,
+    "price": 26,
+    "source": "https://t.me/CafeDeParis_by/800?single",
+    "priceContext": "Опубликованная цена",
+    "portion": "6 шт."
+  },
+  {
+    "name": "Паштет из фуа-гра с карамелизованным луком и бриошью",
+    "category": "Закуски",
+    "grams": 150,
+    "price": 48.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/c4b022e45b4c"
+  },
+  {
+    "name": "Брускетта с бурратой и анчоусами",
+    "category": "Закуски",
+    "grams": 385,
+    "price": 64.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/d06838220f7c"
+  },
+  {
+    "name": "Вителло тоннато",
+    "category": "Закуски",
+    "grams": 195,
+    "price": 54.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/20e1281490d9"
+  },
+  {
+    "name": "Авокадо с тартаром из лосося",
+    "category": "Закуски",
+    "grams": 225,
+    "price": 52.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/51d39f35fa93"
+  },
+  {
+    "name": "Сырная тарелка",
+    "category": "Закуски",
+    "grams": 510,
+    "price": 84.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/68baf7d642ae"
+  },
+  {
+    "name": "Салат с креветками, авокадо и рукколой",
+    "category": "Салаты",
+    "grams": 245,
+    "price": 50.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/aa2cfdc46381"
+  },
+  {
+    "name": "Теплый салат с говядиной и обжаренными овощами",
+    "category": "Салаты",
+    "grams": 220,
+    "price": 54.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/75c71731bd80"
+  },
+  {
+    "name": "Салат с маринованным лососем и авокадо",
+    "category": "Салаты",
+    "grams": 270,
+    "price": 52.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/02b57ee303cc"
+  },
+  {
+    "name": "Нисуаз",
+    "category": "Салаты",
+    "grams": 260,
+    "price": null,
+    "source": "https://cafe-deparis.relax.by/pricing/",
+    "priceContext": null
+  },
+  {
+    "name": "Запечённый луковый суп",
+    "category": "Супы",
+    "grams": 230,
+    "price": null,
+    "source": "https://cafe-deparis.relax.by/pricing/",
+    "priceContext": null
+  },
+  {
+    "name": "Суп из морепродуктов",
+    "category": "Супы",
+    "grams": 240,
+    "price": 52.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/04f64726c22c"
+  },
+  {
+    "name": "Крем-суп из брокколи с белыми грибами",
+    "category": "Супы",
+    "grams": 305,
+    "price": 18.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/e279bb1cdb44"
+  },
+  {
+    "name": "Стейк Café de Paris",
+    "category": "Мясо",
+    "grams": 240,
+    "price": 62,
+    "source": "https://menu02.restaurantguru.ru/m6/Cafe-de-Paris-Restaurant-menu-wtc-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Филе Миньон с белыми грибами и трюфельным соусом",
+    "category": "Мясо",
+    "grams": 205,
+    "price": 72.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/7914599fc024"
+  },
+  {
+    "name": "Говяжьи щёки с кремом из печёного картофеля и луком-пореем",
+    "category": "Мясо",
+    "grams": 360,
+    "price": 65.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/cd466e966c57"
+  },
+  {
+    "name": "Стейк рибай Black Angus с соусом виски",
+    "category": "Мясо",
+    "grams": 315,
+    "price": 155,
+    "source": "https://menu02.restaurantguru.ru/m6/Cafe-de-Paris-Restaurant-menu-wtc-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Тальята из говядины с картофелем и грибами",
+    "category": "Мясо",
+    "grams": 360,
+    "price": 52,
+    "source": "https://menu02.restaurantguru.ru/m6/Cafe-de-Paris-Restaurant-menu-wtc-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Цыпленок с запеченным картофелем",
+    "category": "Мясо",
+    "grams": 650,
+    "price": 56.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/276f90d99df0"
+  },
+  {
+    "name": "Фермерский цыплёнок с картофелем, грибами и трюфельным соусом",
+    "category": "Мясо",
+    "grams": 1540,
+    "price": 155,
+    "source": "https://menu02.restaurantguru.ru/m6/Cafe-de-Paris-Restaurant-menu-wtc-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Бургер с картофелем фри и трюфельным майонезом",
+    "category": "Мясо",
+    "grams": 535,
+    "price": 52.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/bb5dee5ab625"
+  },
+  {
+    "name": "Осьминог во фритюре с сицилийским соусом",
+    "category": "Рыба и морепродукты",
+    "grams": 245,
+    "price": 65,
+    "source": "https://t.me/CafeDeParis_by/803?single",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Осьминог с молодым картофелем и свежими овощами",
+    "category": "Рыба и морепродукты",
+    "grams": 290,
+    "price": null,
+    "source": "https://cafe-deparis.relax.by/pricing/",
+    "priceContext": null
+  },
+  {
+    "name": "Черная треска в мисо соусе с ризотто пармиджано и черным трюфелем",
+    "category": "Рыба и морепродукты",
+    "grams": 275,
+    "price": 86.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/d400be1b80cf"
+  },
+  {
+    "name": "Филе сибаса с шафраном, белыми грибами и креветками",
+    "category": "Рыба и морепродукты",
+    "grams": 260,
+    "price": 64.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/8bde69ac5582"
+  },
+  {
+    "name": "Филе палтуса с картофельным муссом, шпинатом и соусом бер-блан",
+    "category": "Рыба и морепродукты",
+    "grams": 275,
+    "price": 64,
+    "source": "https://restaurantguru.ru/Cafe-de-Paris-Minsk/menu",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Равиоли с треской, креветками и красной икрой",
+    "category": "Паста",
+    "grams": 205,
+    "price": 46,
+    "source": "https://menu02.restaurantguru.ru/m6/Restaurant-Cafe-de-Paris-menu-uqx-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Паппарделле с кроликом",
+    "category": "Паста",
+    "grams": 310,
+    "price": 50,
+    "source": "https://menu02.restaurantguru.ru/m6/Restaurant-Cafe-de-Paris-menu-uqx-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Лазанья с соусом морне и чёрным трюфелем",
+    "category": "Паста",
+    "grams": 255,
+    "price": 38,
+    "source": "https://menu02.restaurantguru.ru/m6/Restaurant-Cafe-de-Paris-menu-uqx-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Тальятелле в головке сыра грана падано",
+    "category": "Паста",
+    "grams": 300,
+    "price": 76,
+    "source": "https://menu02.restaurantguru.ru/m6/Restaurant-Cafe-de-Paris-menu-uqx-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Чёрные спагетти с кальмарами и креветками",
+    "category": "Паста",
+    "grams": 330,
+    "price": 40,
+    "source": "https://menu02.restaurantguru.ru/m6/Restaurant-Cafe-de-Paris-menu-uqx-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Спагетти с креветками в сливочном соусе",
+    "category": "Паста",
+    "grams": 386,
+    "price": 42.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/751ae7797de7"
+  },
+  {
+    "name": "Паккери в томатном соусе",
+    "category": "Паста",
+    "grams": 365,
+    "price": 28,
+    "source": "https://menu02.restaurantguru.ru/m6/Restaurant-Cafe-de-Paris-menu-uqx-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Равиоли дель плин",
+    "category": "Паста",
+    "grams": 150,
+    "price": 24,
+    "source": "https://menu02.restaurantguru.ru/m6/Restaurant-Cafe-de-Paris-menu-uqx-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Ризотто с белыми грибами и трюфельным маслом",
+    "category": "Ризотто",
+    "grams": 286,
+    "price": 46.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/bde248cfe74d"
+  },
+  {
+    "name": "Ризотто с угрем и креветками",
+    "category": "Ризотто",
+    "grams": 275,
+    "price": 47.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/459076605075"
+  },
+  {
+    "name": "Ризотто с морепродуктами",
+    "category": "Ризотто",
+    "grams": 395,
+    "price": 52,
+    "source": "https://menu02.restaurantguru.ru/m6/Restaurant-Cafe-de-Paris-menu-uqx-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Ризотто с креветками, томатной сальсой и песто",
+    "category": "Ризотто",
+    "grams": 345,
+    "price": 38,
+    "source": "https://menu02.restaurantguru.ru/m6/Restaurant-Cafe-de-Paris-menu-uqx-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Ризотто с говяжьей щекой и муссом из пармезана",
+    "category": "Ризотто",
+    "grams": 325,
+    "price": 36,
+    "source": "https://menu02.restaurantguru.ru/m6/Restaurant-Cafe-de-Paris-menu-uqx-5.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Крем-брюле",
+    "category": "Десерты",
+    "grams": 130,
+    "price": 20,
+    "source": "https://menu02.restaurantguru.ru/m6/menu-Minsk-Cafe-de-Paris-m4z-4.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Шоколадный флан с ванильным мороженым и соусом «Матусалем»",
+    "category": "Десерты",
+    "grams": 154,
+    "price": 22,
+    "source": "https://menu02.restaurantguru.ru/m6/menu-Minsk-Cafe-de-Paris-m4z-4.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Чернично-лавандовый торт",
+    "category": "Десерты",
+    "grams": 150,
+    "price": 24,
+    "source": "https://menu02.restaurantguru.ru/m6/menu-Minsk-Cafe-de-Paris-m4z-4.jpg",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Наполеон с черносливом",
+    "category": "Десерты",
+    "grams": 275,
+    "price": 20.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/88d4e9fa97d8"
+  },
+  {
+    "name": "Домашний баскский чизкейк с ягодами",
+    "category": "Десерты",
+    "grams": 230,
+    "price": 25.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/5bf1c26fbe70"
+  },
+  {
+    "name": "Крок-мадам",
+    "category": "Бранчи",
+    "grams": null,
+    "price": 36,
+    "source": "https://t.me/CafeDeParis_by/891",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Крок-месье",
+    "category": "Бранчи",
+    "grams": null,
+    "price": 33,
+    "source": "https://t.me/CafeDeParis_by/891",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Стейк аше с соусом из зелёного горошка",
+    "category": "Бранчи",
+    "grams": null,
+    "price": 55,
+    "source": "https://t.me/CafeDeParis_by/891",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Утиный бифштекс с яйцом пашот",
+    "category": "Бранчи",
+    "grams": null,
+    "price": 34,
+    "source": "https://t.me/CafeDeParis_by/891",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Кукурузная каша с яйцом пашот и выдержанным сыром",
+    "category": "Бранчи",
+    "grams": null,
+    "price": 19,
+    "source": "https://t.me/CafeDeParis_by/891",
+    "priceContext": "Опубликованная цена"
+  },
+  {
+    "name": "Омлет с креветками и зеленым салатом с артишоками",
+    "category": "Бранчи",
+    "grams": 330,
+    "price": 35.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/90c0d30a7713"
+  },
+  {
+    "name": "Авокадо тост с креветками, яйцом пашот и муссом из пармезана",
+    "category": "Бранчи",
+    "grams": 235,
+    "price": 38.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/3b37935a9c39"
+  },
+  {
+    "name": "Блины с красной икрой",
+    "category": "Бранчи",
+    "grams": 260,
+    "price": 52.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/3f28b1fc34a8"
+  },
+  {
+    "name": "Большой французский завтрак",
+    "category": "Бранчи",
+    "grams": 535,
+    "price": 60.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/59ae413a551a"
+  },
+  {
+    "name": "Яблочный пирог с ванильным мороженым",
+    "category": "Бранчи",
+    "grams": 170,
+    "price": 11.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/346f52a1d537"
+  },
+  {
+    "name": "Фокачча с бурратой и черным трюфелем",
+    "category": "Закуски",
+    "grams": 530,
+    "price": 60.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/32b3053dca76"
+  },
+  {
+    "name": "Печёный перец с муссом из тунца с анчоусами",
+    "category": "Закуски",
+    "grams": 220,
+    "price": 42.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/f8ba51a93455"
+  },
+  {
+    "name": "Десерт «Опера» с карамелизированным фундуком",
+    "category": "Десерты",
+    "grams": 160,
+    "price": 22.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/3ce02d9d23ae"
+  },
+  {
+    "name": "Яйца бенедикт с лососем/беконом",
+    "category": "Бранчи",
+    "grams": null,
+    "price": 44.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "portion": "220/240 г",
+    "photo": "menu/19081b2885c9"
+  },
+  {
+    "name": "Зеленый завтрак",
+    "category": "Бранчи",
+    "grams": 235,
+    "price": 32.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/0bfd182d09cc"
+  },
+  {
+    "name": "Белковый омлет с авокадо и бэби роменом",
+    "category": "Бранчи",
+    "grams": 235,
+    "price": 30.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/6d6da3c77854"
+  },
+  {
+    "name": "Бейгл с ветчиной из индейки, сыром и соусом тар-тар",
+    "category": "Бранчи",
+    "grams": 270,
+    "price": 30.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/0a1d100ee0c4"
+  },
+  {
+    "name": "Круассан с мортаделлой, скрэмблом и черным трюфелем",
+    "category": "Бранчи",
+    "grams": 265,
+    "price": 28.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/3acb0ab61e38"
+  },
+  {
+    "name": "Цезарь сэндвич",
+    "category": "Бранчи",
+    "grams": 320,
+    "price": 29.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/5ed71a83ee8d"
+  },
+  {
+    "name": "Банановые панкейки с творожным кремом и клубникой",
+    "category": "Бранчи",
+    "grams": 205,
+    "price": 24.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/85a3ad47143a"
+  },
+  {
+    "name": "Шпинатные вафли с пармой, яйцом пашот и соусом голландез",
+    "category": "Бранчи",
+    "grams": 235,
+    "price": 32.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/77f5385d96e5"
+  },
+  {
+    "name": "Драник с грибным соусом",
+    "category": "Бранчи",
+    "grams": 210,
+    "price": 24.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/4b3a6ffb2ed0"
+  },
+  {
+    "name": "Овсяная каша с сухофруктами и карамелизированным орехом пекан",
+    "category": "Бранчи",
+    "grams": 325,
+    "price": 18.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/16c962f012ad"
+  },
+  {
+    "name": "Салат с курицей и соусом цезарь",
+    "category": "Бизнес-ланч",
+    "grams": 215,
+    "price": 24.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/00e332e842b5"
+  },
+  {
+    "name": "Домашний бульон с тальятелле",
+    "category": "Бизнес-ланч",
+    "grams": 290,
+    "price": 12.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/a0592bf0d032"
+  },
+  {
+    "name": "Оладьи из цукини с лососем и соусом Голландез",
+    "category": "Бизнес-ланч",
+    "grams": 235,
+    "price": 32.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/1a495a78f96b"
+  },
+  {
+    "name": "Крем-суп из шампиньонов с чипсами из бекона",
+    "category": "Бизнес-ланч",
+    "grams": 280,
+    "price": 20.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/9732b7972121"
+  },
+  {
+    "name": "Тальятелле Болоньезе",
+    "category": "Бизнес-ланч",
+    "grams": 355,
+    "price": 20.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/de0e0938eba4"
+  },
+  {
+    "name": "Пенне Арабьята",
+    "category": "Бизнес-ланч",
+    "grams": 370,
+    "price": 20.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/33f39d92af8e"
+  },
+  {
+    "name": "Котолетта по-Милански с салатом из рукколы и томатов",
+    "category": "Бизнес-ланч",
+    "grams": 355,
+    "price": 29.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/9e49df0a2789"
+  },
+  {
+    "name": "Брускетта с тунцом, рукколой и красной икрой",
+    "category": "Бизнес-ланч",
+    "grams": 150,
+    "price": 18.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/b59bb620808f"
+  },
+  {
+    "name": "Треска во фритюре с соусом тартар",
+    "category": "Бизнес-ланч",
+    "grams": 310,
+    "price": 30.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/036cd44b18bd"
+  },
+  {
+    "name": "Куриные котлеты с картофельным пюре",
+    "category": "Бизнес-ланч",
+    "grams": null,
+    "price": 22.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/0035ab567700"
+  },
+  {
+    "name": "Котлеты из семги и креветок с картофельным пюре",
+    "category": "Бизнес-ланч",
+    "grams": 282,
+    "price": 36.0,
+    "source": "https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/",
+    "priceContext": "Опубликованная цена",
+    "photo": "menu/d123c2459ef7"
+  }
+]

@@ -1,0 +1,17 @@
+/* Native dialog close() and scripted focus() can both restore a visible ring. */
+:root[data-focus-input="pointer"] :focus {
+  outline-style: none !important;
+}
+
+/* Preserve the ring if a browser restores focus without matching :focus-visible. */
+:root[data-focus-input="keyboard"]
+  :is(a[href], button, input, select, textarea, summary, [tabindex]):focus:not(:focus-visible):not([tabindex="-1"]) {
+  outline: 2px solid #ae724c;
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  :root[data-focus-input="keyboard"] :focus-visible {
+    outline-color: Highlight;
+  }
+}

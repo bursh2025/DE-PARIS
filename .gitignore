@@ -1,4 +1,9 @@
 # Logs
+# Material prepared privately for the restaurant manager
+/docs/audit.pdf
+/docs/seo-90-days.md
+/docs/people-media.md
+
 logs
 *.log
 npm-debug.log*
@@ -68,6 +73,8 @@ web_modules/
 
 # Output of 'npm pack'
 *.tgz
+test-results/
+playwright-report/
 
 # Yarn Integrity file
 .yarn-integrity
