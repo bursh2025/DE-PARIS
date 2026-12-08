@@ -1,6 +1,9 @@
 import PhotoStage from "./PhotoStage";
 import LocationMap from "./LocationMap";
 import { book, google, path, phone, shots, tel, yandex } from "../lib/site";
+import "./entrance-view.css";
+
+const entrancePanorama = "https://yandex.by/maps/org/cafe_de_paris/1321672131/panorama/";
 export function Intro({ eyebrow, title, children, link, url }) {
   return (
     <div className="section-lead">
@@ -44,6 +47,18 @@ export function VisitInfo() {
             Google Карты
           </a>
         </div>
+        <figure className="entrance-view">
+          <a className="entrance-view-link" href={entrancePanorama}
+            target="_blank" rel="noopener noreferrer" data-action="panorama_click">
+            <img src={path("/images/entrance.webp")} width="1000" height="698"
+              alt="Стеклянные двери под чёрным козырьком с вывеской Café de Paris"
+              loading="lazy" decoding="async" />
+            <span>Открыть панораму входа</span>
+          </a>
+          <figcaption>Панорама · Яндекс Карты <span aria-hidden="true">·</span>{" "}
+            <a href="https://pragmatika.media/manezh-markizy-pod-pokrovom-spasitelnoj-teni/">Фото · PRAGMATIKA.MEDIA</a>
+          </figcaption>
+        </figure>
       </div>
       <div className="visit-hours">
         <h3>Часы работы</h3>

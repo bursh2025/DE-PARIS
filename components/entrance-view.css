@@ -1,0 +1,35 @@
+.entrance-view {
+  margin: 24px 0 0;
+  width: min(100%, 440px);
+}
+.entrance-view-link {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-width: 0;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: #312821;
+  color: #fff8eb;
+}
+.entrance-view-link img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+.entrance-view-link span {
+  position: relative;
+  padding: 18px 14px 12px;
+  background: linear-gradient(transparent, #211710ed);
+  font-size: 14px;
+}
+.entrance-view figcaption {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.entrance-view figcaption a:hover {
+  text-decoration: underline;
+}
