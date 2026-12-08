@@ -160,7 +160,7 @@ test("Фотогалерея внутренней страницы, увелич
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("brunch/");
   await page.getByRole("button", { name: "Следующий кадр" }).click();
-  await expect(page.locator(".stage-bar")).toContainText("Вечерний салон");
+  await expect(page.locator(".stage-bar")).toContainText("Вечерний зал");
   await page.locator(".stage-photo").click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Увеличить" }).click();
@@ -193,7 +193,7 @@ test("Листание пальцем в полноэкранной галере
   await page.getByRole("button", { name: "Смотреть фото" }).tap();
   const dialog = page.getByRole("dialog");
   await expect(dialog.locator(".viewer-bottom")).toContainText(
-    "Вечерний салон",
+    "Вечерний зал",
   );
   const session = await ctx.newCDPSession(page);
   const point = (x) => [{ x, y: 400 }];

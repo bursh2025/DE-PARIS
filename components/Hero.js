@@ -26,7 +26,7 @@ const titleEntrance = [
 ];
 const scenes = [
   {
-    name: "Салон",
+    name: "Зал",
     photo: shots.salon,
     caption: "Главный зал",
     copy: "Французская кухня на Карла Маркса",
@@ -44,7 +44,7 @@ const scenes = [
   {
     name: "Интерьер",
     photo: interiors[0],
-    copy: "Салон с арочными окнами",
+    copy: "Зал ресторана с арочными окнами",
     link: "/#interior", action: "Посмотреть интерьер",
   },
   {
