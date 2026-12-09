@@ -27,6 +27,12 @@
 
 > Full photographic study of the escargots dish in reference. Seven to nine natural tan striped Burgundy snail shells, each filled with green parsley garlic butter, individual in shape, on a shallow polished aged silver serving dish with a wide lip over a white beaded-rim china plate. Slight traces of melted butter, dark bistro room, white linen near window. Tight horizontal 3:2, oblique overhead view, tactile scorched butter and shell striations. Keep the whole rim mostly in frame, editorial appetite appeal, no props unrelated to food, no people. Camera close but background out of focus.
 
+### octopus-batata.webp
+
+Для блока «Французский эксклюзив» использован встроенный ImageGen. Референс — вырезка из [фото ресторана](https://t.me/CafeDeParis_by/840). Левая и правая части дорисованы.
+
+> Продолжить слева и справа контур пюре и щупальца из исходной фотографии. Сохранить ракурс, подачу, фактуру и цвет блюда. Оставить прозрачный фон по всему контуру, небольшой отступ по краям и полную форму порции.
+
 ### octopus.webp
 
 Вложения 6.

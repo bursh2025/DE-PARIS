@@ -82,25 +82,39 @@ export function Header() {
 }
 export function Footer({ demo }) {
   return (
-    <footer className="foot">
+    <footer className="foot" id="footer">
       <div className="foot-top">
-        <a className="foot-brand" href={path("/")}>
-          Café <i>de</i> Paris
-        </a>
-        <div>
-          <a href={tel}>{phone}</a>
+        <div className="foot-contact">
+          <a className="foot-brand" href={path("/")}>
+            Café <i>de</i> Paris
+          </a>
           <a href={path("/visit/")}>Минск, ул. Карла Маркса, 8</a>
         </div>
-        <div>
+        <nav className="foot-nav" aria-label="Навигация в подвале">
+          {nav.map(([url, label]) => (
+            <a href={path(url)} key={url}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div className="foot-book">
+          <a className="btn btn-cream" href={book} data-action="booking_click">
+            Забронировать онлайн
+          </a>
+          <a href={tel} data-action="phone_click">{phone}</a>
+        </div>
+      </div>
+      <div className="foot-bottom">
+        <div className="foot-social">
           <a href={instagram}>Instagram</a>
           <a href={telegram}>Telegram-канал</a>
         </div>
+        {demo && (
+          <p className="demo-note">
+            Демоверсия для презентации · Фотографии команды и гостей из материалов ресторана. Иллюстрации блюд и ужина вдвоём созданы по референсам
+          </p>
+        )}
       </div>
-      {demo && (
-        <p className="demo-note">
-          Демоверсия для презентации · Фотографии команды и гостей из материалов ресторана. Иллюстрации блюд и ужина вдвоём созданы по референсам
-        </p>
-      )}
     </footer>
   );
 }

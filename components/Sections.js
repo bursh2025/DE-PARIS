@@ -73,9 +73,12 @@ export function VisitInfo() {
           </div>
         </dl>
         <h3>Бронирование</h3>
-        <a href={tel} data-action="phone_click">
-          {phone}
-        </a>
+        <div className="visit-book">
+          <a className="btn btn-line" href={book} data-action="booking_click">
+            Забронировать онлайн
+          </a>
+          <a href={tel} data-action="phone_click">{phone}</a>
+        </div>
       </div>
     </section>
   );

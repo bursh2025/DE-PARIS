@@ -19,6 +19,8 @@ for (const route of paths) {
       /noindex/,
     );
     await expect(page.locator(".mast-book")).toHaveAttribute("href", booking);
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: "Забронировать онлайн" }))
+      .toHaveAttribute("href", booking);
     const broken = await page
       .locator("main img")
       .evaluateAll(async (images) => {
@@ -108,6 +110,11 @@ test("Мобильная навигация, маршруты и отсутст�
     .getByRole("link", { name: "Как добраться" })
     .click();
   await expect(page).toHaveURL(new URL("visit/", baseURL).href);
+  const reservation = page.locator("#visit .visit-book");
+  await expect(reservation.getByRole("link", { name: "Забронировать онлайн" }))
+    .toHaveAttribute("href", booking);
+  await expect(reservation.getByRole("link", { name: "+375 29 129-11-11" }))
+    .toHaveAttribute("href", /^tel:/);
   await expect(
     page.getByRole("link", { name: "Маршрут в Google" }),
   ).toHaveAttribute("href", /destination_place_id/);
