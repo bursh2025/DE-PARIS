@@ -12,6 +12,7 @@ if (
 }
 export default {
   output: "export",
+  experimental: { globalNotFound: true },
   trailingSlash: true,
   basePath,
   images: { unoptimized: true },

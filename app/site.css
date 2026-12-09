@@ -127,6 +127,37 @@ main:focus {
   gap: clamp(16px, 2.5vw, 45px);
   border-bottom: 1px solid #fff5dc48;
 }
+.lang-switch {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  min-height: 44px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #edce9c;
+}
+.lang-switch:hover {
+  color: #fff9ed;
+}
+.mast-book-short {
+  display: none;
+}
+@media (max-width: 430px) {
+  .mast .mast-row {
+    gap: 7px;
+  }
+  .mast-book-full {
+    display: none;
+  }
+  .mast-book-short {
+    display: inline;
+  }
+}
+@media (max-width: 360px) {
+  .brand > .mark {
+    display: none;
+  }
+}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -1054,7 +1085,7 @@ main:focus {
 }
 @media (max-width: 1000px) {
   .mast-row {
-    gap: 20px;
+    gap: 14px;
   }
   .nav-wide {
     gap: 16px;

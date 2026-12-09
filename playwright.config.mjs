@@ -10,6 +10,7 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:" + port + prefix + "/",
     viewport: { width: 1440, height: 940 },
+    locale: "ru-RU",
     reducedMotion: "reduce",
     trace: "retain-on-failure",
   },

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
+import { getMenu, getRibbonDishes, menuMatchesQuery, formatMenuPrice } from "../lib/menu-language.js";
 const menu = JSON.parse(
   await readFile(new URL("../data/menu.json", import.meta.url), "utf8"),
 );
@@ -21,6 +22,33 @@ test("Основное меню, бранчи, источники и едини�
       item.grams === null || (Number.isInteger(item.grams) && item.grams > 0),
     );
   }
+});
+
+test("Every dish has an English name and preserves the published menu data", () => {
+  const ru = getMenu("ru");
+  const en = getMenu("en");
+  assert.equal(ru.length, menu.length);
+  assert.equal(en.length, menu.length);
+  for (const [i, source] of menu.entries()) {
+    const dish = en[i];
+    assert.equal(ru[i].name, source.name);
+    assert.equal(dish.nameKey, source.name);
+    assert.equal(dish.categoryKey, source.category);
+    for (const key of ["price", "grams", "source", "photo"]) assert.equal(dish[key], source[key]);
+    for (const value of [dish.name, dish.category, dish.priceContext, dish.portion].filter(Boolean)) {
+      assert.doesNotMatch(value, /\p{Script=Cyrillic}/u);
+    }
+    if (source.portion) assert.deepEqual(dish.portion.match(/\d+/g), source.portion.match(/\d+/g));
+    assert.ok(menuMatchesQuery(dish, source.name));
+    assert.ok(menuMatchesQuery(ru[i], dish.name));
+  }
+  assert.equal(new Set(en.map((item) => item.name)).size, en.length);
+  assert.equal(getRibbonDishes("en").length, 7);
+  assert.ok(getRibbonDishes("en").every((name) => en.some((dish) => dish.name === name)));
+  assert.ok(menuMatchesQuery(en.find((d) => d.name === "Crème brûlée"), "creme brulee"));
+  assert.ok(menuMatchesQuery(ru.find((d) => d.name.startsWith("Говяжьи щёки")), "щеки"));
+  assert.equal(formatMenuPrice(42.5, "en"), "42.5");
+  assert.equal(formatMenuPrice(42.5, "ru"), "42,5");
 });
 test("Фотосцены имеют оптимизированные настольный и мобильный WebP", async () => {
   for (const id of [

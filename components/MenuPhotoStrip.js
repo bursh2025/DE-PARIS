@@ -1,17 +1,18 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { GalleryDialog } from "./Gallery";
-import menu from "../data/menu.json";
+import { useLocale } from "./Locale";
+import { formatMenuPrice, getMenu } from "../lib/menu-language";
 import { path } from "../lib/site";
 import "./menu-photo-strip.css";
 
-const dishes = menu.filter(d => d.photo && d.category !== "Бранчи");
-const frames = dishes.map(d => ({
-  file: d.photo, alt: d.name,
-  title: d.name + (d.price == null ? "" : " · " + d.price.toLocaleString("ru-BY") + " BYN"),
-}));
-
 export default function MenuPhotoStrip() {
+  const lang = useLocale();
+  const en = lang === "en";
+  const frames = useMemo(() => getMenu(lang).filter(d => d.photo && d.categoryKey !== "Бранчи").map(d => ({
+    file: d.photo, alt: d.name,
+    title: d.name + (d.price == null ? "" : " · " + formatMenuPrice(d.price, lang) + " BYN"),
+  })), [lang]);
   const rail = useRef(null), drag = useRef(null), suppressClick = useRef(false);
   const [active, setActive] = useState(null), [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -47,7 +48,7 @@ export default function MenuPhotoStrip() {
     frame = requestAnimationFrame(tick);
     return () => { resize.disconnect(); observer.disconnect(); el.removeEventListener("scroll", wrap); cancelAnimationFrame(frame); };
   }, [paused,active]);
-  return <section id="menu-photos" className="menu-strip" aria-label="Фотолента блюд меню">
+  return <section id="menu-photos" className="menu-strip" aria-label={en ? "Menu photo gallery" : "Фотолента блюд меню"}>
     <div ref={rail} className="menu-strip-rail"
       onPointerDown={e => {
         suppressClick.current = false;
@@ -72,7 +73,7 @@ export default function MenuPhotoStrip() {
         </button>)}
       </div>)}
     </div>
-    <button className="menu-strip-toggle" aria-pressed={paused} aria-label={paused ? "Продолжить движение фотоленты" : "Приостановить движение фотоленты"} onClick={() => setPaused(!paused)}>{paused ? "▶" : "Ⅱ"}</button>
+    <button className="menu-strip-toggle" aria-pressed={paused} aria-label={en ? (paused ? "Resume the photo carousel" : "Pause the photo carousel") : (paused ? "Продолжить движение фотоленты" : "Приостановить движение фотоленты")} onClick={() => setPaused(!paused)}>{paused ? "▶" : "Ⅱ"}</button>
     {active !== null && <GalleryDialog items={frames} initial={active} onClose={() => setActive(null)} />}
   </section>;
 }

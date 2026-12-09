@@ -1,11 +1,15 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { interiors } from "../lib/interiors";
 import PhotoLoop, { wrap } from "./PhotoLoop";
 import Photo from "./Photo";
 import { shots } from "../lib/site";
+import { galleryLabels, localizePhoto } from "../lib/photo-language";
+import { useLocale } from "./Locale";
 
 export function GalleryDialog({ items, initial, onClose }) {
+  const lang = useLocale();
+  const labels = galleryLabels[lang];
   const [position, setPosition] = useState(initial);
   const active = wrap(position, items.length);
   const [shift, setShift] = useState(0);
@@ -14,7 +18,7 @@ export function GalleryDialog({ items, initial, onClose }) {
   const viewport = useRef(null),
     pan = useRef(null);
 
-  const shot = items[active];
+  const shot = useMemo(() => localizePhoto(items[active], lang), [items, active, lang]);
   function step(delta) {
     setZoom(false);
     setShift(0);
@@ -44,7 +48,7 @@ export function GalleryDialog({ items, initial, onClose }) {
     <dialog
       ref={dialog}
       className="viewer"
-      aria-label="Просмотр фотографий"
+      aria-label={labels.viewer}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -61,10 +65,10 @@ export function GalleryDialog({ items, initial, onClose }) {
           <span>Café de Paris</span>
           <div className="viewer-tools">
             <button aria-pressed={zoom} onClick={() => setZoom(!zoom)}>
-              {zoom ? "Уместить" : "Увеличить"}
+              {zoom ? labels.fit : labels.zoom}
             </button>
             <button autoFocus onClick={onClose}>
-              Закрыть <span aria-hidden="true">×</span>
+              {labels.close} <span aria-hidden="true">×</span>
             </button>
           </div>
         </div>
@@ -104,8 +108,8 @@ export function GalleryDialog({ items, initial, onClose }) {
             </small>
           </span>
           <div hidden={items.length === 1}>
-            <button onClick={() => step(-1)}>Назад</button>
-            <button onClick={() => step(1)}>Далее</button>
+            <button onClick={() => step(-1)}>{labels.previous}</button>
+            <button onClick={() => step(1)}>{labels.next}</button>
           </div>
         </div>
       </div>
@@ -114,6 +118,9 @@ export function GalleryDialog({ items, initial, onClose }) {
 }
 
 export function PhotoRail({ items, label, captions = true }) {
+  const lang = useLocale();
+  const labels = galleryLabels[lang];
+  const photos = useMemo(() => items.map(item => localizePhoto(item, lang)), [items, lang]);
   const rail = useRef(null),
     drag = useRef(null),
     blockClick = useRef(false);
@@ -220,13 +227,13 @@ export function PhotoRail({ items, label, captions = true }) {
           }
         }}
       >
-        {items.map((item, i) => (
+        {photos.map((item, i) => (
           <button
             type="button"
             className="photo-card"
             key={item.file}
             onClick={() => setIndex(i)}
-            aria-label={"Увеличить фото: " + item.title}
+            aria-label={labels.enlarge + item.title}
           >
             <div className="card-image">
               <Photo shot={item} />
@@ -244,16 +251,16 @@ export function PhotoRail({ items, label, captions = true }) {
       <div className="rail-controls">
         <span className="rule" />
         <button disabled={bounds.start} onClick={() => move(-1)}>
-          Назад
+          {labels.previous}
         </button>
         <span className="slash">/</span>
         <button disabled={bounds.end} onClick={() => move(1)}>
-          Далее
+          {labels.next}
         </button>
       </div>
       {index !== null && (
         <GalleryDialog
-          items={items}
+          items={photos}
           initial={index}
           onClose={() => setIndex(null)}
         />

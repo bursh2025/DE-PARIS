@@ -1,10 +1,12 @@
 import PhotoStage from "./PhotoStage";
 import LocationMap from "./LocationMap";
-import { book, google, path, phone, shots, tel, yandex } from "../lib/site";
+import { google, path, phone, shots, tel, yandex } from "../lib/site";
+import { bookingUrl, localPath } from "../lib/locale";
+import { localizePhoto } from "../lib/photo-language";
 import "./entrance-view.css";
 
 const entrancePanorama = "https://yandex.by/maps/org/cafe_de_paris/1321672131/panorama/";
-export function Intro({ eyebrow, title, children, link, url }) {
+export function Intro({ eyebrow, title, children, link, url, lang = "ru" }) {
   return (
     <div className="section-lead">
       <div>
@@ -13,69 +15,70 @@ export function Intro({ eyebrow, title, children, link, url }) {
         {children && <p className="lead-text">{children}</p>}
       </div>
       {link && (
-        <a className="btn btn-line" href={path(url)}>
+        <a className="btn btn-line" href={localPath(url, lang)}>
           {link}
         </a>
       )}
     </div>
   );
 }
-export function VisitInfo() {
+export function VisitInfo({ lang = "ru" }) {
+  const en = lang === "en";
   return (
     <section className="visit-block mapped" id="visit">
       <div className="visit-map">
-        <LocationMap />
+        <LocationMap lang={lang} />
       </div>
       <div className="visit-copy">
-        <p className="kicker">В историческом центре</p>
-        <h2>Как добраться</h2>
-        <p className="street">Минск, ул. Карла Маркса, 8</p>
-        <p>Около 530 м от метро «Площадь Ленина»</p>
+        <p className="kicker">{en ? "In the historic centre" : "В историческом центре"}</p>
+        <h2>{en ? "Getting here" : "Как добраться"}</h2>
+        <p className="street">{en ? "8 Karla Marksa Street, Minsk" : "Минск, ул. Карла Маркса, 8"}</p>
+        <p>{en ? "About 530 m from Ploshchad Lenina metro station" : "Около 530 м от метро «Площадь Ленина»"}</p>
         <div className="map-links">
           <a
             className="btn btn-line"
             href={yandex}
             data-action="directions_click"
           >
-            Яндекс Карты
+            {en ? "Yandex Maps" : "Яндекс Карты"}
           </a>
           <a
             className="btn btn-line"
             href={google}
             data-action="directions_click"
           >
-            Google Карты
+            {en ? "Google Maps" : "Google Карты"}
           </a>
         </div>
         <figure className="entrance-view">
           <a className="entrance-view-link" href={entrancePanorama}
             target="_blank" rel="noopener noreferrer" data-action="panorama_click">
             <img src={path("/images/entrance.webp")} width="1000" height="698"
-              alt="Стеклянные двери под чёрным козырьком с вывеской Café de Paris"
+              alt={en ? "Glass doors beneath a black awning bearing the Café de Paris sign" : "Стеклянные двери под чёрным козырьком с вывеской Café de Paris"}
               loading="lazy" decoding="async" />
-            <span>Открыть панораму входа</span>
+            <span>{en ? "View the entrance in street view" : "Открыть панораму входа"}</span>
           </a>
-          <figcaption>Панорама · Яндекс Карты <span aria-hidden="true">·</span>{" "}
-            <a href="https://pragmatika.media/manezh-markizy-pod-pokrovom-spasitelnoj-teni/">Фото · PRAGMATIKA.MEDIA</a>
+          <figcaption>{en ? "Street view · Yandex Maps" : "Панорама · Яндекс Карты"}{" "}<span aria-hidden="true">·</span>{" "}
+            <a href="https://pragmatika.media/manezh-markizy-pod-pokrovom-spasitelnoj-teni/">{en ? "Photo · PRAGMATIKA.MEDIA" : "Фото · PRAGMATIKA.MEDIA"}</a>
           </figcaption>
         </figure>
       </div>
       <div className="visit-hours">
-        <h3>Часы работы</h3>
+        <h3>{en ? "Opening hours" : "Часы работы"}</h3>
         <dl>
           <div>
-            <dt>Пн – Пт</dt>
+            <dt>{en ? "Mon – Fri" : "Пн – Пт"}</dt>
             <dd>12:00 – 00:00</dd>
           </div>
           <div>
-            <dt>Сб – Вс</dt>
+            <dt>{en ? "Sat – Sun" : "Сб – Вс"}</dt>
             <dd>10:00 – 00:00</dd>
           </div>
         </dl>
-        <h3>Бронирование</h3>
+        <h3>{en ? "Reservations" : "Бронирование"}</h3>
         <div className="visit-book">
-          <a className="btn btn-line" href={book} data-action="booking_click">
-            Забронировать онлайн
+          <a className="btn btn-line" href={bookingUrl(lang)} data-action="booking_click">
+            {en ? "Book online" : "Забронировать онлайн"}
           </a>
           <a href={tel} data-action="phone_click">{phone}</a>
         </div>
@@ -83,7 +86,7 @@ export function VisitInfo() {
     </section>
   );
 }
-export function StoryHeader({ kicker, title, subtitle, shot, children }) {
+export function StoryHeader({ kicker, title, subtitle, shot, children, lang = "ru" }) {
   const companionShots = {
     escargots: [shots.octopus, shots.steak],
     brunch: [shots.salon, shots.bar],
@@ -99,26 +102,30 @@ export function StoryHeader({ kicker, title, subtitle, shot, children }) {
         <p className="story-sub">{subtitle}</p>
         {children && <div className="actions">{children}</div>}
       </div>
-      <PhotoStage items={[shot, ...(companionShots[shot.file] || [])]} />
+      <PhotoStage items={[shot, ...(companionShots[shot.file] || [])].map((item) => localizePhoto(item, lang))} />
     </section>
   );
 }
-export function BookingLink({ children = "Забронировать стол" }) {
+export function BookingLink({ children, lang = "ru" }) {
   return (
-    <a className="btn btn-cream" href={book} data-action="booking_click">
-      {children}
+    <a className="btn btn-cream" href={bookingUrl(lang)} data-action="booking_click">
+      {children ?? (lang === "en" ? "Book a table" : "Забронировать стол")}
     </a>
   );
 }
 export const selection = [
-  { ...shots.escargots, note: "Французская классика" },
-  { ...shots.octopus, note: "Морепродукты" },
-  { ...shots.steak, note: "Мясо" },
-  { ...shots.oysters, note: "Морепродукты" },
-  { ...shots.ravioli, note: "Паста" },
-  { ...shots.ribeye, note: "Горячие блюда" },
-  { ...shots.risotto, note: "Ризотто" },
-  { ...shots.cremeBrulee, note: "Десерты" },
-  { ...shots.brunch, note: "Бранчи по выходным" },
-  { ...shots.champagne, note: "Винная карта" },
+  { ...shots.escargots, note: "Французская классика", noteEn: "French classics" },
+  { ...shots.octopus, note: "Морепродукты", noteEn: "Seafood" },
+  { ...shots.steak, note: "Мясо", noteEn: "Meat" },
+  { ...shots.oysters, note: "Морепродукты", noteEn: "Seafood" },
+  { ...shots.ravioli, note: "Паста", noteEn: "Pasta" },
+  { ...shots.ribeye, note: "Горячие блюда", noteEn: "Main courses" },
+  { ...shots.risotto, note: "Ризотто", noteEn: "Risotto" },
+  { ...shots.cremeBrulee, note: "Десерты", noteEn: "Desserts" },
+  { ...shots.brunch, note: "Бранчи по выходным", noteEn: "Weekend brunch" },
+  { ...shots.champagne, note: "Винная карта", noteEn: "Wine list" },
 ];
+
+export function selectionFor(lang = "ru") {
+  return selection.map((item) => localizePhoto(item, lang));
+}

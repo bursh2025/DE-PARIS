@@ -1,11 +1,16 @@
 "use client";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import PhotoLoop, { wrap } from "./PhotoLoop";
 import { GalleryDialog } from "./Gallery";
+import { galleryLabels, localizePhoto } from "../lib/photo-language";
+import { useLocale } from "./Locale";
 export default function PhotoStage({ items }) {
+  const lang = useLocale();
+  const labels = galleryLabels[lang];
   const [position, setPosition] = useState(0),
     [expanded, setExpanded] = useState(false);
   const index = wrap(position, items.length);
+  const shot = useMemo(() => localizePhoto(items[index], lang), [items, index, lang]);
   const press = useRef(null),
     swiped = useRef(false);
   function step(n) {
@@ -15,7 +20,7 @@ export default function PhotoStage({ items }) {
     <div className="story-stage">
       <button
         className="stage-photo"
-        aria-label={"Увеличить фото: " + items[index].title}
+        aria-label={labels.enlarge + shot.title}
         onPointerDown={(e) => {
           swiped.current = false;
           press.current = [e.clientX, e.clientY];
@@ -46,17 +51,17 @@ export default function PhotoStage({ items }) {
       </button>
       <div className="stage-bar">
         <span aria-live="polite">
-          {items[index].title}{" "}
+          {shot.title}{" "}
           <small>
             {index + 1} / {items.length}
           </small>
         </span>
         <div>
-          <button onClick={() => step(-1)} aria-label="Предыдущий кадр">
-            Назад
+          <button onClick={() => step(-1)} aria-label={labels.previousFrame}>
+            {labels.previous}
           </button>
-          <button onClick={() => step(1)} aria-label="Следующий кадр">
-            Далее
+          <button onClick={() => step(1)} aria-label={labels.nextFrame}>
+            {labels.next}
           </button>
         </div>
       </div>

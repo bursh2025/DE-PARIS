@@ -1,4 +1,8 @@
+"use client";
+import { useMemo } from "react";
 import { path } from "../lib/site";
+import { localizePhoto } from "../lib/photo-language";
+import { useLocale } from "./Locale";
 export default function Photo({
   shot,
   priority = false,
@@ -7,6 +11,8 @@ export default function Photo({
   decorative = false,
   fullSize = false,
 }) {
+  const lang = useLocale();
+  const localized = useMemo(() => localizePhoto(shot, lang), [shot, lang]);
   return (
     <picture data-layout={shot.layout} className={"photo " + className}>
       {!fullSize && (
@@ -17,7 +23,7 @@ export default function Photo({
       )}
       <img
         src={path("/images/" + shot.file + ".webp")}
-        alt={decorative ? "" : shot.alt}
+        alt={decorative ? "" : localized.alt}
         sizes={sizes}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}

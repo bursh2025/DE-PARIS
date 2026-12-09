@@ -1,45 +1,46 @@
 "use client";
 import { useEffect, useState } from "react";
 import { GalleryDialog } from "./Gallery";
-import { path } from "../lib/site";
+import { path, tel } from "../lib/site";
 import Ruble from "./Ruble";
-import menu from "../data/menu.json";
-import { tel } from "../lib/site";
-const order = [
-  "Закуски",
-  "Салаты",
-  "Супы",
-  "Паста",
-  "Ризотто",
-  "Рыба и морепродукты",
-  "Мясо",
-  "Десерты",
-  "Бранчи",
-];
-const normalize = (value) =>
-  value.toLocaleLowerCase("ru").replaceAll("ё", "е").trim();
+import { useLocale } from "./Locale";
+import { categoryName, formatMenuPrice, getMenu, menuCategoryOrder, menuMatchesQuery } from "../lib/menu-language";
+const text = {
+  ru: {
+    brunch: "Меню бранча", menu: "Карта блюд", search: "Поиск по меню", placeholder: "Название блюда",
+    filters: "Категории меню", all: "Все", currency: "Цены в белорусских рублях",
+    brunchCount: "Блюд бранча", count: "Найдено блюд", preview: "Посмотреть фото: ",
+    g: " г", delivery: "цена доставки", call: (dish) => "Уточнить по телефону цену блюда «" + dish + "»",
+    ask: "Уточнить цену", number: (n) => n + " поз.", none: "Блюдо не найдено", reset: "Показать всё меню",
+  },
+  en: {
+    brunch: "Brunch menu", menu: "À la carte menu", search: "Search the menu", placeholder: "Dish name",
+    filters: "Menu categories", all: "All", currency: "Prices in Belarusian rubles (BYN)",
+    brunchCount: "Brunch dishes", count: "Dishes found", preview: "View photo of ",
+    g: " g", delivery: "delivery price", call: (dish) => "Call to ask the price of " + dish,
+    ask: "Call for price", number: (n) => n + (n === 1 ? " dish" : " dishes"),
+    none: "No dishes found", reset: "Show the full menu",
+  },
+};
 export default function MenuList({ brunchOnly = false }) {
+  const lang = useLocale();
+  const t = text[lang];
   const [expanded, setExpanded] = useState(null);
-  const [chosen, setChosen] = useState("Все"),
+  const [chosen, setChosen] = useState(null),
     [query, setQuery] = useState("");
   useEffect(() => {
     const dish = new URLSearchParams(location.search).get("dish");
     if (dish) setQuery(dish);
   }, []);
-  const pool = menu.filter((d) =>
-    brunchOnly ? d.category === "Бранчи" : d.category !== "Бранчи",
+  const pool = getMenu(lang).filter((d) =>
+    brunchOnly ? d.categoryKey === "Бранчи" : d.categoryKey !== "Бранчи",
   );
-  const rank = (c) => (order.includes(c) ? order.indexOf(c) : order.length);
-  const groups = [...new Set(pool.map((d) => d.category))].sort(
+  const rank = (c) => (menuCategoryOrder.includes(c) ? menuCategoryOrder.indexOf(c) : menuCategoryOrder.length);
+  const groups = [...new Set(pool.map((d) => d.categoryKey))].sort(
     (a, b) => rank(a) - rank(b),
   );
-  const terms = normalize(query).split(/\s+/).filter(Boolean);
   const items = pool.filter(
-    (d) =>
-      (chosen === "Все" || chosen === d.category) &&
-      terms.every((term) =>
-        normalize(d.name + " " + d.category).includes(term),
-      ),
+    (d) => (chosen === null || chosen === d.categoryKey) && menuMatchesQuery(d, query),
   );
   const pictures = items.filter(d => d.photo);
   return (
@@ -47,59 +48,59 @@ export default function MenuList({ brunchOnly = false }) {
       <div className="section-lead">
         <div>
           <p className="kicker">{brunchOnly ? "Le brunch" : "La carte"}</p>
-          <h2>{brunchOnly ? "Меню бранча" : "Карта блюд"}</h2>
+          <h2>{brunchOnly ? t.brunch : t.menu}</h2>
         </div>
         {!brunchOnly && (
           <label className="find-dish">
-            <span>Поиск по меню</span>
+            <span>{t.search}</span>
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Название блюда"
+              placeholder={t.placeholder}
             />
           </label>
         )}
       </div>
       {!brunchOnly && (
-        <div className="menu-filters" role="group" aria-label="Категории меню">
-          {["Все", ...groups].map((c) => (
+        <div className="menu-filters" role="group" aria-label={t.filters}>
+          {[null, ...groups].map((c) => (
             <button
-              key={c}
+              key={c ?? "all"}
               aria-pressed={c === chosen}
               onClick={() => setChosen(c)}
             >
-              {c}
+              {c === null ? t.all : categoryName(c, lang)}
             </button>
           ))}
         </div>
       )}
       <div className="menu-edition">
-        <span>Цены в белорусских рублях</span>
+        <span>{t.currency}</span>
         <span aria-live="polite">
-          {brunchOnly ? "Блюд бранча" : "Найдено блюд"} · {items.length}
+          {brunchOnly ? t.brunchCount : t.count} · {items.length}
         </span>
       </div>
       {expanded && <GalleryDialog items={pictures.map(d => ({file: d.photo, title: d.name, alt: d.name}))} initial={pictures.indexOf(expanded)} onClose={() => setExpanded(null)} />}
       {groups.map((c) => {
-        const dishes = items.filter((d) => d.category === c);
+        const dishes = items.filter((d) => d.categoryKey === c);
         if (!dishes.length) return null;
         const list = (
           <ul className="dish-list">
             {[...dishes].sort((a,b) => Number(!!b.photo) - Number(!!a.photo)).map((d) => (
               <li key={d.name} className={d.photo ? "illustrated" : "dish-text"}>
                 {d.photo && (
-                  <button type="button" className="dish-preview" aria-label={"Посмотреть фото: " + d.name} onClick={() => setExpanded(d)}>
+                  <button type="button" className="dish-preview" aria-label={t.preview + d.name} onClick={() => setExpanded(d)}>
                     <img src={path("/images/" + d.photo + ".webp")} alt="" loading="lazy" decoding="async" />
                   </button>
                 )}
                 <div className="dish-name">
                   <span>{d.name}</span>
-                  {(d.grams || d.portion || d.priceContext === "Доставка") && (
+                  {(d.grams || d.portion || d.deliveryPrice) && (
                     <small>
                       {[
-                        d.grams ? d.grams + " г" : d.portion,
-                        d.priceContext === "Доставка" ? "цена доставки" : "",
+                        d.grams ? d.grams + t.g : d.portion,
+                        d.deliveryPrice ? t.delivery : "",
                       ]
                         .filter(Boolean)
                         .join(" · ")}
@@ -111,17 +112,13 @@ export default function MenuList({ brunchOnly = false }) {
                     className="dish-price ask"
                     href={tel}
                     data-action="phone_click"
-                    aria-label={
-                      "Уточнить по телефону цену блюда «" + d.name + "»"
-                    }
+                    aria-label={t.call(d.name)}
                   >
-                    Уточнить цену
+                    {t.ask}
                   </a>
                 ) : (
                   <span className="dish-price">
-                    {new Intl.NumberFormat("ru-BY", {
-                      maximumFractionDigits: 2,
-                    }).format(d.price)}
+                    {formatMenuPrice(d.price, lang)}
                      <Ruble />
                   </span>
                 )}
@@ -129,12 +126,12 @@ export default function MenuList({ brunchOnly = false }) {
             ))}
           </ul>
         );
-        if (!brunchOnly && chosen === "Все" && !query.trim()) {
+        if (!brunchOnly && chosen === null && !query.trim()) {
           return (
             <details className="menu-fold" key={c} open={c === groups[0]}>
               <summary>
-                <span>{c}</span>
-                <small>{dishes.length} поз.</small>
+                <span>{categoryName(c, lang)}</span>
+                <small>{t.number(dishes.length)}</small>
                 <i aria-hidden="true" />
               </summary>
               {list}
@@ -143,28 +140,31 @@ export default function MenuList({ brunchOnly = false }) {
         }
         return (
           <div className="menu-group" key={c}>
-            {!brunchOnly && <h3>{c}</h3>}
+            {!brunchOnly && <h3>{categoryName(c, lang)}</h3>}
             {list}
           </div>
         );
       })}
       {!items.length && (
         <div className="no-results">
-          <h3>Блюдо не найдено</h3>
+          <h3>{t.none}</h3>
           <button
             className="btn btn-line"
             onClick={() => {
-              setChosen("Все");
+              setChosen(null);
               setQuery("");
             }}
           >
-            Показать всё меню
+            {t.reset}
           </button>
         </div>
       )}
       <p className="source-note">
-        Меню по данным <a href="https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/">Яндекс Карт</a> и публикаций ресторана. Проверено 8 декабря
-        2026 года. Наличие блюд и цены в день визита уточняет администратор.
+        {lang === "en" ? <>
+          Compiled from menus published on <a href="https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/">Yandex Maps</a>, <a href="https://cafe-deparis.relax.by/pricing/">Relax.by</a>, <a href="https://restaurantguru.ru/Cafe-de-Paris-Minsk/menu">Restaurant Guru</a> and <a href="https://t.me/CafeDeParis_by">the restaurant’s channel</a>. Checked on 8 December 2026. Please call to confirm availability and prices for your visit.
+        </> : <>
+          Меню составлено по публикациям в <a href="https://yandex.by/maps/org/cafe_de_paris/1321672131/menu/">Яндекс Картах</a>, на <a href="https://cafe-deparis.relax.by/pricing/">Relax.by</a>, <a href="https://restaurantguru.ru/Cafe-de-Paris-Minsk/menu">Restaurant Guru</a> и в <a href="https://t.me/CafeDeParis_by">канале ресторана</a>. Проверено 8 декабря 2026 года. Наличие блюд и цены в день визита уточняет администратор.
+        </>}
       </p>
     </section>
   );

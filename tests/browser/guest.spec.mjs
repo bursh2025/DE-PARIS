@@ -191,6 +191,7 @@ test("Листание пальцем в полноэкранной галере
 }) => {
   const ctx = await browser.newContext({
     baseURL,
+    locale: "ru-RU",
     viewport: { width: 390, height: 844 },
     isMobile: true,
     hasTouch: true,
