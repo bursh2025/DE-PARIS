@@ -3,7 +3,6 @@ import { interiors } from "../../lib/interiors";
 import MenuPhotoStrip from "../../components/MenuPhotoStrip";
 import MenuRibbon from "../../components/MenuRibbon";
 import Hero from "../../components/Hero";
-import RestaurantGallery from "../../components/RestaurantGallery";
 import Ruble from "../../components/Ruble";
 import { Team, Guests } from "../../components/People";
 import Photo from "../../components/Photo";
@@ -16,7 +15,7 @@ import menu from "../../data/menu.json";
 export default function Home({ lang = "ru" }) {
   const en = lang === "en";
   const steak = menu.find(
-    (item) => item.name.includes("Café de Paris") && item.category === "Мясо",
+    (item) => item.name.startsWith("Фланк-стейк") && item.category === "Мясо",
   );
   const dessert = menu.find((item) => item.name === "Крем-брюле");
   return (
@@ -57,7 +56,7 @@ export default function Home({ lang = "ru" }) {
         >
           {steak && dessert ? (
             <>
-              {en ? "Signature Café de Paris steak" : "Фирменный стейк Café de Paris"} — {steak.price} <Ruble />,
+              {en ? "Flank steak with green peppercorn sauce" : "Фланк-стейк с соусом из зелёного перца"} — {steak.price} <Ruble />,
               {" "}{en ? "crème brûlée" : "крем-брюле"} — {dessert.price} <Ruble />
             </>
           ) : null}
@@ -84,8 +83,7 @@ export default function Home({ lang = "ru" }) {
           </div>
         </a>
       </section>
-      <FrenchSpecials escargots={menu.find(item => item.name === "Бургундские улитки")} />
-      <RestaurantGallery />
+      <FrenchSpecials octopus={menu.find(item => item.name === "Осьминог с муссом Грана Падано и пюре из батата")} escargots={menu.find(item => item.name === "Бургундские улитки")} />
       <section className="section-pad interior-gallery" id="interior">
         <Intro lang={lang} title={en ? "The interior" : "Интерьер"} />
         <PhotoRail captions={false} items={interiors} label={en ? "Inside Café de Paris" : "Интерьер Café de Paris"} />

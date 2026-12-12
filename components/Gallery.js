@@ -3,11 +3,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { interiors } from "../lib/interiors";
 import PhotoLoop, { wrap } from "./PhotoLoop";
 import Photo from "./Photo";
+import Wordmark from "./Wordmark";
 import { shots } from "../lib/site";
 import { galleryLabels, localizePhoto } from "../lib/photo-language";
 import { useLocale } from "./Locale";
 
-export function GalleryDialog({ items, initial, onClose }) {
+export function GalleryDialog({ items, initial, onClose, renderDish }) {
   const lang = useLocale();
   const labels = galleryLabels[lang];
   const [position, setPosition] = useState(initial);
@@ -15,10 +16,55 @@ export function GalleryDialog({ items, initial, onClose }) {
   const [shift, setShift] = useState(0);
   const [zoom, setZoom] = useState(false);
   const dialog = useRef(null);
+  const pull = useRef(null);
+  const closing = useRef(false);
   const viewport = useRef(null),
     pan = useRef(null);
 
   const shot = useMemo(() => localizePhoto(items[active], lang), [items, active, lang]);
+  function isSheet() {
+    return renderDish && window.matchMedia("(max-width: 760px)").matches;
+  }
+  function dismiss() {
+    if (closing.current) return;
+    if (!isSheet() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onClose();
+      return;
+    }
+    closing.current = true;
+    const exit = dialog.current.animate(
+      { translate: ["0 " + (pull.current?.distance || 0) + "px", "0 100%"] },
+      { duration: 200, easing: "ease-in", fill: "forwards" },
+    );
+    exit.onfinish = onClose;
+  }
+  function startPull(event) {
+    if (!isSheet() || !event.isPrimary || event.button !== 0 ||
+      event.target.closest("button, a, .is-zoomed, .viewer-bottom")) return;
+    pull.current = { x: event.clientX, y: event.clientY, distance: 0 };
+    if (!event.target.closest(".viewer-image")) event.currentTarget.setPointerCapture(event.pointerId);
+  }
+  function movePull(event) {
+    const gesture = pull.current;
+    if (!gesture || !event.isPrimary) return;
+    const dy = event.clientY - gesture.y;
+    const dx = Math.abs(event.clientX - gesture.x);
+    if (!gesture.dragging) {
+      if (dx > 8 && dx >= dy) { pull.current = null; return; }
+      if (dy < 8) return;
+      gesture.dragging = true;
+      pan.current = null;
+      setShift(0);
+    }
+    gesture.distance = Math.max(0, dy);
+    dialog.current.style.translate = "0 " + gesture.distance + "px";
+  }
+  function finishPull(event) {
+    if (!pull.current || !event.isPrimary) return;
+    if (event.type === "pointerup" && pull.current.distance > 72) dismiss();
+    else dialog.current.style.translate = "";
+    pull.current = null;
+  }
   function step(delta) {
     setZoom(false);
     setShift(0);
@@ -47,11 +93,14 @@ export function GalleryDialog({ items, initial, onClose }) {
   return (
     <dialog
       ref={dialog}
-      className="viewer"
+      className={renderDish ? "viewer dish-viewer" : "viewer"}
       aria-label={labels.viewer}
+      onClick={event => {
+        if (event.target === dialog.current && isSheet()) dismiss();
+      }}
       onCancel={(e) => {
         e.preventDefault();
-        onClose();
+        dismiss();
       }}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -60,14 +109,15 @@ export function GalleryDialog({ items, initial, onClose }) {
         }
       }}
     >
-      <div className="viewer-shell">
+      <div className="viewer-shell" onPointerDown={startPull} onPointerMoveCapture={movePull}
+        onPointerUp={finishPull} onPointerCancel={finishPull}>
         <div className="viewer-top">
-          <span>Café de Paris</span>
+          <Wordmark />
           <div className="viewer-tools">
             <button aria-pressed={zoom} onClick={() => setZoom(!zoom)}>
               {zoom ? labels.fit : labels.zoom}
             </button>
-            <button autoFocus onClick={onClose}>
+            <button autoFocus onClick={dismiss}>
               {labels.close} <span aria-hidden="true">×</span>
             </button>
           </div>
@@ -106,6 +156,7 @@ export function GalleryDialog({ items, initial, onClose }) {
               {String(active + 1).padStart(2, "0")} /{" "}
               {String(items.length).padStart(2, "0")}
             </small>
+            {renderDish && renderDish(shot.dish)}
           </span>
           <div hidden={items.length === 1}>
             <button onClick={() => step(-1)}>{labels.previous}</button>

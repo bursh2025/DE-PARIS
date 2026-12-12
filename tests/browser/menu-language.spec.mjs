@@ -22,7 +22,8 @@ test("English menu, search, categories, portions and photo captions", async ({ p
   await expect(photo).toBeFocused();
   await page.goto("en/brunch/");
   await expect(page.locator(".dish-list li")).toHaveCount(getMenu("en").filter(d => d.category === "Brunch").length);
-  await expect(page.locator(".dish-list li").filter({ hasText: "Eggs Benedict with salmon or bacon" })).toContainText("220/240 g");
+  await expect(page.locator(".dish-list li").filter({ hasText: "Eggs Benedict" })).toHaveCount(2);
+  await expect(page.locator(".dish-list li").filter({ hasText: "Eggs Benedict with bacon" })).toContainText("44");
 });
 
 test("English menu ribbon links open the corresponding dish", async ({ page }) => {

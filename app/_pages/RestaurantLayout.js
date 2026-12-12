@@ -16,7 +16,7 @@ import { absolute, indexable } from "../../lib/metadata";
 import { bookingUrl, localeRoute, preferredLocaleScript } from "../../lib/locale";
 import { instagram, path } from "../../lib/site";
 
-export const icons = { icon: path("/monogram.svg") };
+export const icons = { icon: path("/brand-icon.png") };
 
 export default function RestaurantLayout({ children, lang, notFound = false }) {
   const en = lang === "en";

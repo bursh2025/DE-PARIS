@@ -43,7 +43,7 @@ export function CoursePicker({ dishes, en }) {
     <div className="ed-dish" data-move="plate">
       <span className="ed-orbit" aria-hidden="true" />
       <a href={dish.href} className="ed-cut" key={dish.file}>
-        <img src={path("/images/cut-" + dish.file + ".webp")} alt={dish.title}
+        <img src={path(dish.file === "octopus" ? "/images/octopus-batata.webp" : "/images/cut-" + dish.file + ".webp")} alt={dish.title}
           width="900" height="700" loading="lazy" decoding="async" />
       </a>
     </div>

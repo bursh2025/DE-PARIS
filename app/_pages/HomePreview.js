@@ -23,10 +23,10 @@ function menuSelection(lang, story) {
       en ? "Garlic, parsley and butter" : "Чеснок, петрушка и сливочное масло"],
     story
       ? ["Ризотто с белыми грибами и трюфельным маслом", "risotto", en ? "Porcini risotto" : "Ризотто с белыми грибами"]
-      : ["Осьминог во фритюре с сицилийским соусом", "octopus", en ? "Crispy octopus" : "Осьминог во фритюре",
-        en ? "With Sicilian sauce" : "С сицилийским соусом"],
+      : ["Осьминог с муссом Грана Падано и пюре из батата", "octopus", en ? "Octopus" : "Осьминог",
+        en ? "Grana Padano mousse and sweet potato" : "С муссом Грана Падано и бататом"],
     ["Крем-брюле", "creme-brulee", en ? "Crème brûlée" : "Крем-брюле",
-      en ? "Chilled custard under crisp caramel" : "Нежный крем под хрустящей карамелью"],
+      en ? "With seasonal berries" : "С сезонными ягодами"],
   ];
   return items.map(([key, file, title, note]) => {
     const dish = menu.find(d => d.nameKey === key);

@@ -1588,33 +1588,7 @@ summary:focus-visible {
 .dish-ribbon button {padding:0 20px;color:inherit;background:#3e2525;border:0;border-left:1px solid #735755}
 .ribbon-track.paused,.ribbon-window:hover .ribbon-track,.ribbon-window:focus-within .ribbon-track {animation-play-state:paused}
 @keyframes dishes-pass {to {transform:translateX(-50%)}}
-.menu-list .dish-list {grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(14px,2vw,32px);align-items:start}
-.menu-list .dish-list li {min-width:0;gap:9px}
-.menu-list .dish-list li.illustrated {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;padding-top:0}
-.illustrated .dish-preview {width:100%;aspect-ratio:1.55;grid-column:1/-1;background:#e6ded2}
-.illustrated .dish-name > span {font:500 clamp(20px,1.65vw,28px)/1.12 var(--serif)}
-.illustrated .dish-price {font-size:clamp(15px,1.3vw,20px)}
-.menu-list .dish-list .dish-text {padding-block:14px}
 .dish-ribbon a:focus-visible {outline-offset:-2px}
-@media(max-width:850px){.menu-list .dish-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width: 600px) {
-  .menu-list .dish-list { gap: 14px 12px; align-items: stretch; }
-  .menu-list .dish-list li:is(.illustrated, .dish-text) {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    padding: 0 0 10px;
-    gap: 6px;
-  }
-  .menu-list .dish-preview { flex: none; aspect-ratio: 1.42; }
-  .dish-name { gap: 5px; overflow-wrap: anywhere; }
-  .dish-name small { margin-top: auto; }
-  .illustrated .dish-name > span { font-size: clamp(18px, 5vw, 23px); line-height: 1.12; }
-  .dish-text .dish-name > span { font-size: 14px; line-height: 1.35; }
-  .dish-list .dish-price { font-size: 15px; }
-  .dish-list .dish-price.ask { font-size: 13px; white-space: normal; text-decoration: underline; }
-}
 @media(prefers-reduced-motion:reduce){.loop-frame{transition:none}.ribbon-track{animation:none}.ribbon-window{overflow-x:auto}.ribbon-copy[aria-hidden=true],.dish-ribbon button{display:none}}
 
 .hero, .rail, .stage-photo, .viewer-image, .menu-strip-rail {user-select:none;-webkit-user-select:none}

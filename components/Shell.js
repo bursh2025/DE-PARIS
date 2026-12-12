@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { tel, phone, instagram, telegram, whatsapp, path } from "../lib/site";
 import ThemeSwitch from "./ThemeSwitch";
 import Icon from "./Icon";
+import Wordmark from "./Wordmark";
 import { bookingUrl, homePreviews, localizedNav, localPath } from "../lib/locale";
 import { useLocale } from "./Locale";
 
@@ -34,14 +35,6 @@ function LanguageSwitch({ lang, links }) {
   );
 }
 
-export function Mark() {
-  return (
-    <span className="mark" aria-hidden="true">
-      <i>C</i>
-      <b>P</b>
-    </span>
-  );
-}
 export function Header() {
   const lang = useLocale();
   const en = lang === "en";
@@ -77,8 +70,7 @@ export function Header() {
           aria-label={en ? "Café de Paris — home" : "Café de Paris — главная"}
           className="brand"
         >
-          <Mark />
-          <span className="brand-name">Café <i>de</i> Paris</span>
+          <Wordmark />
         </a>
         <nav className="nav-wide" aria-label={en ? "Main navigation" : "Основная навигация"}>
           {links.slice(0, 4).map(([url, label]) => (
@@ -144,7 +136,7 @@ export function Footer() {
       <div className="foot-top">
         <div className="foot-contact">
           <a className="foot-brand" href={localPath(preview ? current : "/", lang)}>
-            Café <i>de</i> Paris
+            <Wordmark />
           </a>
           {!preview && <a href={localPath("/visit/", lang)}>{en ? "8 Karla Marksa Street, Minsk" : "Минск, ул. Карла Маркса, 8"}</a>}
         </div>

@@ -14,11 +14,10 @@ for (const width of [390, 1440]) {
     await expect(details.locator(".special-price")).toContainText("6 шт. · 26");
     await details.getByRole("button", {name:"Осьминог", exact:true}).click();
     await expect(details.locator("h3")).toHaveText("Осьминог с муссом Грана Падано и пюре из батата");
-    await expect(details.locator(".special-price")).toContainText("Блюдо недели");
+    await expect(details.locator(".special-price")).toContainText("240 г · 71");
     await expect(details.getByRole("link", {name:"Оригинальная публикация ресторана"})).toHaveAttribute("href", /\/840$/);
     await expect(details.locator("img")).toHaveAttribute("src", /octopus-batata\.webp$/);
     await expect(details.locator("img")).toHaveJSProperty("naturalWidth", 1100);
-    await expect(details.getByRole("link", {name:"Уточнить наличие и цену"})).toHaveAttribute("href", /^tel:/);
     await page.keyboard.press("Escape");
     await expect(trigger).toBeFocused();
     await octopusCard.click();

@@ -48,14 +48,15 @@ function PortionPrice({ dish, lang }) {
   </span>;
 }
 
-export default function FrenchSpecials({ escargots }) {
+export default function FrenchSpecials({ escargots, octopus }) {
   const lang = useLocale();
   const en = lang === "en";
   const menuPlates = en ? plates.map((p) => ({ ...p, ...p.en })) : plates;
   const dishes = [en ? { ...escargots, name: menuPlates[0].title } : escargots, {
     name: en ? "Octopus with Grana Padano mousse and sweet potato purée" : "Осьминог с муссом Грана Падано и пюре из батата",
     source: "https://t.me/CafeDeParis_by/840",
-    price: null,
+    price: octopus.price,
+    grams: octopus.grams,
   }];
   const [selected, setSelected] = useState(0);
   const dialog = useRef(null);
@@ -111,7 +112,7 @@ export default function FrenchSpecials({ escargots }) {
             <h4>{plate.methodHeading || (en ? "Preparation" : "Как готовят")}</h4>
             <p>{plate.method}</p>
             {dish.price == null && <p><a className="recipe-source" href={tel}>{en ? "Call for availability and price" : "Уточнить наличие и цену"}</a></p>}
-            <a className="recipe-source" href={dish.source} target="_blank" rel="noreferrer">{plate.sourceLabel || (en ? "Restaurant menu, 14 June 2026" : "По меню ресторана от 14 июня 2026")}</a>
+            <a className="recipe-source" href={dish.source} target="_blank" rel="noreferrer">{plate.sourceLabel || (en ? "Restaurant menu (PDF)" : "Меню ресторана (PDF)")}</a>
           </div>
         </div>
       </div>

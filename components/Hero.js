@@ -3,6 +3,7 @@ import { path } from "../lib/site";
 import Hours from "./Hours";
 import Icon from "./Icon";
 import Serving from "./Serving";
+import Wordmark from "./Wordmark";
 
 const directions = [
   { route: "gift", ru: "Сертификат", en: "Gift certificate" },
@@ -24,7 +25,7 @@ export default function Hero({ lang }) {
         <div className="cover-copy">
           <p className="cover-year">{en ? "Minsk" : "Минск"} <i/> <span lang="en">Est. 2013</span></p>
           <h1 id="cover-title" aria-label="Café de Paris">
-            <span>Café</span>{" "}<em>de</em>{" "}<span>Paris</span>
+            <Wordmark />
           </h1>
           <p className="cover-tagline">{en ? "French cuisine in the heart of Minsk" : "Французская кухня в самом сердце Минска"}</p>
           <div className="cover-actions">

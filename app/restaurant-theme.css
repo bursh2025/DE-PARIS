@@ -1,4 +1,4 @@
-:root {
+:root, .mast, .restaurant-cover, .foot {
   color-scheme: dark;
   --paper: #161110;
   --surface: #201816;
@@ -11,6 +11,8 @@
   --accent-fill: #f0c99a;
   --on-accent: #291609;
   --button-line: #d9b795a6;
+}
+:root {
   --bar-height: clamp(74px, 6vw, 94px);
   --space: clamp(48px, 6vw, 106px);
   --pad: clamp(22px, 5.55vw, 128px);
@@ -32,7 +34,8 @@
 }
 html body { background: var(--paper); color: var(--ink); }
 .line-icon { width: 1.24em; height: 1.24em; flex: none; }
-.mast { color: var(--ink); background: var(--cover); }
+.mast { color: var(--ink); background: #0c0a09; }
+.mast:has(+ main .restaurant-cover) .brand { display: none; }
 .mast:has(+ main .restaurant-cover) { background: transparent; }
 .mast .mast-row { height: var(--bar-height); gap: clamp(10px,1.4vw,27px); border-color: var(--line); }
 .mast .nav-small > a { display: flex; align-items: center; }
@@ -89,19 +92,23 @@ html body { background: var(--paper); color: var(--ink); }
   isolation: isolate;
   overflow: clip;
   padding: var(--bar-height) var(--pad) clamp(28px, 3vw, 54px);
-  background: radial-gradient(ellipse at 32% 42%, #381a1b, transparent 70%), var(--cover);
+  color: var(--ink);
+  background: #090807;
 }
-[data-theme="light"] .restaurant-cover { background: var(--cover); }
 .cover-room {
   position: absolute;
-  inset: 0 0 0 18%;
+  inset: -8px;
   z-index: -1;
-  opacity: .63;
-  mask-image: linear-gradient(90deg, transparent, #000 65%), linear-gradient(0deg, transparent 12%, #000 57%, #0008);
-  mask-composite: intersect;
+  background: #090807;
 }
-.cover-room img { width: 100%; height: 100%; object-fit: cover; filter: blur(5px) brightness(.66); }
-[data-theme="light"] .cover-room { opacity: .34; }
+.cover-room img { width: 100%; height: 100%; object-fit: cover; filter: blur(4px) brightness(.82); }
+.cover-room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #080706 1%, #080706eb 24%, #08070666 61%, #08070624),
+    linear-gradient(180deg, #090807cc, transparent 30%, transparent 52%, #090807 92%);
+}
 .cover-stage {
   position: relative;
   display: flex;
@@ -126,8 +133,14 @@ html body { background: var(--paper); color: var(--ink); }
   white-space: nowrap;
   margin-left: -.04em;
 }
-#cover-title > * { display: inline-block; }
-#cover-title em { letter-spacing: -.085em; color: var(--gold); }
+.wordmark {
+  display: block;
+  height: auto;
+}
+.mast .wordmark { width: clamp(90px, 8vw, 126px); }
+.foot-brand .wordmark { width: clamp(142px, 14vw, 210px); }
+#cover-title .wordmark { width: 2.95em; }
+.viewer-top .wordmark { width: clamp(84px, 11vw, 112px); }
 .cover-tagline { color: var(--muted); font: 500 clamp(23px,2vw,42px)/1.2 var(--serif); letter-spacing: -.015em; }
 .cover-actions, .cover-info { display: flex; gap: 15px; align-items: center; }
 .cover-actions { margin-top: clamp(26px,2.7vw,54px); }
@@ -174,8 +187,6 @@ html body { background: var(--paper); color: var(--ink); }
 }
 @media (prefers-reduced-motion: no-preference) {
   #cover-title > * { animation: cover-title-appear 2s cubic-bezier(.22,.62,.25,1) both; }
-  #cover-title em { animation-delay: .14s; }
-  #cover-title span:last-child { animation-delay: .28s; }
   @keyframes cover-title-appear {
     from { opacity: 0; transform: translateY(.24em); }
     to { opacity: 1; transform: none; }
@@ -251,7 +262,8 @@ html body { background: var(--paper); color: var(--ink); }
 @media (max-width: 760px) {
   :root { --bar-height: 66px; --pad: clamp(18px,5vw,32px); }
   .mast .mast-row { gap: 0; }
-  .mast .mast-book, .mast:has(+ main .restaurant-cover) .mast-phone { display: none; }
+  .mast .mast-book { display: none; }
+  .mast:has(+ main .restaurant-cover) .mast-phone { margin-right: auto; font-size: 15px; }
   .mast .brand { gap: 8px; }
   .mast .brand .brand-name { font-size: 24px; }
   .mast .mark { transform: scale(.85); margin-inline: -3px; }
@@ -271,7 +283,7 @@ html body { background: var(--paper); color: var(--ink); }
   .cover-stage { min-height: 0; display: flex; flex-direction: column-reverse; align-items: stretch; }
   .cover-copy { padding: 20px 0 0; }
   .cover-year { font-size: 11px; gap: 10px; }
-  #cover-title { margin-block: 9px; font-size: 15.6vw; }
+  #cover-title { margin-block: 9px; font-size: 19vw; }
   .cover-tagline { font-size: clamp(17px,5vw,28px); max-width: none; }
   .cover-actions { margin-top: 15px; gap: 10px; }
   .cover-actions .btn { font-size: clamp(13px,3.55vw,16px); min-height: 48px; gap: 8px; padding: 12px; }
@@ -279,7 +291,11 @@ html body { background: var(--paper); color: var(--ink); }
   .cover-actions .btn-line { flex: 1; }
   .cover-info { margin-top: 7px; justify-content: space-between; gap: 5px; }
   .cover-info a, .cover-hours button { font-size: clamp(12px,3.31vw,16px); }
-  .cover-room { inset: 12% 0 0; mask-image: linear-gradient(0deg, transparent 22%, #000 53%, transparent 98%); }
+  .cover-room img { object-position: 63% center; filter: blur(3px) brightness(.85); }
+  .cover-room::after {
+    background: linear-gradient(150deg, #080706 3%, #080706dc 21%, #08070640 57%, transparent 73%),
+      linear-gradient(180deg, #08070655, transparent 23%, #08070666 41%, transparent 57%, #090807 79%);
+  }
   .dish-in-hand { position: relative; inset-block: auto; width: 87vw; margin: 0 0 10px auto; height: clamp(170px,52vw,340px); }
   .direction-cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
   .direction-card { aspect-ratio: 1.7; }

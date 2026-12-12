@@ -88,7 +88,7 @@ export function VisitInfo({ lang = "ru" }) {
 }
 export function StoryHeader({ kicker, title, subtitle, shot, children, lang = "ru" }) {
   const companionShots = {
-    escargots: [shots.octopus, shots.steak],
+    escargots: [shots.octopus, shots.ravioli, shots.cremeBrulee],
     brunch: [shots.salon, shots.bar],
     occasion: [shots.champagne, shots.salon],
     couple: [shots.occasion, shots.champagne],

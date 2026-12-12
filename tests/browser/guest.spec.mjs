@@ -50,15 +50,12 @@ test("Поиск, смена категории и пустое состояни
 });
 test("Обложка, просмотр, клавиатура и возврат фокуса", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: /02 Кухня/ }).click();
-  await expect(page.locator(".hero-media [aria-hidden=false] img")).toHaveAttribute(
-    "src",
-    /escargots.webp$/,
-  );
-  const open = page.getByRole("button", { name: "Смотреть фото" });
+  await expect(page.locator(".hero-media")).toHaveCount(0);
+  const open = page.locator(".cuisine .photo-card").first();
   await open.click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
+  await expect(dialog.locator(".viewer-top .wordmark")).toHaveAttribute("src", /cafe-de-paris\.svg$/);
   await expect(dialog.locator(".viewer-bottom")).toContainText(
     "Бургундские улитки",
   );
@@ -198,10 +195,10 @@ test("Листание пальцем в полноэкранной галере
   });
   const page = await ctx.newPage();
   await page.goto("./");
-  await page.getByRole("button", { name: "Смотреть фото" }).tap();
+  await page.locator("#interior .photo-card").first().tap();
   const dialog = page.getByRole("dialog");
   await expect(dialog.locator(".viewer-bottom")).toContainText(
-    "Вечерний зал",
+    "Зал в дневном свете",
   );
   const session = await ctx.newCDPSession(page);
   const point = (x) => [{ x, y: 400 }];
@@ -222,7 +219,7 @@ test("Листание пальцем в полноэкранной галере
     touchPoints: [],
   });
   await expect(dialog.locator(".viewer-bottom")).toContainText(
-    "У барной стойки",
+    "Столы у банкетки",
   );
   await ctx.close();
 });
