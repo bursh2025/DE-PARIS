@@ -37,16 +37,29 @@ export default function MenuPhotoStrip() {
         if (pixels) { el.scrollLeft += pixels; fraction -= pixels; }
       }
       previous = now;
-      frame = requestAnimationFrame(tick);
+      if (visible && !paused && active === null && !reduced.matches) frame = requestAnimationFrame(tick);
     }
     const resize = new ResizeObserver(measure);
     resize.observe(el.children[0]);
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    const resume = () => {
+      cancelAnimationFrame(frame);
+      if (visible && !paused && active === null && !reduced.matches) frame = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      resume();
+    });
     observer.observe(el);
     measure();
     el.addEventListener("scroll", wrap);
-    frame = requestAnimationFrame(tick);
-    return () => { resize.disconnect(); observer.disconnect(); el.removeEventListener("scroll", wrap); cancelAnimationFrame(frame); };
+    reduced.addEventListener("change", resume);
+    return () => {
+      resize.disconnect();
+      observer.disconnect();
+      el.removeEventListener("scroll", wrap);
+      reduced.removeEventListener("change", resume);
+      cancelAnimationFrame(frame);
+    };
   }, [paused,active]);
   return <section id="menu-photos" className="menu-strip" aria-label={en ? "Menu photo gallery" : "Фотолента блюд меню"}>
     <div ref={rail} className="menu-strip-rail"

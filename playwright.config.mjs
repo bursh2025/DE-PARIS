@@ -17,7 +17,7 @@ export default defineConfig({
   webServer: {
     command: "node scripts/preview.mjs",
     url: "http://127.0.0.1:" + port + prefix + "/",
-    env: { PORT: port },
+    env: { PORT: port, TELEGRAM_DISABLED: "1" },
     reuseExistingServer: !process.env.CI,
   },
   reporter: "list",

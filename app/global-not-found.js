@@ -1,6 +1,8 @@
 import RestaurantLayout from "./_pages/RestaurantLayout";
 import { localPath } from "../lib/locale";
 
+export const metadata = { title: "Страница не найдена · Café de Paris", robots: { index: false, follow: false } };
+
 export default function NotFound() {
   return (
     <RestaurantLayout lang="ru" notFound>

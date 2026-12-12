@@ -58,7 +58,7 @@ export default function ScrollEntrances() {
     const targets = new WeakMap();
     const active = new Set();
     const blocks = document.querySelectorAll(
-      "#content > :is(section, aside, .facts):not(.hero, #specials), body > footer",
+      "#content > :is(section, aside, .facts):not(.restaurant-cover, .hero, #specials), .service-section, .service-inquiry, body > footer",
     );
 
     function play(elements, name) {

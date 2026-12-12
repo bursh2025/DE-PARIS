@@ -6,6 +6,7 @@ import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/cyrillic-400.css";
 import "../site.css";
 import "../revisions.css";
+import "../restaurant-theme.css";
 import "../../components/entrances.css";
 import { Header, Footer } from "../../components/Shell";
 import FocusInput from "../../components/FocusInput";
@@ -44,8 +45,9 @@ export default function RestaurantLayout({ children, lang, notFound = false }) {
     sameAs: [instagram],
   };
   return (
-    <html lang={lang}>
+    <html lang={lang} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('cafe-de-paris-theme')==='light')document.documentElement.dataset.theme='light'}catch{}" }} />
         {!notFound && <script dangerouslySetInnerHTML={{ __html: preferredLocaleScript }} />}
       </head>
       <body>
@@ -66,7 +68,7 @@ export default function RestaurantLayout({ children, lang, notFound = false }) {
           <main id="content" tabIndex="-1">
             {children}
           </main>
-          <Footer demo={!indexable} />
+          <Footer />
           <ScrollEntrances />
         </LocaleProvider>
       </body>

@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Icon from "./Icon";
 import { GalleryDialog } from "./Gallery";
 import { path, tel } from "../lib/site";
 import Ruble from "./Ruble";
@@ -25,6 +26,7 @@ const text = {
 export default function MenuList({ brunchOnly = false }) {
   const lang = useLocale();
   const t = text[lang];
+  const search = useRef(null);
   const [expanded, setExpanded] = useState(null);
   const [chosen, setChosen] = useState(null),
     [query, setQuery] = useState("");
@@ -32,17 +34,17 @@ export default function MenuList({ brunchOnly = false }) {
     const dish = new URLSearchParams(location.search).get("dish");
     if (dish) setQuery(dish);
   }, []);
-  const pool = getMenu(lang).filter((d) =>
-    brunchOnly ? d.categoryKey === "Бранчи" : d.categoryKey !== "Бранчи",
-  );
-  const rank = (c) => (menuCategoryOrder.includes(c) ? menuCategoryOrder.indexOf(c) : menuCategoryOrder.length);
-  const groups = [...new Set(pool.map((d) => d.categoryKey))].sort(
-    (a, b) => rank(a) - rank(b),
-  );
-  const items = pool.filter(
+  const { pool, groups } = useMemo(() => {
+    const pool = getMenu(lang).filter(d => (d.categoryKey === "Бранчи") === brunchOnly);
+    const rank = c => menuCategoryOrder.includes(c) ? menuCategoryOrder.indexOf(c) : menuCategoryOrder.length;
+    const groups = [...new Set(pool.map(d => d.categoryKey))].sort((a,b) => rank(a) - rank(b));
+    return { pool, groups };
+  }, [lang, brunchOnly]);
+  const items = useMemo(() => pool.filter(
     (d) => (chosen === null || chosen === d.categoryKey) && menuMatchesQuery(d, query),
-  );
-  const pictures = items.filter(d => d.photo);
+  ), [pool, chosen, query]);
+  const pictures = useMemo(() => items.filter(d => d.photo)
+    .map(d => ({file: d.photo, title: d.name, alt: d.name})), [items]);
   return (
     <section className="menu-list section-pad" id="carte">
       <div className="section-lead">
@@ -53,7 +55,9 @@ export default function MenuList({ brunchOnly = false }) {
         {!brunchOnly && (
           <label className="find-dish">
             <span>{t.search}</span>
+            <Icon name="search" />
             <input
+              ref={search}
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -68,7 +72,10 @@ export default function MenuList({ brunchOnly = false }) {
             <button
               key={c ?? "all"}
               aria-pressed={c === chosen}
-              onClick={() => setChosen(c)}
+              onClick={event => {
+                setChosen(c);
+                event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
+              }}
             >
               {c === null ? t.all : categoryName(c, lang)}
             </button>
@@ -81,7 +88,7 @@ export default function MenuList({ brunchOnly = false }) {
           {brunchOnly ? t.brunchCount : t.count} · {items.length}
         </span>
       </div>
-      {expanded && <GalleryDialog items={pictures.map(d => ({file: d.photo, title: d.name, alt: d.name}))} initial={pictures.indexOf(expanded)} onClose={() => setExpanded(null)} />}
+      {expanded && <GalleryDialog items={pictures} initial={pictures.findIndex(p => p.file === expanded.photo)} onClose={() => setExpanded(null)} />}
       {groups.map((c) => {
         const dishes = items.filter((d) => d.categoryKey === c);
         if (!dishes.length) return null;
@@ -91,7 +98,7 @@ export default function MenuList({ brunchOnly = false }) {
               <li key={d.name} className={d.photo ? "illustrated" : "dish-text"}>
                 {d.photo && (
                   <button type="button" className="dish-preview" aria-label={t.preview + d.name} onClick={() => setExpanded(d)}>
-                    <img src={path("/images/" + d.photo + ".webp")} alt="" loading="lazy" decoding="async" />
+                    <img src={path("/images/" + d.photo + "-sm.webp")} alt="" loading="lazy" decoding="async" />
                   </button>
                 )}
                 <div className="dish-name">
@@ -146,13 +153,15 @@ export default function MenuList({ brunchOnly = false }) {
         );
       })}
       {!items.length && (
-        <div className="no-results">
+        <div className="no-results" role="status">
           <h3>{t.none}</h3>
+          <p>{lang === "en" ? "Try a shorter name or choose another category." : "Попробуйте часть названия или выберите другую категорию."}</p>
           <button
             className="btn btn-line"
             onClick={() => {
               setChosen(null);
               setQuery("");
+              search.current?.focus();
             }}
           >
             {t.reset}

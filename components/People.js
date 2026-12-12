@@ -36,6 +36,11 @@ function photosFor(items, lang) {
   });
 }
 
+export function peopleAlbums(lang) {
+  return [people.team, people.guests].map(items =>
+    photosFor(items, lang).map(shot => ({ ...shot, title: shot.alt })));
+}
+
 export function Team({ lang = "ru" }) {
   return <PeopleGrid id="team" lang={lang} title={<>{lang === "en" ? "The team at " : "Люди "}<em>Café de Paris</em></>}
     items={photosFor(people.team, lang)} />;

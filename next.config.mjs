@@ -11,7 +11,9 @@ if (
   throw new Error("Для индексации укажите официальный HTTPS-домен в SITE_URL");
 }
 export default {
-  output: "export",
+  ...(process.env.STATIC_EXPORT === "1"
+    ? { output: "export" }
+    : { pageExtensions: ["js", "jsx", "ts", "tsx", "mjs"] }),
   experimental: { globalNotFound: true },
   trailingSlash: true,
   basePath,

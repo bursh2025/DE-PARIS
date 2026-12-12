@@ -1,6 +1,6 @@
 import MenuList from "../../components/MenuList";
 import { BookingLink, StoryHeader } from "../../components/Sections";
-import { shots } from "../../lib/site";
+import { menuPdf, shots } from "../../lib/site";
 import { localPath } from "../../lib/locale";
 export default function Menu({ lang = "ru" }) {
   const en = lang === "en";
@@ -18,6 +18,9 @@ export default function Menu({ lang = "ru" }) {
         </a>
         <a className="btn btn-glass" href={localPath("/brunch/", lang)}>
           {en ? "Brunch menu" : "Меню бранчей"}
+        </a>
+        <a className="btn btn-glass" href={menuPdf}>
+          {en ? "Restaurant menu (PDF)" : "Меню ресторана (PDF)"}
         </a>
       </StoryHeader>
       <MenuList />

@@ -10,6 +10,7 @@ export default function Photo({
   className = "",
   decorative = false,
   fullSize = false,
+  thumbnail = false,
 }) {
   const lang = useLocale();
   const localized = useMemo(() => localizePhoto(shot, lang), [shot, lang]);
@@ -17,7 +18,7 @@ export default function Photo({
     <picture data-layout={shot.layout} className={"photo " + className}>
       {!fullSize && (
         <source
-          media="(max-width: 650px)"
+          media={thumbnail ? undefined : "(max-width: 650px)"}
           srcSet={path("/images/" + shot.file + "-sm.webp")}
         />
       )}

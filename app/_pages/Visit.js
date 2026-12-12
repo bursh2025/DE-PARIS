@@ -7,7 +7,7 @@ export default function Visit({ lang = "ru" }) {
       <StoryHeader
         lang={lang}
         kicker={en ? "Café de Paris · Minsk" : "Café de Paris · Минск"}
-        title={en ? "8 Karla Marksa Street" : "Карла Маркса, 8"}
+        title={en ? "8 Karla Marksa Street" : "Карла Маркса, 8"}
         subtitle={en ? "In the historic centre, a short walk from Ploshcha Lienina metro station." : "В историческом центре, в пешей доступности от станции метро «Площадь Ленина»."}
         shot={shots.bar}
       >

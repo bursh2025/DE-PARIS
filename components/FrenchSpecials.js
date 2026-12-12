@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useAnimate, useInView, useReducedMotion } from "motion/react";
+import { useAnimate, useInView, useReducedMotion } from "motion/react";
 import { path, tel } from "../lib/site";
 import { useLocale } from "./Locale";
 import Ruble from "./Ruble";
@@ -87,25 +87,19 @@ export default function FrenchSpecials({ escargots }) {
       <p>{en ? "Start with escargots, served hot in garlic and parsley butter. The chef pairs octopus with Grana Padano mousse and sweet potato purée." : "Начните с горячих эскарго в зелёном масле. Для осьминога шеф выбрал другой акцент — мусс из Грана Падано и сладкое пюре из батата."}</p>
       <button type="button" className="btn btn-line" aria-haspopup="dialog" onClick={() => open(0)}>{en ? "How we prepare them" : "Как готовят блюда"}</button>
     </div>
-    {menuPlates.map((p, index) => <motion.button key={p.image} type="button" className="special-plate" aria-haspopup="dialog"
-      initial={false} whileHover={reduced ? undefined : "hover"} whileTap={reduced ? undefined : "press"}
+    {menuPlates.map((p, index) => <button key={p.image} type="button" className="special-plate" aria-haspopup="dialog"
       aria-label={en ? "How we prepare " + dishes[index].name : "Как готовят блюдо «" + dishes[index].name + "»"} onClick={() => open(index)}>
       <span className="plate-arrival">
-        <motion.img variants={{ hover: { y: -7, scale: 1.035, rotate: index ? 1 : -2 }, press: { scale: .98 } }}
-          transition={{ type: "spring", stiffness: 200, damping: 23 }}
-          src={path("/images/" + p.image + ".webp")} alt="" loading="lazy" decoding="async" />
+        <img src={path("/images/" + p.image + ".webp")} alt="" loading="lazy" decoding="async" />
       </span>
       <span className="plate-rule" aria-hidden="true" />
       <span className="plate-line"><span className="plate-name">{p.title}</span><PortionPrice dish={dishes[index]} lang={lang} /></span>
-    </motion.button>)}
+    </button>)}
     <dialog className="special-dialog" ref={dialog} aria-labelledby="recipe-heading"
       onClick={e => { if (e.target === e.currentTarget) dialog.current.close(); }}>
       <div className="special-dialog-inner">
         <button className="special-close" type="button" aria-label={en ? "Close dialog" : "Закрыть окно"} onClick={() => dialog.current.close()}>×</button>
-        <div className="recipe-image"><motion.img key={plate.image}
-          initial={reduced ? false : { opacity: .2, scale: .92, rotate: -2 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: .45, ease: [.2,.8,.2,1] }}
-          src={path("/images/" + plate.image + ".webp")} alt="" /></div>
+        <div className="recipe-image"><img key={plate.image} loading="lazy" src={path("/images/" + plate.image + ".webp")} alt="" /></div>
         <div className="recipe-info">
           <div className="recipe-switch" role="group" aria-label={en ? "Choose a dish" : "Выбрать блюдо"}>
             {menuPlates.map((p, index) => <button type="button" key={p.image} aria-pressed={selected === index}

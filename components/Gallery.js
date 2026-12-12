@@ -236,7 +236,7 @@ export function PhotoRail({ items, label, captions = true }) {
             aria-label={labels.enlarge + item.title}
           >
             <div className="card-image">
-              <Photo shot={item} />
+              <Photo shot={item} thumbnail />
               <span className="expand-icon" aria-hidden="true">
                 ⛶
               </span>

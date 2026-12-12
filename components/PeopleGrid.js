@@ -13,7 +13,7 @@ export default function PeopleGrid({ id, title, items, lang }) {
       <div className="people-grid">
         {items.map((shot, index) => (
           <button key={shot.file} type="button" aria-label={(lang === "en" ? "Enlarge photo: " : "Увеличить фото: ") + shot.alt} onClick={() => setActive(index)}>
-            <Photo shot={shot} />
+            <Photo shot={shot} thumbnail />
           </button>
         ))}
       </div>

@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { tel, phone, instagram, telegram } from "../lib/site";
-import { bookingUrl, localizedNav, localPath } from "../lib/locale";
+import { tel, phone, instagram, telegram, whatsapp, path } from "../lib/site";
+import ThemeSwitch from "./ThemeSwitch";
+import Icon from "./Icon";
+import { bookingUrl, homePreviews, localizedNav, localPath } from "../lib/locale";
 import { useLocale } from "./Locale";
 
 function LanguageSwitch({ lang, links }) {
@@ -10,7 +12,7 @@ function LanguageSwitch({ lang, links }) {
   const en = lang === "en";
   const target = en ? "ru" : "en";
   const current = pathname.replace(/^\/en(?=\/|$)/, "").replace(/\/?$/, "/");
-  const route = links.some(([href]) => href === current) ? current : "/";
+  const route = homePreviews.includes(current) || links.some(([href]) => href === current) ? current : "/";
   const href = localPath(route, target) + "?lang=" + target;
 
   function switchLanguage(event) {
@@ -44,6 +46,8 @@ export function Header() {
   const lang = useLocale();
   const en = lang === "en";
   const links = localizedNav(lang);
+  const current = (usePathname() || "/").replace(/^\/en(?=\/|$)/, "").replace(/\/?$/, "/");
+  const home = localPath(homePreviews.includes(current) ? current : "/", lang);
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
   useEffect(() => {
@@ -54,40 +58,43 @@ export function Header() {
         toggle.current?.focus();
       }
     };
-    const resize = () => {
-      if (window.innerWidth > 820) setOpen(false);
+    const outside = e => {
+      if (!e.target.closest(".mast")) setOpen(false);
     };
     document.addEventListener("keydown", close);
-    window.addEventListener("resize", resize);
+    document.addEventListener("pointerdown", outside);
     return () => {
       document.removeEventListener("keydown", close);
-      window.removeEventListener("resize", resize);
+      document.removeEventListener("pointerdown", outside);
     };
   }, [open]);
   return (
-    <header className={"mast" + (open ? " is-open" : "")}>
+    <header className={"mast" + (open ? " is-open" : "")}
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
       <div className="mast-row">
         <a
-          href={localPath("/", lang)}
+          href={home}
           aria-label={en ? "Café de Paris — home" : "Café de Paris — главная"}
           className="brand"
         >
           <Mark />
-          <span>Café de Paris</span>
+          <span className="brand-name">Café <i>de</i> Paris</span>
         </a>
         <nav className="nav-wide" aria-label={en ? "Main navigation" : "Основная навигация"}>
-          {links.map(([url, label]) => (
-            <a href={localPath(url, lang)} key={url}>
+          {links.slice(0, 4).map(([url, label]) => (
+            <a href={localPath(url, lang)} key={url} aria-current={current === url ? "page" : undefined}>
               {label}
             </a>
           ))}
         </nav>
+        <a className="mast-phone" href={tel} data-action="phone_click">{phone}</a>
         <a className="mast-book" href={bookingUrl(lang)} data-action="booking_click"
           aria-label={en ? "Book a table" : "Забронировать стол"}>
           <span className="mast-book-full">{en ? "Book a table" : "Забронировать стол"}</span>
           <span className="mast-book-short" aria-hidden="true">{en ? "Book" : "Бронь"}</span>
         </a>
         <LanguageSwitch lang={lang} links={links} />
+        <ThemeSwitch en={en} />
         <button
           className="mobile-toggle"
           ref={toggle}
@@ -99,6 +106,7 @@ export function Header() {
         >
           <span />
           <span />
+          <span />
         </button>
       </div>
       <nav
@@ -106,28 +114,39 @@ export function Header() {
         className="nav-small"
         aria-label={en ? "Mobile navigation" : "Мобильная навигация"}
         hidden={!open}
+        onClick={e => { if (e.target.closest("a")) setOpen(false); }}
       >
+        <a href={home}>{en ? "Home" : "Главная"}</a>
         {links.map(([url, label]) => (
-          <a key={url} href={localPath(url, lang)}>
+          <a key={url} href={localPath(url, lang)} aria-current={current === url ? "page" : undefined}>
             {label}
           </a>
         ))}
+        <a href={home + "#interior"}>{en ? "Gallery" : "Галерея"}</a>
+        <a href={bookingUrl(lang)} data-action="booking_click">{en ? "Book a table" : "Забронировать стол"}</a>
         <a href={tel}>{phone}</a>
+        <div className="menu-socials">
+          <a href={instagram}><img src={path("/images/tilda/instagram.webp")} alt="Instagram" width="22" height="22" /></a>
+          <a href={whatsapp}><img src={path("/images/tilda/whatsapp.webp")} alt="WhatsApp" width="22" height="22" /></a>
+          <a href={telegram}>Telegram</a>
+        </div>
       </nav>
     </header>
   );
 }
-export function Footer({ demo }) {
+export function Footer() {
   const lang = useLocale();
   const en = lang === "en";
+  const current = (usePathname() || "/").replace(/^\/en(?=\/|$)/, "").replace(/\/?$/, "/");
+  const preview = homePreviews.includes(current);
   return (
-    <footer className="foot" id="footer">
+    <footer className={preview ? "foot foot-preview" : "foot"} id="footer">
       <div className="foot-top">
         <div className="foot-contact">
-          <a className="foot-brand" href={localPath("/", lang)}>
+          <a className="foot-brand" href={localPath(preview ? current : "/", lang)}>
             Café <i>de</i> Paris
           </a>
-          <a href={localPath("/visit/", lang)}>{en ? "8 Karla Marksa Street, Minsk" : "Минск, ул. Карла Маркса, 8"}</a>
+          {!preview && <a href={localPath("/visit/", lang)}>{en ? "8 Karla Marksa Street, Minsk" : "Минск, ул. Карла Маркса, 8"}</a>}
         </div>
         <nav className="foot-nav" aria-label={en ? "Footer navigation" : "Навигация в подвале"}>
           {localizedNav(lang).map(([url, label]) => (
@@ -136,23 +155,21 @@ export function Footer({ demo }) {
             </a>
           ))}
         </nav>
-        <div className="foot-book">
+        {!preview && <div className="foot-book">
           <a className="btn btn-cream" href={bookingUrl(lang)} data-action="booking_click">
             {en ? "Book online" : "Забронировать онлайн"}
           </a>
           <a href={tel} data-action="phone_click">{phone}</a>
-        </div>
+        </div>}
       </div>
       <div className="foot-bottom">
         <div className="foot-social">
-          <a href={instagram}>Instagram</a>
-          <a href={telegram}>{en ? "Telegram channel" : "Telegram-канал"}</a>
+          <a href={instagram}><Icon name="instagram" size={17} />Instagram</a>
+          <a href={telegram}><Icon name="telegram" size={17} />{en ? "Telegram channel" : "Telegram-канал"}</a>
+          <a href={whatsapp}><Icon name="whatsapp" size={17} />WhatsApp</a>
         </div>
-        {demo && (
-          <p className="demo-note">
-            {en ? "Presentation demo · Team and guest photographs come from the restaurant. Images of dishes and dinner for two were created from references." : "Демоверсия для презентации · Фотографии команды и гостей из материалов ресторана. Иллюстрации блюд и ужина вдвоём созданы по референсам"}
-          </p>
-        )}
+        <p className="foot-legal">{en ? "Sportunion-Delta LLC · Tax ID 191622119" : "ООО «Спортюнион-Дельта» · УНП 191622119"}<br/>
+          {en ? "220030 Minsk, 8 Karla Marksa Street" : "220030, г. Минск, ул. Карла Маркса, д. 8"}</p>
       </div>
     </footer>
   );

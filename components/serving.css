@@ -1,0 +1,121 @@
+/* Every layer uses the same coordinate system, including on narrow screens. */
+.serving-stage {
+  position: relative;
+  width: min(100%, 130cqh);
+  aspect-ratio: 13 / 10;
+  pointer-events: none;
+  user-select: none;
+}
+.serving-fallback { width: 100%; height: 100%; object-fit: contain; object-position: right; }
+.serving-stage picture { display: block; position: absolute; }
+.serving-stage img { width: 100%; height: auto; }
+.layer-plate-hand { width: 100%; bottom: 0; right: 0; }
+.serving-finish { position: absolute; inset: 0; display: none; }
+.layer-dish { width: 58%; left: 20.6%; bottom: 48.2%; transform-origin: 50% 91%; }
+.serving-shadow {
+  position: absolute;
+  width: 56%;
+  height: 12.5%;
+  left: 23%;
+  top: 35.9%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, #301905eb 42%, #4425069c 70%, transparent);
+  transform: rotate(-1.7deg);
+}
+.serving-note {
+  position: absolute;
+  width: 44%;
+  left: -1%;
+  top: 72%;
+  transform: rotate(-6deg);
+  stroke: var(--gold);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 760px) {
+  .serving-note { width: 65%; left: -31%; top: 67%; stroke-width: 2.7; }
+}
+@media (min-width: 761px) and (max-width: 880px) {
+  .serving-note { width: 38%; left: 7%; top: 76%; }
+}
+.serving-steam {
+  position: absolute;
+  width: 30%;
+  left: 33%;
+  bottom: 68%;
+  stroke: #fff6db;
+  stroke-width: 8;
+  filter: blur(clamp(2px, .34vw, 7px));
+  overflow: visible;
+}
+[data-theme="light"] .serving-steam { stroke: #fff; }
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .dish-in-hand[data-phase="loading"] .serving-stage {
+    animation: await-layers 5s step-end;
+  }
+  @keyframes await-layers { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dish-in-hand[data-phase="entering"] {
+    --landing: 2.64s;
+    transform-origin: right 65%;
+    animation: serving-arrival 1.95s .08s cubic-bezier(.21,.57,.29,1) backwards;
+  }
+  [data-phase="entering"] .serving-stage {
+    transform-origin: right 65%;
+    animation: serving-weight .62s var(--landing) both;
+  }
+  [data-phase="entering"] .layer-dish {
+    animation: drop-food .94s calc(var(--landing) - .94s) cubic-bezier(.42,.12,.76,.55) both;
+  }
+  [data-phase="entering"] .serving-shadow {
+    animation: focus-shadow .86s calc(var(--landing) - .86s) ease-in both;
+  }
+  @keyframes serving-arrival {
+    from { transform: translate(102%, 5%) rotate(2deg); }
+    to { transform: none; }
+  }
+  @keyframes drop-food {
+    from { opacity: 0; transform: translateY(-53%) rotate(-3deg) scale(.55); }
+    38% { opacity: 1; }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes focus-shadow {
+    from { opacity: 0; transform: scale(1.35,1.8); }
+    to { opacity: 1; transform: rotate(-1.7deg); }
+  }
+  @keyframes serving-weight {
+    0% { transform: none; animation-timing-function: ease-out; }
+    23% { transform: translateY(1.05%) rotate(-.72deg); animation-timing-function: ease-in-out; }
+    76% { transform: translateY(-.1%) rotate(.06deg); animation-timing-function: ease-in-out; }
+    100% { transform: none; }
+  }
+
+  [data-phase="served"][data-scrolled="true"] .serving-finish { display: block; }
+  .serving-note path { stroke-dasharray: 1; animation: serving-ink .38s linear both; }
+  .serving-note path:nth-child(2) { animation-delay: .32s; }
+  .serving-note path:nth-child(3) { animation-delay: .65s; animation-duration: .75s; }
+  .serving-note path:nth-child(4) { animation-delay: 1.4s; animation-duration: .24s; }
+  .serving-note path:nth-child(5) { animation-delay: 1.68s; animation-timing-function: ease-out; stroke-width: 1.4; }
+  @keyframes serving-ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .serving-steam path { animation: serving-heat 2.8s ease-out both; transform-origin: center bottom; }
+  .serving-steam path:nth-child(2) { animation-delay: .55s; }
+  .serving-steam path:nth-child(3) { animation-delay: .24s; }
+  @keyframes serving-heat {
+    0% { opacity: 0; transform: scale(.65) translateY(15%); }
+    30% { opacity: .24; }
+    100% { opacity: 0; transform: translate(8%, -38%) scale(1.12); }
+  }
+
+  /* Keep links available even when the first row is already in view. */
+  .restaurant-cover:has([data-scrolled="false"]) .direction-card picture { opacity: .78; transform: scale(1.06); }
+  .restaurant-cover:has([data-scrolled="true"]) .direction-card picture {
+    transition: opacity .72s var(--ease), transform 1.15s var(--ease);
+    transition-delay: var(--reveal, 0s);
+  }
+  .direction-card:nth-child(2) { --reveal: .09s; }
+  .direction-card:nth-child(3) { --reveal: .18s; }
+  .direction-card:nth-child(4) { --reveal: .27s; }
+}

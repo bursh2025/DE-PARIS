@@ -30,8 +30,24 @@ export default function LocationMap({ lang }) {
   const en = (lang ?? locale) === "en";
   const panel = useRef(null);
   const activeDrag = useRef(null);
+  const [loadAerial, setLoadAerial] = useState(false);
   const [dimensions, setDimensions] = useState({ width: 640, height: 430 });
   const [camera, setCamera] = useState({ level: 0, ...centre });
+
+  useEffect(() => {
+    if (!window.IntersectionObserver) {
+      setLoadAerial(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setLoadAerial(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "1500px 0px" });
+    observer.observe(panel.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const element = panel.current;
@@ -109,7 +125,7 @@ export default function LocationMap({ lang }) {
           onKeyDown={keyMove} onPointerDown={beginDrag} onPointerMove={moveDrag}
           onLostPointerCapture={() => { activeDrag.current = null; }}
         >
-          <image className="cdp-map__aerial" href={path("/map/centre-detail.webp")} x="0" y="0" width={area.width} height={area.height} />
+          {loadAerial && <image className="cdp-map__aerial" href={path("/map/centre-detail.webp")} x="0" y="0" width={area.width} height={area.height} />}
           <polygon points={wing} className="cdp-map__wing" />
           {roads.filter((road) => !compact || road.major || camera.level).map((road) => (
             <g key={road.ru} transform={`translate(${road.x} ${road.y}) rotate(${road.angle}) scale(${unit})`}>

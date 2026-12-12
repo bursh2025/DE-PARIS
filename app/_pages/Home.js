@@ -3,6 +3,7 @@ import { interiors } from "../../lib/interiors";
 import MenuPhotoStrip from "../../components/MenuPhotoStrip";
 import MenuRibbon from "../../components/MenuRibbon";
 import Hero from "../../components/Hero";
+import RestaurantGallery from "../../components/RestaurantGallery";
 import Ruble from "../../components/Ruble";
 import { Team, Guests } from "../../components/People";
 import Photo from "../../components/Photo";
@@ -20,7 +21,7 @@ export default function Home({ lang = "ru" }) {
   const dessert = menu.find((item) => item.name === "Крем-брюле");
   return (
     <>
-      <Hero />
+      <Hero lang={lang} />
       <div className="facts">
         <div>
           <small>{en ? "Address" : "Адрес"}</small>
@@ -84,6 +85,7 @@ export default function Home({ lang = "ru" }) {
         </a>
       </section>
       <FrenchSpecials escargots={menu.find(item => item.name === "Бургундские улитки")} />
+      <RestaurantGallery />
       <section className="section-pad interior-gallery" id="interior">
         <Intro lang={lang} title={en ? "The interior" : "Интерьер"} />
         <PhotoRail captions={false} items={interiors} label={en ? "Inside Café de Paris" : "Интерьер Café de Paris"} />

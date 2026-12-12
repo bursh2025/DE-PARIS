@@ -1,8 +1,11 @@
 import http from "node:http";
+import { createGzip } from "node:zlib";
+import { pipeline } from "node:stream";
 import { createReadStream } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { extname, resolve, sep, join } from "node:path";
 import { spawn } from "node:child_process";
+import { receiveOrder, startNotifications } from "./orders.mjs";
 const root = resolve("out"),
   port = Number(process.env.PORT || 4173);
 const source = await readFile(join(root, "index.html"), "utf8");
@@ -27,6 +30,10 @@ const server = http.createServer(async (req, res) => {
     const pathname = decodeURIComponent(
       new URL(req.url, "http://127.0.0.1").pathname,
     );
+    if (pathname === prefix + "/api/orders/") {
+      await receiveOrder(req, res);
+      return;
+    }
     if (prefix && (pathname === "/" || pathname === prefix)) {
       res.writeHead(302, { Location: prefix + "/" }).end();
       return;
@@ -42,13 +49,23 @@ const server = http.createServer(async (req, res) => {
     }
     const st = await stat(file);
     if (st.isDirectory()) file = join(file, "index.html");
-    await stat(file);
-    res.writeHead(200, {
-      "Content-Type": types[extname(file)] || "application/octet-stream",
-    });
-    createReadStream(file)
-      .on("error", () => res.destroy())
-      .pipe(res);
+    const { size } = await stat(file);
+    const extension = extname(file);
+    res.setHeader("Content-Type", types[extension] || "application/octet-stream");
+    const streams = [createReadStream(file)];
+    if (size > 1024 && [".html", ".js", ".css", ".json", ".txt", ".svg", ".xml"].includes(extension)) {
+      res.setHeader("Vary", "Accept-Encoding");
+      const encodings = req.headers["accept-encoding"] || "";
+      const acceptsGzip = encodings.split(",").some(value => {
+        const [name, quality = "1"] = value.trim().toLowerCase().split(/\s*;\s*q=/);
+        return name === "gzip" && Number(quality) > 0;
+      });
+      if (acceptsGzip) {
+        res.setHeader("Content-Encoding", "gzip");
+        streams.push(createGzip());
+      }
+    }
+    pipeline(...streams, res, () => {});
   } catch {
     res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
     createReadStream(join(root, "404.html"))
@@ -58,6 +75,7 @@ const server = http.createServer(async (req, res) => {
 });
 const openBrowser = process.argv.includes("--open");
 server.on("listening", () => {
+  startNotifications();
   const url = "http://127.0.0.1:" + server.address().port + prefix + "/";
   console.log(url);
   if (openBrowser && process.platform === "win32") {

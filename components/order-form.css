@@ -1,0 +1,105 @@
+.service-page .service-inquiry {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 6vw, 100px);
+  scroll-margin-top: 12px;
+}
+.service-page .service-inquiry > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: start;
+  gap: 20px;
+}
+.service-inquiry:focus, .order-receipt:focus { outline: none; }
+.order-intro p, .order-receipt p { color: var(--muted); line-height: 1.6; max-width: 39ch; }
+.order-intro a { color: var(--gold); }
+.order-required, .order-short-label, .order-select > span { display: none; }
+.service-inquiry fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  min-inline-size: 0;
+  margin: 0 0 24px;
+  padding: 0;
+  border: none;
+}
+.order-field { min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.order-field.wide { grid-column: 1 / -1; }
+.order-field label { font-size: .94rem; }
+.order-field small { color: var(--muted); margin-left: .25em; }
+.order-field :is(input, select, textarea) {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--button-line);
+  border-radius: var(--radius);
+  min-height: 50px;
+  padding: 11px 14px;
+}
+.order-field textarea { resize: vertical; }
+.service-inquiry button:disabled, .service-inquiry fieldset:disabled { opacity: .6; cursor: default; }
+.order-field :is(input,textarea)::placeholder { color: var(--muted); opacity: .8; }
+.order-field select {
+  appearance: none;
+  padding-right: 36px;
+  text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 49%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 51%);
+  background-position: right 20px center, right 14px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+.order-field :is(input, select, textarea):focus { outline: 2px solid var(--gold); outline-offset: 3px; border-color: var(--gold); }
+.service-inquiry { --error: #ffad9e; }
+[data-theme=light] .service-inquiry { --error: #972b27; }
+.order-field [aria-invalid=true] { border-color: var(--error); }
+.order-field > span, .order-error { font-size: .92rem; color: var(--error); }
+.order-error { margin-bottom: 16px; }
+.service-inquiry .order-receipt { border-top: 1px solid var(--gold); padding-block: 24px; }
+.order-receipt h3 { color: var(--gold); }
+@media (max-width: 960px) {
+  .service-page .service-inquiry { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .service-page .service-inquiry .order-intro { gap: 12px; }
+  .order-intro p { max-width: 62ch; }
+}
+@media (max-width: 600px) {
+  .service-page .service-body .service-inquiry { padding-block: 24px; gap: 14px; }
+  .service-page .service-inquiry .order-intro { gap: 8px; width: 100%; }
+  .service-page .service-inquiry h2 { font-size: clamp(29px, 8.1vw, 37px); }
+  .order-intro p { font-size: 14px; line-height: 1.4; }
+  .order-links { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .order-links a { font-size: 14px; padding-block: 4px; }
+  .order-required { display: inline; color: var(--gold); }
+  .order-links small { font-size: 12px; color: var(--muted); }
+  .service-inquiry fieldset { gap: 10px; margin-bottom: 14px; }
+  .order-field { gap: 4px; }
+  .order-field label { font-size: clamp(13px, 3.6vw, 15px); line-height: 1.3; }
+  .order-field small { display: none; }
+  .order-full-label { display: none; }
+  .order-short-label { display: inline; }
+  .order-field :is(input, select, textarea) { min-height: 44px; font-size: 16px; padding: 8px; }
+  .order-field select { padding-right: 25px; background-position: right 14px center, right 8px center; }
+  .order-select { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1; }
+  .order-select > * { grid-area: 1 / 1; }
+  .order-select:has(span) select { color: transparent; height: 100%; }
+  .order-select option { color: var(--ink); background: var(--paper); }
+  .order-select > span {
+    display: block;
+    align-self: center;
+    z-index: 1;
+    pointer-events: none;
+    padding: 6px 25px 6px 9px;
+    font-size: 14px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .order-field textarea { height: 62px; }
+  .order-field > span { font-size: 13px; }
+  .service-inquiry .service-action { width: 100%; padding: 10px; }
+  .service-inquiry .order-receipt { padding-block: 14px; gap: 12px; }
+}
+@media (max-width: 374px) {
+  .order-field input[type="tel"]:not(:focus) { padding-inline: 5px; font-size: 14px; }
+}
