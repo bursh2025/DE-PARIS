@@ -1,0 +1,85 @@
+.cuisine-video {
+  isolation: isolate;
+  position: relative;
+  background: #000;
+  color: #fff8f0;
+  height: clamp(490px,50vw,790px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.cuisine-video::before, .cuisine-video::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.cuisine-video::before {
+  inset: -12%;
+  background: var(--backdrop) center 70% / cover;
+  filter: blur(40px);
+  opacity: .62;
+  z-index: -3;
+}
+.cuisine-video::after {
+  inset: 0;
+  background: linear-gradient(100deg,transparent 30%,#160f0a99 64%,#130e0b);
+}
+.cuisine-video video {
+  position: absolute;
+  height: 109%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 9/16;
+  left: 29%;
+  transform: translateX(-50%);
+  top: -4%;
+  z-index: -2;
+  cursor: pointer;
+  mask-image: linear-gradient(90deg,transparent,#000 32% 65%,transparent);
+}
+.cuisine-video:has(video:focus-visible) { outline: 2px solid #efc899; outline-offset: -4px; }
+.cuisine-video > div { margin-left: 54%; width: 44%; }
+.cuisine-video small { letter-spacing: .23em; color: #e8c196; font-size: 12px; }
+.cuisine-video h2 {
+  font-size: min(7vw,132px);
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: -.05em;
+  margin: 24px 0;
+  color: inherit;
+}
+.cuisine-video p { max-width: 34ch; color: #ddcdbc; font-size: clamp(16px,1.3vw,23px); margin: 0 0 32px; }
+.cuisine-video a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #efc899;
+  color: #1b1009;
+  padding: 14px 28px;
+  border-radius: 4px;
+}
+.cuisine-video a:hover { background: #ffdaae; }
+.cuisine > .section-pad { padding-top: clamp(24px,4vw,60px); }
+@media (max-width:780px) {
+  .cuisine-video {
+    height: clamp(580px,169vw,810px);
+    align-items: flex-end;
+    padding: 0 6vw min(6vw,32px);
+  }
+  .cuisine-video::before { display: none; }
+  .cuisine-video::after {
+    background: linear-gradient(transparent 46%,#000b 68%,#000 85%);
+  }
+  .cuisine-video video {
+    height: 115%;
+    top: -24%;
+    left: 50%;
+    mask-image: none;
+  }
+  .cuisine-video > div { margin: 0; width: 100%; }
+  .cuisine-video h2 { font-size: min(13vw,76px); margin: 8px 0; }
+  .cuisine-video p { font-size: 14px; line-height: 1.45; margin-bottom: 16px; }
+  .cuisine-video small { font-size: 10px; }
+  .cuisine-video a { padding: 13px 22px; }
+}

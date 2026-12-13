@@ -12,6 +12,7 @@ const source = await readFile(join(root, "index.html"), "utf8");
 const detected = source.match(/src="([^"]*?)\/_next\//)?.[1] || "";
 const prefix = process.env.NEXT_PUBLIC_BASE_PATH ?? detected;
 const types = {
+  ".mp4": "video/mp4",
   ".html": "text/html; charset=utf-8",
   ".js": "application/javascript",
   ".css": "text/css",
@@ -52,6 +53,25 @@ const server = http.createServer(async (req, res) => {
     const { size } = await stat(file);
     const extension = extname(file);
     res.setHeader("Content-Type", types[extension] || "application/octet-stream");
+    if (extension === ".mp4") {
+      res.setHeader("Accept-Ranges", "bytes");
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
+      if (range) {
+        const start = Number(range[1]);
+        const end = Math.min(Number(range[2] || size - 1), size - 1);
+        if (start > end) {
+          res.writeHead(416, { "Content-Range": "bytes */" + size }).end();
+          return;
+        }
+        res.writeHead(206, {
+          "Content-Range": `bytes ${start}-${end}/${size}`,
+          "Content-Length": end - start + 1,
+        });
+        pipeline(createReadStream(file, { start, end }), res, () => {});
+        return;
+      }
+      res.setHeader("Content-Length", size);
+    }
     const streams = [createReadStream(file)];
     if (size > 1024 && [".html", ".js", ".css", ".json", ".txt", ".svg", ".xml"].includes(extension)) {
       res.setHeader("Vary", "Accept-Encoding");

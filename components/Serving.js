@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "../lib/messages";
 
 import { useEffect, useRef, useState } from "react";
 import { path } from "../lib/site";
@@ -35,7 +36,7 @@ function FinishingTouch() {
   );
 }
 
-export default function Serving({ en }) {
+export default function Serving({ lang, en }) {
   const scene = useRef(null);
   const [phase, setPhase] = useState("loading");
   const [scrolled, setScrolled] = useState(false);
@@ -57,6 +58,7 @@ export default function Serving({ en }) {
     function finish() {
       if (reduced.matches) setPhase("served");
     }
+    finish();
     onScroll();
     if (window.scrollY < 16) window.addEventListener("scroll", onScroll, { passive: true });
     reduced.addEventListener("change", finish);
@@ -79,7 +81,7 @@ export default function Serving({ en }) {
     return (
       <picture className="dish-in-hand">
         <img className="serving-fallback" src={path("/images/tilda/plate.webp")}
-          alt={en ? "A waiter presenting a plate of fish" : "Официант подаёт тарелку с рыбой"} />
+          alt={en ? tr(lang, "A waiter presenting a plate of fish") : "Официант подаёт тарелку с рыбой"} />
       </picture>
     );
   }
@@ -88,9 +90,9 @@ export default function Serving({ en }) {
       <div className="serving-stage" onAnimationEnd={event => {
         if (event.animationName === "serving-weight") setPhase("served");
       }}>
-        <Layer file="plate-hand" alt={en ? "A white-gloved hand holding a porcelain plate" : "Рука в белой перчатке держит фарфоровую тарелку"} />
+        <Layer file="plate-hand" alt={en ? tr(lang, "A white-gloved hand holding a porcelain plate") : "Рука в белой перчатке держит фарфоровую тарелку"} />
         <div className="serving-shadow" />
-        <Layer file="dish" alt={en ? "Seared fish with purée, asparagus and pea shoots" : "Рыба с золотистой корочкой, пюре, спаржей и побегами гороха"} />
+        <Layer file="dish" alt={en ? tr(lang, "Seared fish with purée, asparagus and pea shoots") : "Рыба с золотистой корочкой, пюре, спаржей и побегами гороха"} />
         <FinishingTouch />
       </div>
     </div>

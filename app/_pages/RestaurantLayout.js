@@ -1,3 +1,4 @@
+import { tr } from "../../lib/messages";
 import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/cormorant-garamond/cyrillic-500.css";
 import "@fontsource/cormorant-garamond/latin-500-italic.css";
@@ -19,7 +20,7 @@ import { instagram, path } from "../../lib/site";
 export const icons = { icon: path("/brand-icon.png") };
 
 export default function RestaurantLayout({ children, lang, notFound = false }) {
-  const en = lang === "en";
+  const en = lang !== "ru";
   const restaurant = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
@@ -28,8 +29,8 @@ export default function RestaurantLayout({ children, lang, notFound = false }) {
     inLanguage: lang,
     address: {
       "@type": "PostalAddress",
-      streetAddress: en ? "8 Karla Marksa Street" : "ул. Карла Маркса, 8",
-      addressLocality: en ? "Minsk" : "Минск",
+      streetAddress: en ? tr(lang, "8 Karla Marksa Street") : "ул. Карла Маркса, 8",
+      addressLocality: en ? tr(lang, "Minsk") : "Минск",
       addressCountry: "BY",
     },
     geo: {
@@ -38,7 +39,7 @@ export default function RestaurantLayout({ children, lang, notFound = false }) {
       longitude: 27.553948,
     },
     telephone: "+375291291111",
-    servesCuisine: en ? ["French", "Italian"] : ["Французская", "Итальянская"],
+    servesCuisine: en ? [lang === "zh" ? "法国菜" : lang === "fr" ? "Française" : "French", tr(lang, "Italian")] : ["Французская", "Итальянская"],
     openingHours: ["Mo-Fr 12:00-00:00", "Sa-Su 10:00-00:00"],
     hasMenu: absolute(localeRoute("/menu/", lang)),
     acceptsReservations: bookingUrl(lang),
@@ -47,14 +48,14 @@ export default function RestaurantLayout({ children, lang, notFound = false }) {
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>
+        <FocusInput />
         <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('cafe-de-paris-theme')==='light')document.documentElement.dataset.theme='light'}catch{}" }} />
         {!notFound && <script dangerouslySetInnerHTML={{ __html: preferredLocaleScript }} />}
       </head>
       <body>
         <LocaleProvider lang={lang}>
-          <FocusInput />
           <a className="skip" href="#content">
-            {en ? "Skip to content" : "Перейти к содержанию"}
+            {en ? tr(lang, "Skip to content") : "Перейти к содержанию"}
           </a>
           {indexable && !notFound && (
             <script

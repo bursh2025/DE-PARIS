@@ -1,4 +1,5 @@
 "use client";
+import { tr, translateCopy } from "../lib/messages";
 import { useState, useRef, useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { shots } from "../lib/site";
@@ -53,7 +54,7 @@ const heroGallery = [...photoCollection.filter(photo => photo.file !== shots.cou
   .filter(photo => !photoCollection.some(item => item.file === photo.file))];
 export default function RestaurantGallery() {
   const lang = useLocale();
-  const labels = heroLabels[lang];
+  const labels = translateCopy(lang, heroLabels[lang === "ru" ? "ru" : "en"]);
   const [position, setPosition] = useState(0),
     [gallery, setGallery] = useState(false);
   const selected = wrap(position, scenes.length);
@@ -123,14 +124,14 @@ export default function RestaurantGallery() {
           <span className="fine-rule" />
           {labels.address}
         </a>
-        <h2>{lang === "en" ? "Inside the restaurant" : "В ресторане"}</h2>
+        <h2>{lang !== "ru" ? tr(lang, "Inside the restaurant") : "В ресторане"}</h2>
         <p className="hero-copy" aria-live={paused ? "polite" : "off"}>
           <AnimatePresence initial={false}>
             <motion.span key={scene.photo.file} className="hero-caption-line"
               initial={reduceMotion ? false : { opacity: 0.35, y: 7 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.44, ease: inkEase }}>
-              {scene[lang].copy}
+              {translateCopy(lang, scene[lang === "ru" ? "ru" : "en"]).copy}
             </motion.span>
           </AnimatePresence>
         </p>
@@ -139,7 +140,7 @@ export default function RestaurantGallery() {
             {labels.book}
           </a>
           <a className="btn btn-glass" href={localPath(scene.link, lang)}>
-            {scene[lang].action}
+            {translateCopy(lang, scene[lang === "ru" ? "ru" : "en"]).action}
           </a>
         </div>
       </div>
@@ -150,7 +151,7 @@ export default function RestaurantGallery() {
             <button
               key={item.photo.file}
               aria-pressed={i === selected}
-              aria-label={String(i + 1).padStart(2, "0") + " " + item[lang].name}
+              aria-label={String(i + 1).padStart(2, "0") + " " + translateCopy(lang, item[lang === "ru" ? "ru" : "en"]).name}
               onClick={() => {
                 const forward = wrap(i - selected, scenes.length);
                 const delta = forward > scenes.length / 2 ? forward - scenes.length : forward;

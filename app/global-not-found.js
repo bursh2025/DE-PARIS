@@ -13,6 +13,8 @@ export default function NotFound() {
         <div className="actions">
           <a className="btn btn-cream" href={localPath("/", "ru") + "?lang=ru"}>На главную</a>
           <a className="btn btn-glass" href={localPath("/", "en")} lang="en">English home</a>
+          <a className="btn btn-glass" href={localPath("/", "fr")} lang="fr">Accueil</a>
+          <a className="btn btn-glass" href={localPath("/", "zh")} lang="zh">中文首页</a>
         </div>
       </section>
     </RestaurantLayout>

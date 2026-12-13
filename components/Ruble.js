@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "../lib/messages";
 import { useLocale } from "./Locale";
 
 // Vector outline follows the supplied Belarusian ruble mark at any font size.
@@ -8,7 +9,7 @@ export default function Ruble({ lang } = {}) {
     <svg
       className="ruble"
       role="img"
-      aria-label={(lang ?? locale) === "en" ? "Belarusian rubles" : "белорусских рублей"}
+      aria-label={(lang ?? locale) !== "ru" ? tr(lang ?? locale, "Belarusian rubles") : "белорусских рублей"}
       viewBox="0 0 64 78"
       fill="currentColor"
     >

@@ -18,6 +18,17 @@ test("Даты, лимиты зала и скрытые поля", () => {
   assert.ok(validateOrder("gift", { amount: "99.99" }).errors.amount);
 });
 
+test("Ужин на двоих учитывает время открытия, проверяет и объединяет пожелания", () => {
+  const check = (date, time, wishes) => validateOrder("rendez-vous", { date, time, wishes, name: "Test", phone: "+375290000000" });
+  assert.ok(check("2099-01-05", "11:59").errors.time);
+  assert.ok(check("2099-01-03", "09:59").errors.time);
+  assert.ok(check("2099-01-03", "10:00", ["unknown"]).errors.wishes);
+  const weekend = check("2099-01-03", "10:00", ["quiet", "window", "quiet"]);
+  assert.deepEqual(weekend.errors, {});
+  assert.deepEqual(weekend.data.wishes, ["window", "quiet"]);
+  assert.deepEqual(check("2099-01-05", "12:00").errors, {});
+});
+
 test("Сервер сохраняет заявку один раз и не выдаёт контакты", async t => {
   const dir = mkdtempSync(join(tmpdir(), "paris-test-"));
   const old = process.env.ORDERS_DIR;
@@ -34,10 +45,10 @@ test("Сервер сохраняет заявку один раз и не вы�
   await once(server, "listening");
   const url = "http://127.0.0.1:" + server.address().port + "/api/orders/";
   const token = randomBytes(18).toString("hex");
-  const post = amount => fetch(url, {
+  const post = (amount, lang = "ru") => fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ section: "gift", lang: "ru", token,
+    body: JSON.stringify({ section: "gift", lang, token: lang === "ru" ? token : randomBytes(18).toString("hex"),
       values: { amount, name: "Test", phone: "+375290000000", email: "test@example.com", method: "pickup" } }),
   });
   assert.equal((await fetch(url, { method: "HEAD" })).status, 204);
@@ -48,6 +59,7 @@ test("Сервер сохраняет заявку один раз и не вы�
   closeDatabase();
   assert.deepEqual(await (await post("100")).json(), receipt);
   assert.equal((await post("150")).status, 409);
+  for (const lang of ["fr", "zh"]) assert.match((await (await post("100", lang)).json()).id, /^[A-F0-9]{10}$/);
   assert.equal((await fetch(url)).status, 405);
 });
 
@@ -85,5 +97,13 @@ test("Очередь Telegram отправляет каждую новую за�
   await deliverNext(db, config, send);
   assert.match(sent[2], /Сертификат .*\nСпособ получения — Заберу в ресторане/);
   assert.equal(sent.length, 3);
+  insert.run("dinner", "rendez-vous", "en", JSON.stringify({
+    name: "Test", phone: "+375290000000", date: "2099-01-05", time: "19:00",
+    wishes: ["quiet", "dessert"], comments: "Test note",
+  }));
+  await deliverNext(db, config, send);
+  assert.match(sent[3], /Вечер для «да» · Ужин на двоих/);
+  assert.match(sent[3], /Дата ужина — 2099-01-05\nВремя в Минске — 19:00/);
+  assert.match(sent[3], /Пожелания — В тихом месте, Десерт по знаку\nДругие пожелания — Test note/);
   assert.ok(sent.every(text => text.includes("Телефон — +375290000000")));
 });

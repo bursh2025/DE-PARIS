@@ -389,8 +389,7 @@ main:focus {
   color: #fff7e9;
   font-size: 14px;
 }
-.frame-icon,
-.expand-icon:before {
+.frame-icon {
   width: 15px;
   height: 15px;
   display: inline-block;
@@ -504,24 +503,6 @@ main:focus {
   .moment:hover img {
     transform: scale(1.035);
   }
-}
-.expand-icon {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  width: 33px;
-  height: 33px;
-  display: grid;
-  place-items: center;
-  font-size: 0;
-  background: #201b16a3;
-  color: white;
-  border: 1px solid #ffffff48;
-}
-.expand-icon:before {
-  content: "";
-  width: 13px;
-  height: 13px;
 }
 .card-caption {
   padding: 14px 0 4px;
@@ -896,12 +877,6 @@ main:focus {
 .no-results .btn {
   margin-top: 14px;
 }
-.source-note {
-  font-size: 13px;
-  color: var(--muted);
-  max-width: 85ch;
-  line-height: 1.55;
-}
 .mini-book {
   padding: 40px var(--pad);
   display: flex;
@@ -997,13 +972,6 @@ main:focus {
 }
 .viewer-bottom > span {
   font: 500 clamp(21px, 2.4vw, 37px) / 1.05 var(--serif);
-}
-.viewer-bottom small {
-  display: inline-block;
-  color: #d9c4a4;
-  margin-left: 9px;
-  font: 12px var(--sans);
-  white-space: nowrap;
 }
 .viewer-bottom > div {
   display: flex;
@@ -1394,10 +1362,6 @@ main:focus {
   .viewer-bottom {
     align-items: flex-start;
   }
-  .viewer-bottom small {
-    display: block;
-    margin: 4px 0;
-  }
 }
 @media (max-width: 355px) {
 
@@ -1441,9 +1405,6 @@ main:focus {
 .stage-photo .photo {
   animation: subfilm 0.65s both;
 }
-.stage-photo .expand-icon {
-  font-size: 0;
-}
 .stage-bar,
 .stage-bar > div,
 .viewer-tools {
@@ -1456,12 +1417,6 @@ main:focus {
   border-bottom: 1px solid #d5bd9663;
   gap: 8px;
   color: #eadac5;
-}
-.stage-bar small {
-  margin-left: 7px;
-  white-space: nowrap;
-  color: #cbb591;
-  font-size: 11px;
 }
 .stage-bar button {
   min-height: 44px;
@@ -1537,9 +1492,6 @@ main:focus {
 .menu-fold[open] .dish-list {
   margin-bottom: 20px;
 }
-.menu-fold + .source-note {
-  margin-top: 22px;
-}
 summary:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
@@ -1574,6 +1526,36 @@ summary:focus-visible {
 .cuisine .rail { scroll-snap-type: none; }
 
 .photo-loop { display:block; position:relative; width:100%; height:100%; overflow:hidden; }
+.photo-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  pointer-events: none;
+}
+.photo-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 48%);
+  box-shadow: 0 1px 3px #0007;
+  transition: background-color .18s ease, transform .18s ease;
+}
+.photo-dots i[aria-current=true] { background: rgb(255 255 255 / 96%); }
+.photo-dots .dot-edge { transform: scale(.65); }
+.room-gallery .photo-dots { bottom: 0; gap: 0; }
+.photo-dots button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 34px;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.photo-dots button:hover i { transform: scale(1.2); }
 .loop-frame { position:absolute; inset:0; display:block; transition:transform 420ms cubic-bezier(.22,.68,.15,1); }
 .viewer-image .loop-frame .photo, .viewer-image .loop-frame img {display:block;width:100%;height:100%;max-width:100%;object-fit:contain}
 .viewer-image:not(.is-zoomed) {cursor:grab;user-select:none}
@@ -1585,11 +1567,10 @@ summary:focus-visible {
 .ribbon-track {animation:dishes-pass 75s linear infinite}
 .ribbon-copy a {display:inline-flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap;font:italic clamp(21px,2.1vw,36px)/1.2 var(--serif)}
 .ribbon-copy a::after {content:"";width:32px;height:1px;background:#a78a6d}
-.dish-ribbon button {padding:0 20px;color:inherit;background:#3e2525;border:0;border-left:1px solid #735755}
-.ribbon-track.paused,.ribbon-window:hover .ribbon-track,.ribbon-window:focus-within .ribbon-track {animation-play-state:paused}
+.ribbon-window:hover .ribbon-track,.ribbon-window:focus-within .ribbon-track {animation-play-state:paused}
 @keyframes dishes-pass {to {transform:translateX(-50%)}}
 .dish-ribbon a:focus-visible {outline-offset:-2px}
-@media(prefers-reduced-motion:reduce){.loop-frame{transition:none}.ribbon-track{animation:none}.ribbon-window{overflow-x:auto}.ribbon-copy[aria-hidden=true],.dish-ribbon button{display:none}}
+@media(prefers-reduced-motion:reduce){.loop-frame{transition:none}.ribbon-track{animation:none}.ribbon-window{overflow-x:auto}.ribbon-copy[aria-hidden=true]{display:none}}
 
 .hero, .rail, .stage-photo, .viewer-image, .menu-strip-rail {user-select:none;-webkit-user-select:none}
 .hero {touch-action:pan-y pinch-zoom}

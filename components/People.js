@@ -1,3 +1,4 @@
+import { tr } from "../lib/messages";
 import people from "../data/people.json";
 import PeopleGrid from "./PeopleGrid";
 
@@ -29,9 +30,9 @@ const englishCaptions = {
 };
 
 function photosFor(items, lang) {
-  if (lang !== "en") return items;
+  if (lang === "ru") return items;
   return items.map((shot) => {
-    const caption = englishCaptions[shot.file] ?? shot.alt;
+    const caption = tr(lang, englishCaptions[shot.file] ?? shot.alt);
     return { ...shot, alt: caption, title: caption };
   });
 }
@@ -42,12 +43,12 @@ export function peopleAlbums(lang) {
 }
 
 export function Team({ lang = "ru" }) {
-  return <PeopleGrid id="team" lang={lang} title={<>{lang === "en" ? "The team at " : "Люди "}<em>Café de Paris</em></>}
+  return <PeopleGrid id="team" lang={lang} title={<>{lang !== "ru" ? tr(lang, "The team at ") : "Люди "}<em>Café de Paris</em></>}
     items={photosFor(people.team, lang)} />;
 }
 
 export function Guests({ lang = "ru" }) {
-  const en = lang === "en";
-  return <PeopleGrid id="guests" lang={lang} title={<>{en ? "Our guests " : "Гости "}<em>{en ? "on Karla Marksa" : "на Маркса"}</em></>}
+  const en = lang !== "ru";
+  return <PeopleGrid id="guests" lang={lang} title={<>{en ? tr(lang, "Our guests ") : "Гости "}<em>{en ? tr(lang, "on Karla Marksa") : "на Маркса"}</em></>}
     items={photosFor(people.guests, lang)} />;
 }

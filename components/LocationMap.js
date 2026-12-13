@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "../lib/messages";
 
 import { useEffect, useRef, useState } from "react";
 import { path } from "../lib/site";
@@ -27,7 +28,7 @@ const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
 
 export default function LocationMap({ lang }) {
   const locale = useLocale();
-  const en = (lang ?? locale) === "en";
+  const en = (lang ?? locale) !== "ru";
   const panel = useRef(null);
   const activeDrag = useRef(null);
   const [loadAerial, setLoadAerial] = useState(false);
@@ -113,14 +114,14 @@ export default function LocationMap({ lang }) {
   }
 
   return (
-    <figure className="cdp-map" aria-label={en ? "Location of Café de Paris in Minsk" : "Расположение Café de Paris в Минске"}>
+    <figure className="cdp-map" aria-label={en ? tr(lang ?? locale, "Location of Café de Paris in Minsk") : "Расположение Café de Paris в Минске"}>
       <div className="cdp-map__viewport" ref={panel}>
         <svg
           className={"cdp-map__map" + (camera.level ? " is-zoomed" : "")}
           viewBox={[x - worldWidth / 2, y - worldHeight / 2, worldWidth, worldHeight].join(" ")}
           preserveAspectRatio="xMidYMid slice" role="img" tabIndex="0"
           aria-label={en
-            ? "Aerial view of central Minsk. The restaurant is at 8 Karla Marksa Street, near Volodarskogo Street. Use the plus and minus keys to zoom, the arrow keys to pan when zoomed in, and Home to reset the view."
+            ? tr(lang ?? locale, "Aerial view of central Minsk. The restaurant is at 8 Karla Marksa Street, near Volodarskogo Street. Use the plus and minus keys to zoom, the arrow keys to pan when zoomed in, and Home to reset the view.")
             : "Иллюстрация по спутниковому снимку центра Минска. Ресторан на улице Карла Маркса, 8, у пересечения с Володарского. Масштаб меняется клавишами плюс и минус. На увеличенной карте работают стрелки. Home возвращает обзор."}
           onKeyDown={keyMove} onPointerDown={beginDrag} onPointerMove={moveDrag}
           onLostPointerCapture={() => { activeDrag.current = null; }}
@@ -129,31 +130,31 @@ export default function LocationMap({ lang }) {
           <polygon points={wing} className="cdp-map__wing" />
           {roads.filter((road) => !compact || road.major || camera.level).map((road) => (
             <g key={road.ru} transform={`translate(${road.x} ${road.y}) rotate(${road.angle}) scale(${unit})`}>
-              <text className="cdp-map__road">{en ? road.en : road.ru}</text>
+              <text className="cdp-map__road">{en ? tr(lang ?? locale, road.en) : road.ru}</text>
             </g>
           ))}
           {!compact && landmarks.map(([name, englishName, lx, ly]) => (
-            <g key={name} transform={`translate(${lx} ${ly}) scale(${unit})`}><text className="cdp-map__landmark">{en ? englishName : name}</text></g>
+            <g key={name} transform={`translate(${lx} ${ly}) scale(${unit})`}><text className="cdp-map__landmark">{en ? tr(lang ?? locale, englishName) : name}</text></g>
           ))}
           <g transform={`translate(${restaurant.x} ${restaurant.y}) scale(${unit})`}>
             <g className="cdp-map__placard">
               <rect x="-144" y="-57" width="136" height="43" rx="8" fill="#fffaf0" />
               <text className="cdp-map__name" x="-134" y="-38">Café de Paris</text>
-              <text className="cdp-map__address" x="-134" y="-22">{en ? "8 Karla Marksa St" : "ул. Карла Маркса, 8"}</text>
+              <text className="cdp-map__address" x="-134" y="-22">{en ? tr(lang ?? locale, "8 Karla Marksa St") : "ул. Карла Маркса, 8"}</text>
               <path d="M0 -43 C-9 -43 -15 -36 -15 -28 C-15 -18 -6 -11 0 -3 C6 -11 15 -18 15 -28 C15 -36 9 -43 0 -43Z" fill="#b33332" stroke="#fff9ee" strokeWidth="1.8"/>
               <path d="M-5 -34v6m3 -6v6m3 -6v6q0 3 -3 3t-3 -3m3 3v6m7 -15q-3 3 -3 9h3m0 -9v15" fill="none" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </g>
           </g>
         </svg>
-        <div className="cdp-map__north" aria-label={en ? "North is up" : "Север вверху"}><span>{en ? "N" : "С"}</span><i /></div>
-        <div className="cdp-map__control" role="group" aria-label={en ? "Map zoom" : "Масштаб карты"}>
-          <button type="button" onClick={() => changeZoom(1)} disabled={camera.level === levels.length - 1} aria-label={en ? "Zoom in" : "Приблизить карту"}>+</button>
-          <button type="button" onClick={() => changeZoom(-1)} disabled={camera.level === 0} aria-label={en ? "Zoom out" : "Отдалить карту"}>−</button>
+        <div className="cdp-map__north" aria-label={en ? tr(lang ?? locale, "North is up") : "Север вверху"}><span>{en ? tr(lang ?? locale, "N") : "С"}</span><i /></div>
+        <div className="cdp-map__control" role="group" aria-label={en ? tr(lang ?? locale, "Map zoom") : "Масштаб карты"}>
+          <button type="button" onClick={() => changeZoom(1)} disabled={camera.level === levels.length - 1} aria-label={en ? tr(lang ?? locale, "Zoom in") : "Приблизить карту"}>+</button>
+          <button type="button" onClick={() => changeZoom(-1)} disabled={camera.level === 0} aria-label={en ? tr(lang ?? locale, "Zoom out") : "Отдалить карту"}>−</button>
         </div>
       </div>
       <figcaption className="cdp-map__credits">
         <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a>
-        <span>{en ? "Based on Yandex Maps satellite imagery · the dining room location is approximate" : "По спутниковому снимку Яндекс Карт · положение зала показано приблизительно"}</span>
+        <span>{en ? tr(lang ?? locale, "Based on Yandex Maps satellite imagery · the dining room location is approximate") : "По спутниковому снимку Яндекс Карт · положение зала показано приблизительно"}</span>
       </figcaption>
     </figure>
   );

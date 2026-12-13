@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "../lib/messages";
 
 import { useState } from "react";
 import { GalleryDialog } from "./Gallery";
@@ -12,7 +13,7 @@ export default function PeopleGrid({ id, title, items, lang }) {
       <h2 id={id + "-name"}>{title}</h2>
       <div className="people-grid">
         {items.map((shot, index) => (
-          <button key={shot.file} type="button" aria-label={(lang === "en" ? "Enlarge photo: " : "Увеличить фото: ") + shot.alt} onClick={() => setActive(index)}>
+          <button key={shot.file} type="button" aria-haspopup="dialog" aria-label={(lang !== "ru" ? tr(lang, "Enlarge photo: ") : "Увеличить фото: ") + shot.alt} onClick={() => setActive(index)}>
             <Photo shot={shot} thumbnail />
           </button>
         ))}

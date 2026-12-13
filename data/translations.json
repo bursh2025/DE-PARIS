@@ -1,0 +1,1754 @@
+{
+  "Menu": [
+    "Carte",
+    "菜单"
+  ],
+  "Brunch": [
+    "Brunch",
+    "早午餐"
+  ],
+  "Dinner for two": [
+    "Dîner en tête-à-tête",
+    "双人晚餐"
+  ],
+  "Find us": [
+    "Accès",
+    "交通指南"
+  ],
+  "Gift certificates": [
+    "Cartes cadeaux",
+    "礼品卡"
+  ],
+  "Catering": [
+    "Traiteur",
+    "外烩服务"
+  ],
+  "Banquets": [
+    "Banquets",
+    "宴会"
+  ],
+  "Delivery": [
+    "Livraison",
+    "外卖配送"
+  ],
+  "Café de Paris, a French restaurant in Minsk": [
+    "Café de Paris, restaurant français à Minsk",
+    "Café de Paris，明斯克法式餐厅"
+  ],
+  "Corporate event": [
+    "Événement d’entreprise",
+    "公司活动"
+  ],
+  "Coffee break": [
+    "Pause café",
+    "茶歇"
+  ],
+  "Birthday or private party": [
+    "Anniversaire ou fête privée",
+    "生日或私人聚会"
+  ],
+  "Wedding": [
+    "Mariage",
+    "婚礼"
+  ],
+  "Other": [
+    "Autre",
+    "其他"
+  ],
+  "Standing reception": [
+    "Cocktail debout",
+    "立式酒会"
+  ],
+  "Seated dinner": [
+    "Repas assis",
+    "围桌宴席"
+  ],
+  "Help me choose": [
+    "Conseillez-moi",
+    "请帮我选择"
+  ],
+  "Your name": [
+    "Votre nom",
+    "姓名"
+  ],
+  "Phone": [
+    "Téléphone",
+    "电话"
+  ],
+  "Event date": [
+    "Date de l’événement",
+    "活动日期"
+  ],
+  "Guests": [
+    "Nombre de convives",
+    "宾客人数"
+  ],
+  "Additional details": [
+    "Précisions",
+    "补充说明"
+  ],
+  "Occasion": [
+    "Occasion",
+    "活动类型"
+  ],
+  "Dinner date": [
+    "Date du dîner",
+    "晚餐日期"
+  ],
+  "Minsk time": [
+    "Heure de Minsk",
+    "明斯克时间"
+  ],
+  "Preferences": [
+    "Préférences",
+    "偏好"
+  ],
+  "Window table": [
+    "Table près de la fenêtre",
+    "靠窗座位"
+  ],
+  "Quiet spot": [
+    "Table au calme",
+    "安静座位"
+  ],
+  "Flowers in advance": [
+    "Prévoir des fleurs",
+    "提前准备鲜花"
+  ],
+  "Dessert on cue": [
+    "Dessert à mon signal",
+    "按约定信号上甜点"
+  ],
+  "Keep it a surprise": [
+    "Garder la surprise",
+    "请保密"
+  ],
+  "Other requests": [
+    "Autres souhaits",
+    "其他要求"
+  ],
+  "Value, BYN": [
+    "Montant en BYN",
+    "金额（白俄罗斯卢布）"
+  ],
+  "From 100": [
+    "À partir de 100",
+    "100 起"
+  ],
+  "Delivery method": [
+    "Mode de réception",
+    "领取方式"
+  ],
+  "Digital · email": [
+    "Numérique · par e-mail",
+    "电子卡 · 邮件发送"
+  ],
+  "Printed · collection": [
+    "Papier · sur place",
+    "实体卡 · 到店自取"
+  ],
+  "Printed · courier": [
+    "Papier · par coursier",
+    "实体卡 · 快递"
+  ],
+  "Email": [
+    "E-mail",
+    "电子邮箱"
+  ],
+  "Start time": [
+    "Heure de début",
+    "开始时间"
+  ],
+  "Dining room": [
+    "Salle",
+    "餐厅区域"
+  ],
+  "Lounge": [
+    "Salon",
+    "休闲厅"
+  ],
+  "Columns": [
+    "Colonnes",
+    "立柱区"
+  ],
+  "Main dining room": [
+    "Salle principale",
+    "主厅"
+  ],
+  "Exclusive hire": [
+    "Privatisation",
+    "全场包场"
+  ],
+  "Service style": [
+    "Type de service",
+    "服务形式"
+  ],
+  "When": [
+    "Quand ?",
+    "时间"
+  ],
+  "Specific date": [
+    "Date précise",
+    "指定日期"
+  ],
+  "Within a week": [
+    "Dans la semaine",
+    "一周内"
+  ],
+  "Within a month": [
+    "Dans le mois",
+    "一个月内"
+  ],
+  "In 1–3 months": [
+    "Dans 1 à 3 mois",
+    "一至三个月内"
+  ],
+  "Later than 3 months": [
+    "Dans plus de 3 mois",
+    "三个月后"
+  ],
+  "Undecided": [
+    "À définir",
+    "待定"
+  ],
+  "Budget, BYN": [
+    "Budget en BYN",
+    "预算（白俄罗斯卢布）"
+  ],
+  "Under 2,000": [
+    "Moins de 2 000",
+    "低于 2,000"
+  ],
+  "Over 10,000": [
+    "Plus de 10 000",
+    "高于 10,000"
+  ],
+  "Please advise": [
+    "Devis souhaité",
+    "请提供报价"
+  ],
+  "Hookah service": [
+    "Service de chicha",
+    "水烟服务"
+  ],
+  "Hookah": [
+    "Chicha",
+    "水烟"
+  ],
+  "No": [
+    "Non",
+    "否"
+  ],
+  "Yes": [
+    "Oui",
+    "是"
+  ],
+  "To discuss": [
+    "À discuter",
+    "待商议"
+  ],
+  "Venue": [
+    "Lieu",
+    "活动地点"
+  ],
+  "Check your preferences": [
+    "Vérifiez vos préférences",
+    "请检查您的偏好"
+  ],
+  "Required field": [
+    "Champ obligatoire",
+    "必填项"
+  ],
+  "Check this value": [
+    "Vérifiez la valeur saisie",
+    "请检查输入内容"
+  ],
+  "Enter a phone number with 7–15 digits": [
+    "Saisissez un numéro de 7 à 15 chiffres",
+    "请输入 7 至 15 位电话号码"
+  ],
+  "Check your email address": [
+    "Vérifiez votre adresse e-mail",
+    "请检查电子邮箱"
+  ],
+  "Choose today or a later date": [
+    "Choisissez aujourd’hui ou une date ultérieure",
+    "请选择今天或之后的日期"
+  ],
+  "Check the time": [
+    "Vérifiez l’heure",
+    "请检查时间"
+  ],
+  "Minimum value is BYN 100": [
+    "Montant minimum de 100 BYN",
+    "最低金额为 100 白俄罗斯卢布"
+  ],
+  "Enter a whole number": [
+    "Saisissez un nombre entier",
+    "请输入整数"
+  ],
+  "We open at ": [
+    "Ouverture à ",
+    "当天营业时间从以下时刻开始："
+  ],
+  "Choose a later time": [
+    "Choisissez une heure ultérieure",
+    "请选择更晚的时间"
+  ],
+  "The dining room at dusk": [
+    "La salle au crépuscule",
+    "暮色中的餐厅"
+  ],
+  "Lanterns above tables set for dinner in a bright room with tall arched windows": [
+    "Lanternes au-dessus des tables dressées près des grandes fenêtres cintrées",
+    "拱形高窗旁，吊灯照亮摆好的餐桌"
+  ],
+  "At the bar": [
+    "Au bar",
+    "吧台"
+  ],
+  "Dark wood and glassware under the warm lights of the bar": [
+    "Bois sombre et verres sous les lumières chaudes du bar",
+    "暖光下的深色木质吧台与玻璃杯"
+  ],
+  "Burgundy escargots": [
+    "Escargots de Bourgogne",
+    "勃艮第焗蜗牛"
+  ],
+  "Snail shells filled with herb butter on a silver platter": [
+    "Escargots au beurre persillé sur un plat argenté",
+    "银盘上的香草黄油焗蜗牛"
+  ],
+  "Octopus": [
+    "Poulpe",
+    "章鱼"
+  ],
+  "Golden seared octopus served with purée and herbs": [
+    "Poulpe doré, purée et fines herbes",
+    "煎章鱼配蔬菜泥和香草"
+  ],
+  "Champagne on ice": [
+    "Champagne sur glace",
+    "冰镇香槟"
+  ],
+  "A chilled bottle in a silver ice bucket": [
+    "Bouteille dans un seau à glace argenté",
+    "银色冰桶里的香槟"
+  ],
+  "A table for two": [
+    "Une table pour deux",
+    "双人餐桌"
+  ],
+  "An intimate table setting for two in the evening light": [
+    "Table pour deux dans la lumière du soir",
+    "傍晚灯光下的双人餐桌"
+  ],
+  "Croque-madame": [
+    "Croque-madame",
+    "法式煎蛋火腿芝士吐司"
+  ],
+  "A toasted French sandwich topped with a fried egg": [
+    "Sandwich français grillé surmonté d’un œuf au plat",
+    "法式烤三明治配煎蛋"
+  ],
+  "Dry-aged beef": [
+    "Bœuf maturé",
+    "干式熟成牛肉"
+  ],
+  "Cuts of beef on the shelves of a dry-aging cabinet": [
+    "Pièces de bœuf dans une armoire de maturation",
+    "熟成柜里的牛肉"
+  ],
+  "An evening for two": [
+    "Une soirée à deux",
+    "双人之夜"
+  ],
+  "A couple at a table in the warm evening light of the restaurant": [
+    "Un couple à table dans la lumière du soir",
+    "暖光下的一对客人"
+  ],
+  "Oysters on ice": [
+    "Huîtres sur glace",
+    "冰镇生蚝"
+  ],
+  "Freshly shucked oysters with lemon wedges on a bed of ice": [
+    "Huîtres ouvertes et quartiers de citron sur glace",
+    "冰床上的鲜开生蚝与柠檬角"
+  ],
+  "Shrimp ravioli": [
+    "Raviolis aux crevettes",
+    "鲜虾意式饺"
+  ],
+  "Wild shrimp and ricotta ravioli on a white plate": [
+    "Raviolis aux crevettes sauvages et à la ricotta sur une assiette blanche",
+    "白盘中的野生虾仁乳清奶酪意式饺"
+  ],
+  "Ribeye steak": [
+    "Entrecôte",
+    "肋眼牛排"
+  ],
+  "A ribeye steak with a seared crust": [
+    "Entrecôte à la croûte dorée",
+    "表面焦香的肋眼牛排"
+  ],
+  "Porcini risotto": [
+    "Risotto aux cèpes",
+    "牛肝菌烩饭"
+  ],
+  "Risotto with porcini mushrooms and truffle oil": [
+    "Risotto aux cèpes et à l’huile de truffe",
+    "松露油牛肝菌烩饭"
+  ],
+  "Crème brûlée": [
+    "Crème brûlée",
+    "法式焦糖布丁"
+  ],
+  "A crème brûlée with a caramelized sugar crust and berries": [
+    "Crème brûlée caramélisée et fruits rouges",
+    "焦糖脆壳布丁配浆果"
+  ],
+  "The dining room in daylight": [
+    "La salle en journée",
+    "白天的餐厅"
+  ],
+  "Sunlight falls across the parquet floor and pale chairs beneath glass lanterns by arched windows": [
+    "Soleil sur le parquet et les fauteuils clairs sous les lanternes près des fenêtres cintrées",
+    "阳光透过拱窗，洒在玻璃吊灯下的木地板和浅色扶手椅上"
+  ],
+  "The banquette": [
+    "La banquette",
+    "卡座"
+  ],
+  "A row of set tables and bentwood chairs alongside an upholstered banquette": [
+    "Tables dressées et chaises en bois courbé le long d’une banquette",
+    "软垫长椅旁的餐桌和曲木椅"
+  ],
+  "The portrait wall": [
+    "Le mur de portraits",
+    "肖像墙"
+  ],
+  "A clock and black-and-white portraits at the entrance to the bar": [
+    "Horloge et portraits en noir et blanc à l’entrée du bar",
+    "酒吧入口的时钟与黑白肖像"
+  ],
+  "Two guests talking at a table in the warm light of the dining room": [
+    "Deux convives discutent à table à la lumière du soir",
+    "晚间两位客人在餐桌旁交谈"
+  ],
+  "French classics": [
+    "Classiques français",
+    "法式经典"
+  ],
+  "Seafood": [
+    "Fruits de mer",
+    "海鲜"
+  ],
+  "Meat": [
+    "Viandes",
+    "肉类"
+  ],
+  "Pasta": [
+    "Pâtes",
+    "意大利面"
+  ],
+  "Main courses": [
+    "Plats",
+    "主菜"
+  ],
+  "Risotto": [
+    "Risotto",
+    "意式烩饭"
+  ],
+  "Desserts": [
+    "Desserts",
+    "甜点"
+  ],
+  "Weekend brunch": [
+    "Brunch du week-end",
+    "周末早午餐"
+  ],
+  "Wine list": [
+    "Carte des vins",
+    "酒单"
+  ],
+  "Table setting": [
+    "Dressage",
+    "餐桌布置"
+  ],
+  "Evening details": [
+    "Détails de la soirée",
+    "晚餐细节"
+  ],
+  "Interior": [
+    "Intérieur",
+    "餐厅内景"
+  ],
+  "Bar": [
+    "Bar",
+    "酒吧"
+  ],
+  "Photo viewer": [
+    "Galerie photo",
+    "图片浏览"
+  ],
+  "Fit to screen": [
+    "Ajuster",
+    "适应屏幕"
+  ],
+  "Zoom in": [
+    "Agrandir",
+    "放大"
+  ],
+  "Close": [
+    "Fermer",
+    "关闭"
+  ],
+  "Enlarge photo: ": [
+    "Agrandir la photo : ",
+    "放大图片："
+  ],
+  "Previous": [
+    "Précédent",
+    "上一张"
+  ],
+  "Next": [
+    "Suivant",
+    "下一张"
+  ],
+  "Previous photo": [
+    "Photo précédente",
+    "上一张照片"
+  ],
+  "Next photo": [
+    "Photo suivante",
+    "下一张照片"
+  ],
+  "Pause video": [
+    "Mettre en pause",
+    "暂停视频"
+  ],
+  "Play video": [
+    "Lire la vidéo",
+    "播放视频"
+  ],
+  "À LA CARTE": [
+    "À LA CARTE",
+    "精选菜品"
+  ],
+  "From the kitchen": [
+    "Signature culinaire",
+    "招牌菜品"
+  ],
+  "From Burgundy escargots to crème brûlée with seasonal berries.": [
+    "Des escargots de Bourgogne à la crème brûlée aux fruits de saison.",
+    "从勃艮第焗蜗牛到搭配时令浆果的法式焦糖布丁。"
+  ],
+  "View menu": [
+    "Voir la carte",
+    "查看菜单"
+  ],
+  "Escargots": [
+    "Escargots",
+    "蜗牛"
+  ],
+  "Soft butter is mixed with garlic and chopped parsley. The snails are tucked into their shells, topped with the butter and baked. They come to the table hot, while the butter is still sizzling.": [
+    "On mélange le beurre tendre à l’ail et au persil haché. Les escargots sont remis dans leur coquille, recouverts de beurre et passés au four. Ils arrivent à table encore grésillants.",
+    "将软化黄油与蒜末和欧芹碎拌匀。蜗牛放回壳中，盖上香草黄油烤制，趁黄油还在滋滋作响时上桌。"
+  ],
+  "Octopus with sweet potato": [
+    "Poulpe et patate douce",
+    "章鱼配红薯泥"
+  ],
+  "Seared octopus, airy Grana Padano mousse and smooth sweet potato purée bring three distinct textures to the plate.": [
+    "Le poulpe saisi s’accompagne d’une mousse légère de Grana Padano et d’une purée veloutée de patate douce.",
+    "香煎章鱼搭配轻盈的格拉纳帕达诺奶酪慕斯和细腻的红薯泥。"
+  ],
+  "On the plate": [
+    "Dans l’assiette",
+    "菜品介绍"
+  ],
+  "Oysters": [
+    "Huîtres",
+    "生蚝"
+  ],
+  "Per oyster": [
+    "À la pièce",
+    "单只价格"
+  ],
+  "Dish of the week": [
+    "Plat de la semaine",
+    "本周菜品"
+  ],
+  "Octopus with Grana Padano mousse and sweet potato purée": [
+    "Poulpe, mousse de Grana Padano et purée de patate douce",
+    "章鱼配格拉纳帕达诺奶酪慕斯和红薯泥"
+  ],
+  "French": [
+    "Spécialités",
+    "法式"
+  ],
+  "How we prepare them": [
+    "Nos préparations",
+    "了解做法"
+  ],
+  "Oyster varieties and prices": [
+    "Variétés et prix des huîtres",
+    "生蚝品种和价格"
+  ],
+  "How we prepare ": [
+    "Préparation : ",
+    "烹饪方法："
+  ],
+  "Close dialog": [
+    "Fermer la fenêtre",
+    "关闭窗口"
+  ],
+  "Choose a dish": [
+    "Choisir un plat",
+    "选择菜品"
+  ],
+  "Preparation": [
+    "Préparation",
+    "烹饪方法"
+  ],
+  "Khasanskaya No. 2": [
+    "Khassanskaïa n° 2",
+    "哈桑生蚝 2 号"
+  ],
+  "Fine de Claire No. 2": [
+    "Fine de Claire n° 2",
+    "芬迪克莱尔生蚝 2 号"
+  ],
+  "Call for availability and price": [
+    "Appelez pour connaître le prix et la disponibilité",
+    "请致电查询价格及供应情况"
+  ],
+  "Gift certificate": [
+    "Carte cadeau",
+    "礼品卡"
+  ],
+  "Minsk": [
+    "Minsk",
+    "明斯克"
+  ],
+  "Est. 2013": [
+    "Depuis 2013",
+    "创立于 2013 年"
+  ],
+  "French cuisine in the heart of Minsk": [
+    "Cuisine française au cœur de Minsk",
+    "明斯克市中心的法式餐厅"
+  ],
+  "Book a table": [
+    "Réserver",
+    "预订餐位"
+  ],
+  "8 Karla Marksa St": [
+    "8, rue Karla Marksa",
+    "卡尔·马克思街8号"
+  ],
+  "Restaurant services": [
+    "Nos services",
+    "餐厅服务"
+  ],
+  "Today": [
+    "Aujourd’hui",
+    "今天"
+  ],
+  "Hours": [
+    "Horaires",
+    "营业时间"
+  ],
+  "Opening hours · Minsk": [
+    "Horaires · Minsk",
+    "营业时间 · 明斯克"
+  ],
+  "Mon–Fri": [
+    "Lun–ven",
+    "周一至周五"
+  ],
+  "Sat–Sun": [
+    "Sam–dim",
+    "周六至周日"
+  ],
+  "Karla Marksa St": [
+    "Rue Karla Marksa",
+    "卡尔·马克思街"
+  ],
+  "Volodarskogo St": [
+    "Rue Volodarskogo",
+    "沃洛达尔斯基街"
+  ],
+  "Nezavisimosti Ave": [
+    "Avenue Nezavisimosti",
+    "独立大街"
+  ],
+  "Kirova St": [
+    "Rue Kirova",
+    "基洛夫街"
+  ],
+  "Komsomolskaya St": [
+    "Rue Komsomolskaya",
+    "共青团街"
+  ],
+  "Mikhailovsky Square": [
+    "Square Mikhaïlovski",
+    "米哈伊洛夫斯基公园"
+  ],
+  "Dinamo Stadium": [
+    "Stade Dinamo",
+    "迪纳摩体育场"
+  ],
+  "Home": [
+    "Accueil",
+    "首页"
+  ],
+  "Location of Café de Paris in Minsk": [
+    "Emplacement du Café de Paris à Minsk",
+    "Café de Paris 在明斯克的位置"
+  ],
+  "Aerial view of central Minsk. The restaurant is at 8 Karla Marksa Street, near Volodarskogo Street. Use the plus and minus keys to zoom, the arrow keys to pan when zoomed in, and Home to reset the view.": [
+    "Centre de Minsk vu du ciel. Le restaurant se situe au 8, rue Karla Marksa, près de la rue Volodarskogo. Utilisez + et − pour zoomer, les flèches pour vous déplacer et la touche Début pour réinitialiser la vue.",
+    "明斯克市中心鸟瞰图。餐厅位于卡尔·马克思街8号，靠近沃洛达尔斯基街。按加减键缩放，方向键移动，Home 键复位。"
+  ],
+  "North is up": [
+    "Nord en haut",
+    "上北"
+  ],
+  "N": [
+    "N",
+    "北"
+  ],
+  "Map zoom": [
+    "Zoom de la carte",
+    "地图缩放"
+  ],
+  "Zoom out": [
+    "Réduire",
+    "缩小"
+  ],
+  "Based on Yandex Maps satellite imagery · the dining room location is approximate": [
+    "Images satellite de Yandex Maps · emplacement approximatif de la salle",
+    "卫星图源自 Yandex 地图 · 餐厅位置仅供参考"
+  ],
+  "Brunch menu": [
+    "Carte du brunch",
+    "早午餐菜单"
+  ],
+  "Search the menu": [
+    "Rechercher dans la carte",
+    "搜索菜单"
+  ],
+  "Search": [
+    "Rechercher",
+    "搜索"
+  ],
+  "Menu categories": [
+    "Rubriques",
+    "菜品分类"
+  ],
+  "All categories": [
+    "Tout",
+    "全部"
+  ],
+  "Prices in Belarusian rubles (BYN)": [
+    "Prix en roubles biélorusses (BYN)",
+    "价格以白俄罗斯卢布（BYN）计"
+  ],
+  "Brunch dishes": [
+    "Plats du brunch",
+    "早午餐菜品"
+  ],
+  "Dishes found": [
+    "Résultats",
+    "找到的菜品"
+  ],
+  "View photo of ": [
+    "Voir la photo : ",
+    "查看图片："
+  ],
+  "delivery price": [
+    "prix en livraison",
+    "外卖价格"
+  ],
+  "Call to ask the price of ": [
+    "Appelez pour connaître le prix : ",
+    "致电询价："
+  ],
+  "Call for price": [
+    "Prix par téléphone",
+    "电话询价"
+  ],
+  "No dishes found": [
+    "Aucun plat trouvé",
+    "未找到相关菜品"
+  ],
+  "Show the full menu": [
+    "Afficher toute la carte",
+    "查看全部菜单"
+  ],
+  "Try a shorter name or choose another category.": [
+    "Essayez un nom plus court ou une autre rubrique.",
+    "请尝试更短的菜名或其他分类。"
+  ],
+  "Menu photo gallery": [
+    "Galerie des plats",
+    "菜品相册"
+  ],
+  "Dishes on the menu": [
+    "Plats à la carte",
+    "菜单菜品"
+  ],
+  "Please wait a minute and try again.": [
+    "Veuillez réessayer dans une minute.",
+    "请稍等一分钟后重试。"
+  ],
+  "We couldn’t confirm receipt. Try again or call the restaurant.": [
+    "Réception non confirmée. Réessayez ou appelez le restaurant.",
+    "无法确认是否已收到申请，请重试或致电餐厅。"
+  ],
+  "Online requests are unavailable. Please call the restaurant.": [
+    "Les demandes en ligne sont indisponibles. Appelez le restaurant.",
+    "暂时无法在线提交，请致电餐厅。"
+  ],
+  "Request received": [
+    "Demande reçue",
+    "已收到申请"
+  ],
+  "The restaurant will contact you to confirm your table and preferences.": [
+    "Nous vous contacterons pour confirmer votre table et vos souhaits.",
+    "餐厅将联系您确认座位及其他要求。"
+  ],
+  "This number confirms receipt of your request. The restaurant confirms the order separately.": [
+    "Ce numéro atteste la réception de votre demande. Le restaurant confirmera la commande séparément.",
+    "此编号仅代表已收到申请，餐厅将另行确认订单。"
+  ],
+  "New request": [
+    "Nouvelle demande",
+    "再次申请"
+  ],
+  "Select": [
+    "Choisir",
+    "请选择"
+  ],
+  "Online requests unavailable": [
+    "Demandes en ligne indisponibles",
+    "暂时无法在线提交"
+  ],
+  "Sending…": [
+    "Envoi…",
+    "正在发送…"
+  ],
+  "Submit request": [
+    "Envoyer la demande",
+    "提交申请"
+  ],
+  "Please call to place your order.": [
+    "Pour commander, appelez le restaurant.",
+    "请致电餐厅下单。"
+  ],
+  "The restaurant team gathered beneath a red bow": [
+    "L’équipe réunie sous un nœud rouge",
+    "红色蝴蝶结下的餐厅团队"
+  ],
+  "The chef plates a dish": [
+    "Le chef dresse une assiette",
+    "主厨正在摆盘"
+  ],
+  "Morning service in the dining room": [
+    "Service du matin en salle",
+    "早间用餐服务"
+  ],
+  "A member of the team beside the portrait wall": [
+    "Un membre de l’équipe près des portraits",
+    "肖像墙旁的员工"
+  ],
+  "A waiter sets the table": [
+    "Un serveur dresse une table",
+    "服务员正在摆桌"
+  ],
+  "The kitchen team after dinner service": [
+    "La brigade après le service du soir",
+    "晚餐结束后的厨房团队"
+  ],
+  "A chef prepares a hot dish": [
+    "Un cuisinier prépare un plat chaud",
+    "厨师正在制作热菜"
+  ],
+  "The team lays a table": [
+    "L’équipe prépare une table",
+    "员工正在准备餐桌"
+  ],
+  "Sparkling wine being poured": [
+    "Service du vin pétillant",
+    "倒入起泡酒"
+  ],
+  "A chef at work in the kitchen": [
+    "Un chef en cuisine",
+    "厨房中的厨师"
+  ],
+  "The team before the evening begins": [
+    "L’équipe avant le service du soir",
+    "晚餐前的团队"
+  ],
+  "The sommelier opens a bottle": [
+    "Le sommelier ouvre une bouteille",
+    "侍酒师正在开瓶"
+  ],
+  "A guest beside the portrait wall": [
+    "Un convive devant les portraits",
+    "肖像墙前的客人"
+  ],
+  "Dancing in the dining room": [
+    "Danse dans la salle",
+    "餐厅里的舞会"
+  ],
+  "Friends at an evening celebration": [
+    "Des amis en soirée",
+    "晚间聚会的朋友"
+  ],
+  "A guest at the bar": [
+    "Un client au bar",
+    "吧台旁的客人"
+  ],
+  "A guest on the summer terrace": [
+    "Un convive en terrasse l’été",
+    "夏季露台上的客人"
+  ],
+  "A bride in the dining room": [
+    "Une mariée dans la salle",
+    "餐厅里的新娘"
+  ],
+  "Guests on an evening out": [
+    "Des convives en soirée",
+    "晚间用餐的客人"
+  ],
+  "Tables in the dining room in the evening": [
+    "Les tables le soir",
+    "晚间餐桌"
+  ],
+  "A guest wearing sunglasses": [
+    "Un convive en lunettes de soleil",
+    "戴太阳镜的客人"
+  ],
+  "Dinner on the open terrace": [
+    "Dîner en terrasse",
+    "露台晚餐"
+  ],
+  "Guests at a celebration": [
+    "Des invités à une fête",
+    "庆典嘉宾"
+  ],
+  "Guests gathered around a festive table": [
+    "Des convives à une table de fête",
+    "围坐在节日餐桌旁的客人"
+  ],
+  "The team at ": [
+    "L’équipe du ",
+    "餐厅团队 · "
+  ],
+  "Our guests ": [
+    "Nos convives ",
+    "宾客风采 · "
+  ],
+  "on Karla Marksa": [
+    "rue Karla Marksa",
+    "卡尔·马克思街"
+  ],
+  "Photo ": [
+    "Photo ",
+    "照片 "
+  ],
+  "French cuisine on Karla Marksa Street": [
+    "Cuisine française rue Karla Marksa",
+    "卡尔·马克思街上的法式料理"
+  ],
+  "View the menu": [
+    "Voir la carte",
+    "查看菜单"
+  ],
+  "Cuisine": [
+    "Cuisine",
+    "美食"
+  ],
+  "The dining room with its arched windows": [
+    "La salle aux fenêtres cintrées",
+    "拱窗大厅"
+  ],
+  "Explore the interior": [
+    "Découvrir les salles",
+    "查看餐厅环境"
+  ],
+  "Dinner": [
+    "Dîner",
+    "晚餐"
+  ],
+  "Plan your evening": [
+    "Préparer la soirée",
+    "安排晚餐"
+  ],
+  "Café de Paris, a restaurant in Minsk": [
+    "Café de Paris, restaurant à Minsk",
+    "明斯克餐厅 Café de Paris"
+  ],
+  "Minsk · 8 Karla Marksa Street": [
+    "Minsk · 8, rue Karla Marksa",
+    "明斯克 · 卡尔·马克思街8号"
+  ],
+  "Featured scenes": [
+    "À la une",
+    "精选场景"
+  ],
+  "View photos": [
+    "Voir les photos",
+    "查看照片"
+  ],
+  "Resume slideshow": [
+    "Reprendre le diaporama",
+    "继续播放"
+  ],
+  "Pause slideshow": [
+    "Suspendre le diaporama",
+    "暂停播放"
+  ],
+  "Inside the restaurant": [
+    "Au restaurant",
+    "餐厅内景"
+  ],
+  "Main room": [
+    "Grande salle",
+    "主厅"
+  ],
+  "A bright dining room with arched windows. Smoking is permitted at the bar.": [
+    "Salle lumineuse aux fenêtres cintrées. Il est permis de fumer au comptoir du bar.",
+    "明亮的拱窗大厅。吧台处可吸烟。"
+  ],
+  "Main dining room with arched windows": [
+    "Salle principale aux fenêtres cintrées",
+    "带拱窗的主厅"
+  ],
+  "Tables by the window and mirror": [
+    "Tables près de la fenêtre et du miroir",
+    "窗户和镜子旁的餐桌"
+  ],
+  "An intimate part of the main room. Smoking is permitted at the nearby bar.": [
+    "Un coin intime de la salle principale. Il est permis de fumer au bar voisin.",
+    "主厅内较私密的区域。附近吧台可吸烟。"
+  ],
+  "Banquettes between the columns near the arched windows": [
+    "Banquettes entre les colonnes près des fenêtres cintrées",
+    "拱窗旁立柱之间的卡座"
+  ],
+  "Banquet tables in the Columns area": [
+    "Tables de banquet dans l’espace Colonnes",
+    "立柱区宴席"
+  ],
+  "Mirrors and wall lights on the columns": [
+    "Miroirs et appliques sur les colonnes",
+    "立柱上的镜子和壁灯"
+  ],
+  "A separate room with a hookah station. Smoking is permitted throughout the lounge.": [
+    "Salon séparé avec service de chicha. Il est permis de fumer dans tout le salon.",
+    "独立休闲厅，提供水烟服务。厅内各处均可吸烟。"
+  ],
+  "Lounge tables along the windows": [
+    "Tables le long des fenêtres du salon",
+    "休闲厅靠窗座位"
+  ],
+  "Lounge seen from the windows": [
+    "Le salon vu des fenêtres",
+    "从窗边看休闲厅"
+  ],
+  "Sofas by the mirrored wall": [
+    "Canapés près du mur de miroirs",
+    "镜墙旁的沙发"
+  ],
+  "Shelving at the far end of the lounge": [
+    "Étagères au fond du salon",
+    "休闲厅尽头的置物架"
+  ],
+  "Terrace": [
+    "Terrasse",
+    "露台"
+  ],
+  "In summer, shaded tables overlook Karla Marksa Street.": [
+    "En été, les tables à l’ombre donnent sur la rue Karla Marksa.",
+    "夏季可在遮阳篷下眺望卡尔·马克思街。"
+  ],
+  "Tables under the Café de Paris awning": [
+    "Tables sous le store du Café de Paris",
+    "Café de Paris 遮阳篷下的餐桌"
+  ],
+  "Terrace seen from Karla Marksa Street": [
+    "La terrasse depuis la rue Karla Marksa",
+    "从卡尔·马克思街看露台"
+  ],
+  "Enlarge ": [
+    "Agrandir : ",
+    "放大："
+  ],
+  "Interiors & spaces": [
+    "Salles et terrasse",
+    "餐厅环境与大厅"
+  ],
+  "Choose a space": [
+    "Choisir un espace",
+    "选择区域"
+  ],
+  "Banquet": [
+    "Banquet",
+    "宴席"
+  ],
+  "Up to ": [
+    "Jusqu’à ",
+    "最多"
+  ],
+  "Reception": [
+    "Cocktail",
+    "酒会"
+  ],
+  "Call about capacity and smoking rules": [
+    "Appelez pour connaître la capacité et les espaces fumeurs",
+    "请致电咨询容纳人数与吸烟规定"
+  ],
+  "Belarusian rubles": [
+    "Roubles biélorusses",
+    "白俄罗斯卢布"
+  ],
+  "In the historic centre": [
+    "Au cœur du centre historique",
+    "历史城区中心"
+  ],
+  "Getting here": [
+    "Accès",
+    "交通指南"
+  ],
+  "8 Karla Marksa Street, Minsk": [
+    "8, rue Karla Marksa, Minsk",
+    "明斯克市卡尔·马克思街8号"
+  ],
+  "About 530 m from Ploshchad Lenina metro station": [
+    "À environ 530 m du métro Ploshchad Lenina",
+    "距列宁广场地铁站约530米"
+  ],
+  "Yandex Maps": [
+    "Yandex Maps",
+    "Yandex 地图"
+  ],
+  "Google Maps": [
+    "Google Maps",
+    "谷歌地图"
+  ],
+  "Glass doors beneath a black awning bearing the Café de Paris sign": [
+    "Portes vitrées sous le store noir du Café de Paris",
+    "Café de Paris 黑色遮阳篷下的玻璃门"
+  ],
+  "View the entrance in street view": [
+    "Voir l’entrée en vue panoramique",
+    "查看餐厅入口街景"
+  ],
+  "Street view · Yandex Maps": [
+    "Vue panoramique · Yandex Maps",
+    "街景 · Yandex 地图"
+  ],
+  "Photo · PRAGMATIKA.MEDIA": [
+    "Photo · PRAGMATIKA.MEDIA",
+    "图片 · PRAGMATIKA.MEDIA"
+  ],
+  "Opening hours": [
+    "Horaires",
+    "营业时间"
+  ],
+  "Mon – Fri": [
+    "Lun – ven",
+    "周一至周五"
+  ],
+  "Sat – Sun": [
+    "Sam – dim",
+    "周六至周日"
+  ],
+  "Reservations": [
+    "Réservations",
+    "预订"
+  ],
+  "Book online": [
+    "Réserver en ligne",
+    "在线订位"
+  ],
+  "A waiter presenting a plate of fish": [
+    "Un serveur présente une assiette de poisson",
+    "服务员端上鱼料理"
+  ],
+  "A white-gloved hand holding a porcelain plate": [
+    "Une main gantée de blanc tient une assiette en porcelaine",
+    "戴白手套的手托着瓷盘"
+  ],
+  "Seared fish with purée, asparagus and pea shoots": [
+    "Poisson poêlé, purée, asperges et pousses de pois",
+    "煎鱼配蔬菜泥、芦笋和豌豆苗"
+  ],
+  "Café de Paris — home": [
+    "Café de Paris — accueil",
+    "Café de Paris 首页"
+  ],
+  "Main navigation": [
+    "Navigation principale",
+    "主导航"
+  ],
+  "Book": [
+    "Réserver",
+    "订位"
+  ],
+  "Close navigation": [
+    "Fermer le menu",
+    "关闭导航"
+  ],
+  "Open navigation": [
+    "Ouvrir le menu",
+    "打开导航"
+  ],
+  "Mobile navigation": [
+    "Navigation mobile",
+    "移动端导航"
+  ],
+  "Gallery": [
+    "Galerie",
+    "相册"
+  ],
+  "Footer navigation": [
+    "Navigation de pied de page",
+    "页脚导航"
+  ],
+  "Telegram channel": [
+    "Chaîne Telegram",
+    "Telegram 频道"
+  ],
+  "Sportunion-Delta LLC · Tax ID 191622119": [
+    "Sportunion-Delta SARL · Identifiant fiscal 191622119",
+    "Sportunion-Delta 有限公司 · 税号 191622119"
+  ],
+  "220030 Minsk, 8 Karla Marksa Street": [
+    "220030 Minsk, 8, rue Karla Marksa",
+    "220030 明斯克市卡尔·马克思街8号"
+  ],
+  "Light theme": [
+    "Thème clair",
+    "浅色模式"
+  ],
+  "Saturday and Sunday · 10:00–16:00": [
+    "Samedi et dimanche · 10:00–16:00",
+    "周六、周日 · 10:00–16:00"
+  ],
+  "A golden croque monsieur or a croque madame topped with an egg. Take your time on a weekend morning.": [
+    "Croque-monsieur bien doré ou croque-madame surmonté d’un œuf ? Le week-end, prenez le temps de savourer la matinée.",
+    "酥脆金黄的法式火腿芝士吐司，或是加一枚煎蛋的经典款。周末早晨，不妨慢慢享用。"
+  ],
+  "Order from Café de Paris with premium delivery by Yandex Ultima.": [
+    "Commandez au Café de Paris avec la livraison premium Yandex Ultima.",
+    "通过 Yandex Ultima 高端配送服务订购 Café de Paris 美食。"
+  ],
+  "Order delivery": [
+    "Commander en livraison",
+    "点外卖"
+  ],
+  "A gloved hand holding an Ultima box on a marble table": [
+    "Une main gantée tient une boîte Ultima sur une table en marbre",
+    "戴手套的手在大理石桌上托着 Ultima 餐盒"
+  ],
+  "Octopus with orange purée on a white plate": [
+    "Poulpe et purée orange sur une assiette blanche",
+    "白盘中的章鱼与橙色蔬菜泥"
+  ],
+  "Meringue with fresh berries and mint": [
+    "Meringue, fruits rouges frais et menthe",
+    "蛋白霜配新鲜浆果和薄荷"
+  ],
+  "Address": [
+    "Adresse",
+    "地址"
+  ],
+  "8 Karla Marksa Street": [
+    "8, rue Karla Marksa",
+    "卡尔·马克思街8号"
+  ],
+  "Open until midnight": [
+    "Ouvert jusqu’à minuit",
+    "营业至午夜"
+  ],
+  "Average bill": [
+    "Ticket moyen",
+    "人均消费"
+  ],
+  "Average bill on Yandex Maps: 90–110 BYN": [
+    "Ticket moyen sur Yandex Maps : 90–110 BYN",
+    "Yandex 地图显示人均消费为90至110白俄罗斯卢布"
+  ],
+  "Food and drinks": [
+    "Plats et boissons",
+    "菜品与饮品"
+  ],
+  "Brunch and dinner for two": [
+    "Brunch et dîner en tête-à-tête",
+    "早午餐与双人晚餐"
+  ],
+  "Saturday and Sunday": [
+    "Samedi et dimanche",
+    "周六、周日"
+  ],
+  "Browse brunch": [
+    "Découvrir le brunch",
+    "查看早午餐"
+  ],
+  "An evening to say yes": [
+    "Une soirée pour dire oui",
+    "浪漫求婚之夜"
+  ],
+  "Garlic, parsley and butter": [
+    "Ail, persil et beurre",
+    "大蒜、欧芹和黄油"
+  ],
+  "Grana Padano mousse and sweet potato": [
+    "Mousse de Grana Padano et patate douce",
+    "格拉纳帕达诺奶酪慕斯与红薯"
+  ],
+  "With seasonal berries": [
+    "Aux fruits de saison",
+    "搭配时令浆果"
+  ],
+  "View full menu": [
+    "Toute la carte",
+    "完整菜单"
+  ],
+  "Average bill · BYN 90–110": [
+    "Ticket moyen · 90–110 BYN",
+    "人均消费 · 90–110 白俄罗斯卢布"
+  ],
+  "À la carte": [
+    "À la carte",
+    "单点菜单"
+  ],
+  "A taste of Paris": [
+    "Un goût de Paris",
+    "巴黎风味"
+  ],
+  "Brunch and dinner": [
+    "Brunch et dîner",
+    "早午餐与晚餐"
+  ],
+  "Weekends · 10:00–16:00": [
+    "Week-end · 10:00–16:00",
+    "周末 · 10:00–16:00"
+  ],
+  "A special occasion": [
+    "Une occasion spéciale",
+    "特别时刻"
+  ],
+  "Interiors": [
+    "Nos salles",
+    "餐厅环境"
+  ],
+  "Team": [
+    "Équipe",
+    "团队"
+  ],
+  "La galerie": [
+    "La galerie",
+    "相册"
+  ],
+  "Inside Café de Paris": [
+    "Au Café de Paris",
+    "走进 Café de Paris"
+  ],
+  "Minsk · Reservations": [
+    "Minsk · Réservations",
+    "明斯克 · 订位"
+  ],
+  "8 Karla Marksa": [
+    "8, rue Karla Marksa",
+    "卡尔·马克思街8号"
+  ],
+  "Get directions": [
+    "Itinéraire",
+    "路线导航"
+  ],
+  "Choose a table": [
+    "Choisir une table",
+    "选择餐桌"
+  ],
+  "Gift Certificates | Café de Paris, Minsk": [
+    "Cartes cadeaux · Café de Paris, Minsk",
+    "礼品卡 · 明斯克 Café de Paris"
+  ],
+  "Choose a printed or digital gift certificate from BYN 100, valid for three months from purchase.": [
+    "Carte cadeau numérique ou papier dès 100 BYN, valable trois mois à partir de la date d’achat.",
+    "电子或实体礼品卡，100白俄罗斯卢布起，购买之日起三个月内有效。"
+  ],
+  "Event Catering in Minsk | Café de Paris": [
+    "Traiteur à Minsk · Café de Paris",
+    "明斯克活动外烩 · Café de Paris"
+  ],
+  "Receptions, seated dinners and coffee breaks at your venue. Explore menus and request an individual estimate.": [
+    "Cocktails, banquets et pauses café sur place. Découvrez les menus et demandez un devis personnalisé.",
+    "上门提供酒会、宴席和茶歇服务。查看菜单并申请定制报价。"
+  ],
+  "Banquets and Private Dining | Café de Paris, Minsk": [
+    "Banquets et privatisation · Café de Paris, Minsk",
+    "宴会及包场 · 明斯克 Café de Paris"
+  ],
+  "Explore the dining rooms, capacities and minimum deposits. Plan a wedding, birthday or company dinner.": [
+    "Comparez les salles, leur capacité et les acomptes minimums. Préparez votre mariage, anniversaire ou dîner d’entreprise.",
+    "比较各厅容纳人数和最低订金，筹备婚宴、生日聚会或公司晚宴。"
+  ],
+  "Delivery | Café de Paris, Minsk": [
+    "Livraison · Café de Paris, Minsk",
+    "外卖配送 · 明斯克 Café de Paris"
+  ],
+  "Order Café de Paris dishes in Minsk with Yandex Ultima delivery.": [
+    "Commandez nos plats à Minsk avec Yandex Ultima.",
+    "通过 Yandex Ultima 在明斯克订购本餐厅美食。"
+  ],
+  "Café de Paris | French Restaurant in Minsk": [
+    "Café de Paris · Restaurant français à Minsk",
+    "Café de Paris · 明斯克法式餐厅"
+  ],
+  "Explore the menu and book a table at 8 Karla Marksa Street. Find gift certificates, event catering, private dining and delivery.": [
+    "Consultez la carte et réservez au 8, rue Karla Marksa. Cartes cadeaux, traiteur, banquets et livraison.",
+    "查看菜单并预订卡尔·马克思街8号的餐位。提供礼品卡、外烩、宴会和外卖服务。"
+  ],
+  "Menu and Prices | Café de Paris, Minsk": [
+    "Carte et tarifs · Café de Paris, Minsk",
+    "菜单与价格 · 明斯克 Café de Paris"
+  ],
+  "Browse the menu by category, with portion sizes and published prices in Belarusian rubles.": [
+    "Découvrez nos plats par catégorie, les portions et les prix en roubles biélorusses.",
+    "按类别浏览菜品、分量和白俄罗斯卢布价格。"
+  ],
+  "Weekend Brunch in Minsk | Café de Paris": [
+    "Brunch du week-end à Minsk · Café de Paris",
+    "明斯克周末早午餐 · Café de Paris"
+  ],
+  "Saturday and Sunday from 10:00 to 16:00. Croque madame, croque monsieur and more at 8 Karla Marksa Street.": [
+    "Le samedi et le dimanche de 10 h à 16 h. Croque-madame, croque-monsieur et autres plats au 8, rue Karla Marksa.",
+    "周六、周日10点至16点，在卡尔·马克思街8号品尝经典法式三明治等早午餐。"
+  ],
+  "Dinner for Two and Proposals | Café de Paris, Minsk": [
+    "Dîner en tête-à-tête et demande en mariage · Café de Paris",
+    "双人晚餐及求婚 · 明斯克 Café de Paris"
+  ],
+  "Book a table for two and discuss the details of your proposal with the restaurant in advance.": [
+    "Réservez pour deux et préparez votre demande en mariage avec notre équipe.",
+    "预订双人餐桌，提前与餐厅商量求婚细节。"
+  ],
+  "Directions and Opening Hours | Café de Paris, Minsk": [
+    "Accès et horaires · Café de Paris, Minsk",
+    "交通与营业时间 · 明斯克 Café de Paris"
+  ],
+  "Find the restaurant at 8 Karla Marksa Street. See the entrance, opening hours and directions from Ploshcha Lienina metro station.": [
+    "Retrouvez-nous au 8, rue Karla Marksa. Entrée, horaires et itinéraire depuis le métro Ploshchad Lenina.",
+    "餐厅位于卡尔·马克思街8号。查看入口、营业时间及从列宁广场地铁站前往的路线。"
+  ],
+  "Select a dish to preview": [
+    "Choisir un plat à voir",
+    "选择菜品预览"
+  ],
+  "Morning": [
+    "Matin",
+    "清晨"
+  ],
+  "Saturday and Sunday, 10:00–16:00": [
+    "Samedi et dimanche, 10:00–16:00",
+    "周六、周日 10:00–16:00"
+  ],
+  "Afternoon": [
+    "Après-midi",
+    "午后"
+  ],
+  "A table by the window": [
+    "Une table près de la fenêtre",
+    "靠窗餐桌"
+  ],
+  "We open at noon on weekdays and at 10:00 on weekends.": [
+    "Ouverture à midi en semaine et à 10 h le week-end.",
+    "工作日中午12点、周末上午10点开始营业。"
+  ],
+  "Evening": [
+    "Soir",
+    "夜晚"
+  ],
+  "A quiet table and a candlelit dinner.": [
+    "Une table au calme et un dîner aux chandelles.",
+    "安静的餐桌与烛光晚餐。"
+  ],
+  "Du matin au soir": [
+    "Du matin au soir",
+    "从清晨到夜晚"
+  ],
+  "A day at Café de Paris": [
+    "Une journée au Café de Paris",
+    "Café de Paris 的一天"
+  ],
+  "A table by the arched window in the main dining room at Café de Paris": [
+    "Table près de la fenêtre cintrée de la salle principale du Café de Paris",
+    "Café de Paris 主厅拱窗旁的餐桌"
+  ],
+  "Where can we sit for a quiet conversation?": [
+    "Où s’installer pour discuter au calme ?",
+    "哪里适合安静交谈？"
+  ],
+  "When booking, ask for a table for two away from the bar and busy walkways. If you have a favourite spot, call to check availability.": [
+    "À la réservation, demandez une table pour deux loin du bar et du passage. Appelez pour vérifier la disponibilité de votre table préférée.",
+    "预订时可要求远离吧台和过道的双人桌。若有心仪的位置，请致电确认。"
+  ],
+  "How can I keep the proposal a surprise?": [
+    "Comment garder la surprise ?",
+    "怎样给对方一个惊喜？"
+  ],
+  "Call ahead to agree on a cue for dessert. Let the team know whether you would like a few minutes alone and how they can reach you discreetly.": [
+    "Convenez par téléphone d’un signal pour le dessert. Précisez si vous souhaitez un moment à deux et comment vous joindre discrètement.",
+    "请提前致电约定上甜点的信号，并说明是否需要独处时间以及如何私下联系您。"
+  ],
+  "Can I bring flowers or arrange a special setting?": [
+    "Puis-je apporter des fleurs ou prévoir une décoration ?",
+    "可以带花或特别布置吗？"
+  ],
+  "Check with the restaurant before bringing flowers or arranging decorations. Agree on the table setting and any extra costs in advance.": [
+    "Consultez le restaurant avant d’apporter des fleurs ou des décorations. Convenez à l’avance du dressage et des frais éventuels.",
+    "携带鲜花或装饰前请先联系餐厅，提前确认布置细节及额外费用。"
+  ],
+  "An evening to say ": [
+    "Une soirée pour dire ",
+    "这一夜，愿你说"
+  ],
+  "A quiet table by the window, a toast over dessert. Tell us how you imagine the moment and we’ll talk through the details.": [
+    "Une table au calme près de la fenêtre, un toast au dessert. Racontez-nous ce que vous imaginez et préparons les détails ensemble.",
+    "靠窗的安静餐桌，甜点上桌时举杯。告诉我们您心中的场景，一起安排细节。"
+  ],
+  "Plan dinner": [
+    "Préparer le dîner",
+    "安排晚餐"
+  ],
+  "Discuss the details": [
+    "Parler des détails",
+    "沟通细节"
+  ],
+  "Explore the rooms": [
+    "Voir les salles",
+    "查看餐厅环境"
+  ],
+  "We’ll call to confirm your table and preferences.": [
+    "Nous vous appellerons pour confirmer votre table et vos souhaits.",
+    "我们将致电确认餐位和您的要求。"
+  ],
+  "Planning your proposal": [
+    "Préparer sa demande en mariage",
+    "求婚准备"
+  ],
+  "Italian": [
+    "Italienne",
+    "意大利菜"
+  ],
+  "Skip to content": [
+    "Aller au contenu",
+    "跳至正文"
+  ],
+  "A black gift envelope with a seal held in white-gloved hands": [
+    "Des mains gantées de blanc tiennent une enveloppe noire scellée",
+    "白手套托着带封印的黑色礼品信封"
+  ],
+  "Appetisers arranged on a tiered reception table": [
+    "Bouchées sur un buffet à plusieurs niveaux",
+    "多层餐台上的开胃小点"
+  ],
+  "A waiter pouring sauce onto a hot dish": [
+    "Un serveur verse la sauce sur un plat chaud",
+    "服务员给热菜淋酱"
+  ],
+  "Tables and sofas in the restaurant lounge": [
+    "Tables et canapés du salon",
+    "休闲厅的桌椅和沙发"
+  ],
+  "The dining area by the columns": [
+    "Espace près des colonnes",
+    "立柱区用餐空间"
+  ],
+  "The main dining room at Café de Paris": [
+    "Salle principale du Café de Paris",
+    "Café de Paris 主厅"
+  ],
+  "The exterior of Café de Paris in Minsk": [
+    "Façade du Café de Paris à Minsk",
+    "明斯克 Café de Paris 外观"
+  ],
+  "Appetisers on a white tasting tray": [
+    "Bouchées sur un plateau de dégustation blanc",
+    "白色试吃盘上的开胃小点"
+  ],
+  "A hookah for event service": [
+    "Chicha pour une réception",
+    "活动用水烟"
+  ],
+  "Choose your room": [
+    "Choisissez votre salle",
+    "选择宴会厅"
+  ],
+  "Mon–Thu": [
+    "Lun–jeu",
+    "周一至周四"
+  ],
+  "Fri–Sun": [
+    "Ven–dim",
+    "周五至周日"
+  ],
+  "On this page": [
+    "Sur cette page",
+    "本页内容"
+  ],
+  "Rooms and deposits": [
+    "Salles et acomptes",
+    "宴会厅与订金"
+  ],
+  "FAQ": [
+    "FAQ",
+    "常见问题"
+  ],
+  "Tasting selection": [
+    "Assortiment dégustation",
+    "试吃精选"
+  ],
+  "Questions and answers": [
+    "Questions fréquentes",
+    "常见问题"
+  ],
+  "Café de Paris · Minsk": [
+    "Café de Paris · Minsk",
+    "Café de Paris · 明斯克"
+  ],
+  "In the historic centre, a short walk from Ploshcha Lienina metro station.": [
+    "Dans le centre historique, à quelques minutes à pied du métro Ploshchad Lenina.",
+    "位于历史城区中心，从列宁广场地铁站步行即可到达。"
+  ],
+  "Directions on Yandex": [
+    "Itinéraire Yandex",
+    "Yandex 导航"
+  ],
+  "Directions on Google": [
+    "Itinéraire Google",
+    "谷歌导航"
+  ],
+  "A table for the evening": [
+    "Une table pour ce soir",
+    "预订晚餐"
+  ],
+  "Starters": [
+    "Entrées",
+    "前菜"
+  ],
+  "Salads": [
+    "Salades",
+    "沙拉"
+  ],
+  "Soups": [
+    "Soupes",
+    "汤品"
+  ],
+  "Fish & seafood": [
+    "Poissons et fruits de mer",
+    "鱼类及海鲜"
+  ],
+  "Business lunch": [
+    "Déjeuner d’affaires",
+    "商务午餐"
+  ],
+  "Sides": [
+    "Accompagnements",
+    "配菜"
+  ],
+  "For the table": [
+    "À partager",
+    "共享小食"
+  ],
+  "Ask your waiter": [
+    "Renseignez-vous auprès du serveur",
+    "请咨询服务员"
+  ],
+  "Published price": [
+    "Prix indiqué",
+    "标示价格"
+  ],
+  "Delivery price": [
+    "Prix en livraison",
+    "外卖价格"
+  ],
+  "Dine-in menu": [
+    "Carte sur place",
+    "堂食菜单"
+  ],
+  "* Required": [
+    "* Obligatoire",
+    "* 必填"
+  ],
+  " optional": [
+    " facultatif",
+    " 选填"
+  ],
+  "per ": [
+    "pour ",
+    "每"
+  ],
+  " dishes": [
+    " plats",
+    " 道菜"
+  ],
+  " dish": [
+    " plat",
+    " 道菜"
+  ],
+  " guests": [
+    " personnes",
+    "位"
+  ],
+  "photo ": [
+    "photo ",
+    "照片 "
+  ],
+  " of ": [
+    " sur ",
+    " / "
+  ],
+  "specialities": [
+    "françaises",
+    "精选"
+  ],
+  "from ": [
+    "dès ",
+    "起价 "
+  ],
+  "pieces": [
+    "pièces",
+    "只"
+  ],
+  "1 piece": [
+    "1 pièce",
+    "1 只"
+  ],
+  "6 pieces": [
+    "6 pièces",
+    "6 只"
+  ],
+  " g": [
+    " g",
+    " 克"
+  ],
+  "3 months": [
+    "3 mois",
+    "3个月"
+  ],
+  "2 formats": [
+    "2 formats",
+    "2种形式"
+  ],
+  "yes": [
+    "oui",
+    "我愿意"
+  ]
+}

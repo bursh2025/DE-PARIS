@@ -1,13 +1,7 @@
-.french-specials{background:#eee5d5;color:#362a24;display:grid;grid-template-columns:1.04fr 1fr 1fr;align-items:center;gap:clamp(16px,2.4vw,48px);padding:clamp(44px,6vw,92px) var(--pad)}
 .specials-copy h2{font:500 clamp(43px,4.6vw,82px)/.95 var(--serif);margin:0 0 20px}
-.specials-copy p{max-width:34ch;line-height:1.55;margin:0 0 22px}
 .special-plate{display:block;width:100%;min-width:0;padding:0;text-align:left;color:inherit;cursor:pointer}
 .special-heading-line{display:block;overflow:clip;padding:.13em .1em .13em 0;margin:-.13em -.1em -.13em 0}
 .special-heading-line>span,.plate-arrival{display:block}
-.special-plate img{width:100%;height:clamp(178px,21vw,350px);object-fit:contain;display:block}
-.plate-rule{display:block;height:1px;background:#bdac94;transform-origin:left center;margin-top:12px}
-.plate-line{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding-top:12px}
-.plate-name{font:500 clamp(23px,2vw,34px)/1.05 var(--serif)}
 .special-price{font:400 13px/1.5 var(--sans);white-space:nowrap;color:#5a4739}
 .special-price strong{font-weight:500;color:#46222a}
 .special-dialog{color:#322923;background:#f8f2e7;padding:0;border:0;width:min(860px,92vw);max-width:96vw;max-height:88dvh;margin:auto;overflow:auto;overscroll-behavior:contain}
@@ -26,5 +20,54 @@ html:has(.special-dialog[open]){overflow:hidden}
 .recipe-info h4{font:500 24px/1.1 var(--serif);margin:24px 0 8px}
 .recipe-info p{line-height:1.55;font-size:15px;margin:0}
 .recipe-source{display:inline-block;font-size:12px;color:#705b4b;margin-top:18px}
-@media(max-width:850px){.french-specials{grid-template-columns:1fr 1fr}.specials-copy{grid-column:1/-1}.specials-copy p{max-width:48ch}}
-@media(max-width:590px){.french-specials{gap:20px 12px}.special-plate img{height:clamp(90px,31vw,165px)}.plate-name{font-size:23px}.plate-line{display:grid;align-content:start;margin-top:4px}.special-plate{align-self:start}.special-dialog-inner{grid-template-columns:1fr}.recipe-image{height:132px;justify-items:center}.recipe-image img{height:110px;width:auto;max-width:100%;object-fit:contain}.recipe-info{padding:12px 22px 24px}.recipe-switch{margin-bottom:14px}}
+@media(max-width:650px){
+  .special-dialog{width:min(96vw,480px);max-height:94dvh;border-radius:16px}
+  .special-dialog-inner{grid-template-columns:minmax(0,1fr)}
+  .special-close{color:white;background:#140e0dcc;border-radius:50%;right:8px;top:8px}
+  .recipe-image{height:min(73vw,41dvh,350px);min-height:180px;padding:0;display:block}
+  .recipe-image img{display:block;width:100%;height:100%;object-fit:contain}
+  .recipe-image[data-dish=oysters] img{object-fit:cover}
+  .recipe-info{padding:6px 18px 20px}
+  .recipe-switch{margin-bottom:12px}
+  .recipe-info h3{font-size:clamp(26px,7vw,32px);margin-bottom:6px}
+  .recipe-info h4{margin:14px 0 6px;font-size:22px}
+  .recipe-info p{line-height:1.45}
+}
+.recipe-switch{flex-wrap:wrap;gap:4px 14px}
+.recipe-info .oyster-price{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+.french-specials{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  padding:clamp(36px,5vw,88px) var(--pad);
+}
+.specials-copy{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:24px}
+.specials-copy h2{margin:0;letter-spacing:-.045em}
+.specials-copy em{color:var(--gold)}
+.special-heading-line{display:inline-block;vertical-align:bottom}
+.specials-copy .btn{min-height:44px;background:none;border:0;border-bottom:1px solid currentColor;border-radius:0;padding:0;color:inherit;gap:14px}
+.specials-copy .btn span{font-size:18px}
+.special-plate{
+  position:relative;display:flex;align-items:end;gap:5%;padding:2vw;
+  overflow:hidden;border:0;border-radius:8px;color:#fff9ed;
+  min-height:clamp(320px,34vw,650px);background:#1a110e;
+}
+.plate-arrival,.special-plate::before{position:absolute;inset:0;width:100%;height:100%}
+.plate-arrival img{width:100%;height:100%;object-fit:cover;display:block}
+.special-plate::before{
+  content:"";background:linear-gradient(transparent 27%,#0d070546 52%,#0d0705f5);z-index:1;
+}
+.plate-line{display:grid;gap:7px;flex:1}
+.plate-name{font:500 clamp(26px,2.7vw,46px)/1 var(--serif);letter-spacing:-.025em}
+.special-plate::after{content:"+";display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid currentColor;font:300 21px Arial}
+.special-plate:hover::after{background:#efc899;color:#211611;border-color:#efc899}
+.special-plate .plate-line,.special-plate::after{position:relative;z-index:1}
+#specials .special-plate .special-price{color:#ffebcf}
+#specials .special-plate strong{color:#ffce94}
+@media(max-width:850px){
+  .french-specials{grid-template-columns:1fr;gap:14px}
+  .specials-copy{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:6px}
+  .specials-copy h2{font-size:clamp(42px,11vw,64px)}
+  .special-plate::after{width:29px;height:29px;font-size:18px}
+  .special-plate{min-height:clamp(142px,39vw,220px);padding:17px}
+  .special-plate::before{background:linear-gradient(90deg,#120907eb,#10070673 62%,#10070640)}
+  .plate-name{font-size:clamp(25px,7.3vw,38px)}
+}

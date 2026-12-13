@@ -7,6 +7,7 @@ import Wordmark from "./Wordmark";
 import { shots } from "../lib/site";
 import { galleryLabels, localizePhoto } from "../lib/photo-language";
 import { useLocale } from "./Locale";
+import useRailImages from "./useRailImages";
 
 export function GalleryDialog({ items, initial, onClose, renderDish }) {
   const lang = useLocale();
@@ -151,11 +152,7 @@ export function GalleryDialog({ items, initial, onClose, renderDish }) {
         </div>
         <div className="viewer-bottom">
           <span aria-live="polite">
-            {shot.title}{" "}
-            <small>
-              {String(active + 1).padStart(2, "0")} /{" "}
-              {String(items.length).padStart(2, "0")}
-            </small>
+            {shot.title}
             {renderDish && renderDish(shot.dish)}
           </span>
           <div hidden={items.length === 1}>
@@ -177,6 +174,7 @@ export function PhotoRail({ items, label, captions = true }) {
     blockClick = useRef(false);
   const [index, setIndex] = useState(null);
   const [bounds, setBounds] = useState({ start: true, end: false });
+  const ready = useRailImages(rail);
   function measure() {
     const el = rail.current;
     if (!el) return;
@@ -284,13 +282,11 @@ export function PhotoRail({ items, label, captions = true }) {
             className="photo-card"
             key={item.file}
             onClick={() => setIndex(i)}
-            aria-label={labels.enlarge + item.title}
+            aria-label={captions ? undefined : labels.enlarge + item.title}
+            aria-haspopup="dialog"
           >
             <div className="card-image">
-              <Photo shot={item} thumbnail />
-              <span className="expand-icon" aria-hidden="true">
-                ⛶
-              </span>
+              {ready ? <Photo shot={item} thumbnail /> : <noscript><Photo shot={item} thumbnail /></noscript>}
             </div>
             {captions && <div className="card-caption">
               <span>{item.title}</span>

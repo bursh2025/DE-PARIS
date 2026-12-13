@@ -1,3 +1,4 @@
+import { swipe } from "./swipe.mjs";
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 const menu = JSON.parse(readFileSync("data/menu.json", "utf8"));
@@ -35,6 +36,7 @@ for (const route of paths) {
   });
 }
 test("Поиск, смена категории и пустое состояние", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-14T13:00:00+03:00"));
   await page.goto("menu/");
   await expect(page.locator(".dish-list li")).toHaveCount(
     menu.filter((x) => x.category !== "Бранчи").length,
@@ -135,7 +137,7 @@ test("Меню доступно при отключённом JavaScript", async
   const page = await ctx.newPage();
   await page.goto("menu/");
   await expect(page.locator(".dish-list li")).toHaveCount(
-    menu.filter((x) => x.category !== "Бранчи").length,
+    menu.filter((x) => !["Бранчи", "Бизнес-ланч"].includes(x.category)).length,
   );
   const soups = page
     .locator("details")
@@ -148,7 +150,7 @@ test("Меню доступно при отключённом JavaScript", async
 test("Бранчи, цены и телефон для пожеланий", async ({ page }) => {
   await page.goto("brunch/");
   await expect(
-    page.getByText("Крок-мадам", { exact: true }).locator("..").locator(".."),
+    page.locator(".dish-list li").filter({ hasText: "Крок-мадам" }).locator(".dish-price"),
   ).toContainText("36");
   await expect(page.locator(".dish-list li")).toHaveCount(
     menu.filter((x) => x.category === "Бранчи").length,
@@ -163,8 +165,12 @@ test("Фотогалерея внутренней страницы, увелич
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("brunch/");
-  await page.getByRole("button", { name: "Следующий кадр" }).click();
-  await expect(page.locator(".stage-bar")).toContainText("Вечерний зал");
+  await expect(page.locator(".story-backdrop .photo-dots")).toHaveCount(0);
+  await page.mouse.move(310, 140);
+  await page.mouse.down();
+  await page.mouse.move(80, 140, { steps: 6 });
+  await page.mouse.up();
+  await expect(page.locator(".stage-photo")).toHaveAccessibleName(/Вечерний зал/);
   await page.locator(".stage-photo").click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Увеличить" }).click();
@@ -198,28 +204,11 @@ test("Листание пальцем в полноэкранной галере
   await page.locator("#interior .photo-card").first().tap();
   const dialog = page.getByRole("dialog");
   await expect(dialog.locator(".viewer-bottom")).toContainText(
-    "Зал в дневном свете",
+    "Основной зал с арочными окнами",
   );
-  const session = await ctx.newCDPSession(page);
-  const point = (x) => [{ x, y: 400 }];
-  await session.send("Input.dispatchTouchEvent", {
-    type: "touchStart",
-    touchPoints: point(300),
-  });
-  await session.send("Input.dispatchTouchEvent", {
-    type: "touchMove",
-    touchPoints: point(230),
-  });
-  await session.send("Input.dispatchTouchEvent", {
-    type: "touchMove",
-    touchPoints: point(100),
-  });
-  await session.send("Input.dispatchTouchEvent", {
-    type: "touchEnd",
-    touchPoints: [],
-  });
+  await swipe(page, 300, 400, -200, 0);
   await expect(dialog.locator(".viewer-bottom")).toContainText(
-    "Столы у банкетки",
+    "Столики у окна и зеркала",
   );
   await ctx.close();
 });

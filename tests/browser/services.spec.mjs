@@ -26,7 +26,8 @@ test("Тема сохраняется на странице услуги и пр
   await page.locator(".direction-cards").getByRole("link", { name: "Сертификат" }).click();
   await expect(page.getByRole("heading", { name: "Подарочный сертификат", exact: true })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.getByRole("link", { name: "English version" }).click();
+  await page.locator(".language-picker summary").click();
+  await page.locator('.language-picker a[lang="en"]').click();
   await expect(page).toHaveURL(/\/en\/gift\/$/);
   await expect(page.getByRole("button", { name: "Light theme" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Light theme" }).click();

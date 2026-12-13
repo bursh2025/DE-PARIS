@@ -23,14 +23,16 @@ export function telegramConfig() {
   return { token, chatId: String(chatId) };
 }
 
-const titles = { gift: "Сертификат", bankets: "Банкет", catering: "Кейтеринг" };
+const titles = { gift: "Сертификат", bankets: "Банкет", catering: "Кейтеринг", "rendez-vous": "Вечер для «да» · Ужин на двоих" };
 export function orderText(row) {
   const values = JSON.parse(row.details);
   const lines = [titles[row.section] + " · №" + row.id + " · " + row.lang.toUpperCase()];
   for (const field of visibleFields(row.section, values, false)) {
     const value = values[field.key];
     if (!value) continue;
-    const label = field.options?.find(([key]) => key === value)?.[1] || value;
+    const label = field.type === "multiple"
+      ? field.options.filter(([key]) => value.includes(key)).map(([, ru]) => ru).join(", ")
+      : field.options?.find(([key]) => key === value)?.[1] || value;
     lines.push(field.label + " — " + label.replace(/[\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069]/g, " "));
   }
   return lines.join("\n");

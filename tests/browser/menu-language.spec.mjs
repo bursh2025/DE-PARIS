@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { getMenu } from "../../lib/menu-language.js";
 
 test("English menu, search, categories, portions and photo captions", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-14T13:00:00+03:00"));
   await page.goto("en/menu/");
   await expect(page.locator(".dish-list li")).toHaveCount(getMenu("en").filter(d => d.category !== "Brunch").length);
   await expect(page.locator(".menu-edition")).toContainText("Prices in Belarusian rubles (BYN)");

@@ -1,0 +1,79 @@
+.rooms { scroll-margin-top: var(--bar-height); }
+.rooms h2 { margin-bottom: 24px; }
+.room-switch {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.room-switch button {
+  min-height: 46px;
+  padding: 8px 22px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font: 500 15px/1.2 var(--sans);
+}
+.room-switch button:hover { border-color: var(--gold); }
+.room-switch button[aria-pressed=true] {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  border-color: var(--accent-fill);
+}
+.room-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(325px, 1fr);
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.room-gallery { position: relative; min-width: 0; }
+.room-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16/9;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.room-track::-webkit-scrollbar { display: none; }
+.room-track .photo-card {
+  position: relative;
+  flex: 0 0 100%;
+  cursor: zoom-in;
+  overflow: hidden;
+  scroll-snap-stop: always;
+  outline-offset: -4px;
+}
+.room-terrace .room-track { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.room-info {
+  display: grid;
+  align-content: center;
+  gap: 26px;
+  padding: clamp(24px, 3vw, 58px);
+}
+.room-info dl { display: flex; margin: 0 0 20px; }
+.room-info dl div { flex: 1; }
+.room-info dl div + div { border-left: 1px solid var(--line); padding-left: 6%; }
+.room-info dt { color: var(--muted); font-size: 14px; }
+.room-info dd { margin: 5px 0 0; font: 500 clamp(22px, 1.85vw, 36px)/1.1 var(--serif); }
+.room-info p, .room-call { font-size: 16px; line-height: 1.5; }
+.room-call { display: block; margin-top: 12px; color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+.room-info .btn { justify-self: start; }
+@media (prefers-reduced-motion: no-preference) {
+  .room-track { scroll-behavior: smooth; }
+  .room-gallery { animation: room-in .32s ease-out; }
+  @keyframes room-in { from { opacity: .45; } }
+}
+@media (max-width: 850px) {
+  .rooms h2 { margin-bottom: 16px; }
+  .room-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+  .room-switch button { padding: 6px; font-size: 14px; min-height: 44px; }
+  .room-layout { grid-template-columns: minmax(0,1fr); }
+  .room-track { height: auto; aspect-ratio: 1.5; }
+  .room-info { padding: 18px 16px; gap: 16px; }
+  .room-info dl { margin-bottom: 12px; }
+  .room-info p, .room-call { font-size: 15px; }
+  .room-info .btn { justify-self: stretch; }
+}

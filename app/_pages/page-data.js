@@ -1,3 +1,4 @@
+import { translateCopy } from "../../lib/messages";
 import Home from "./Home";
 import HomePreview from "./HomePreview";
 import { homePreviews } from "../../lib/locale";
@@ -62,10 +63,10 @@ export const sections = [...Object.keys(pages).filter(section => section !== "ho
 
 export function metadataFor(section, lang) {
   if (previews.includes(section)) {
-    return { ...pageMeta(...pages.home[lang], "/", lang), robots: { index: false, follow: false } };
+    return { ...pageMeta(...translateCopy(lang, pages.home[lang === "ru" ? "ru" : "en"]), "/", lang), robots: { index: false, follow: false } };
   }
   const route = section === "home" ? "/" : "/" + section + "/";
-  return pageMeta(...pages[section][lang], route, lang);
+  return pageMeta(...translateCopy(lang, pages[section][lang === "ru" ? "ru" : "en"]), route, lang);
 }
 
 export function RestaurantPage({ section, lang }) {

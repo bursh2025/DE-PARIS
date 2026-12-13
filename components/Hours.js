@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "../lib/messages";
 
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
@@ -7,7 +8,7 @@ const minskDay = new Intl.DateTimeFormat("en-US", {
   timeZone: "Europe/Minsk", weekday: "short",
 });
 
-export default function Hours({ en }) {
+export default function Hours({ lang, en }) {
   const [day, setDay] = useState(null);
   useEffect(() => {
     const update = () => setDay(minskDay.format(new Date()));
@@ -20,14 +21,14 @@ export default function Hours({ en }) {
     <div className="cover-hours">
       <button type="button" popoverTarget="weekly-hours">
         <Icon name="clock" />
-        {day ? <>{en ? "Today" : "Сегодня"} {weekend ? "10" : "12"}:00–00:00</> : (en ? "Hours" : "Часы работы")}
+        {day ? <>{en ? tr(lang, "Today") : "Сегодня"} {weekend ? "10" : "12"}:00–00:00</> : (en ? tr(lang, "Hours") : "Часы работы")}
         <Icon name="chevron" />
       </button>
       <div id="weekly-hours" popover="auto">
-        <p>{en ? "Opening hours · Minsk" : "Часы работы · Минск"}</p>
+        <p>{en ? tr(lang, "Opening hours · Minsk") : "Часы работы · Минск"}</p>
         <dl>
-          <div><dt>{en ? "Mon–Fri" : "Пн–Пт"}</dt><dd>12:00–00:00</dd></div>
-          <div><dt>{en ? "Sat–Sun" : "Сб–Вс"}</dt><dd>10:00–00:00</dd></div>
+          <div><dt>{en ? tr(lang, "Mon–Fri") : "Пн–Пт"}</dt><dd>12:00–00:00</dd></div>
+          <div><dt>{en ? tr(lang, "Sat–Sun") : "Сб–Вс"}</dt><dd>10:00–00:00</dd></div>
         </dl>
       </div>
     </div>

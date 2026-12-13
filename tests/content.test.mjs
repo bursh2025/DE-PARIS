@@ -24,13 +24,13 @@ test("Основное меню, бранчи, источники и едини�
   }
 });
 
-test("Every dish has an English name and preserves the published menu data", () => {
+for (const lang of ["en", "fr", "zh"]) test("Menu translations preserve all dishes, prices and units: " + lang, () => {
   const ru = getMenu("ru");
-  const en = getMenu("en");
+  const localized = getMenu(lang);
   assert.equal(ru.length, menu.length);
-  assert.equal(en.length, menu.length);
+  assert.equal(localized.length, menu.length);
   for (const [i, source] of menu.entries()) {
-    const dish = en[i];
+    const dish = localized[i];
     assert.equal(ru[i].name, source.name);
     assert.equal(dish.nameKey, source.name);
     assert.equal(dish.categoryKey, source.category);
@@ -42,10 +42,10 @@ test("Every dish has an English name and preserves the published menu data", () 
     assert.ok(menuMatchesQuery(dish, source.name));
     assert.ok(menuMatchesQuery(ru[i], dish.name));
   }
-  assert.equal(new Set(en.map((item) => item.name)).size, en.length);
-  assert.equal(getRibbonDishes("en").length, 7);
-  assert.ok(getRibbonDishes("en").every((name) => en.some((dish) => dish.name === name)));
-  assert.ok(menuMatchesQuery(en.find((d) => d.name === "Crème brûlée"), "creme brulee"));
+  assert.equal(new Set(localized.map((item) => item.name)).size, localized.length);
+  assert.equal(getRibbonDishes(lang).length, 7);
+  assert.ok(getRibbonDishes(lang).every((name) => localized.some((dish) => dish.name === name)));
+  assert.ok(menuMatchesQuery(getMenu("en").find((d) => d.name === "Crème brûlée"), "creme brulee"));
   assert.ok(menuMatchesQuery(ru.find((d) => d.name.startsWith("Говяжьи щёки")), "щеки"));
   assert.equal(formatMenuPrice(42.5, "en"), "42.5");
   assert.equal(formatMenuPrice(42.5, "ru"), "42,5");

@@ -1,26 +1,24 @@
-"use client";
-
-import { useEffect } from "react";
 import "./focus-input.css";
 
-export default function FocusInput() {
-  useEffect(() => {
-    const root = document.documentElement;
-    function onPointerDown() {
-      if (root.dataset.focusInput !== "pointer") root.dataset.focusInput = "pointer";
-    }
-    function onKeyDown(event) {
-      // Escape dismisses a dialog. Preserve the way its trigger was focused.
-      if (event.key === "Tab") root.dataset.focusInput = "keyboard";
-    }
-    window.addEventListener("pointerdown", onPointerDown, { capture: true, passive: true });
-    window.addEventListener("keydown", onKeyDown, true);
-    return () => {
-      window.removeEventListener("pointerdown", onPointerDown, true);
-      window.removeEventListener("keydown", onKeyDown, true);
-      delete root.dataset.focusInput;
-    };
-  }, []);
+// Install before hydration so the first tap on a slow device is recorded.
+// WebKit doesn't focus a button clicked with the mouse. Give showModal()
+// an explicit return target before the button's own click handler runs.
+const focusScript = `
+(() => {
+  const root = document.documentElement;
+  addEventListener("pointerdown", () => {
+    root.dataset.focusInput = "pointer";
+  }, { capture: true, passive: true });
+  addEventListener("keydown", event => {
+    if (event.key === "Tab") root.dataset.focusInput = "keyboard";
+  }, true);
+  addEventListener("click", event => {
+    const trigger = event.target.closest?.('button[aria-haspopup="dialog"]');
+    if (trigger && trigger !== document.activeElement) trigger.focus({ preventScroll: true });
+  }, true);
+})();
+`;
 
-  return null;
+export default function FocusInput() {
+  return <script dangerouslySetInnerHTML={{ __html: focusScript }} />;
 }

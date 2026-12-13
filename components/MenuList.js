@@ -1,32 +1,45 @@
 "use client";
+import { tr, translateCopy } from "../lib/messages";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Icon from "./Icon";
 import { GalleryDialog } from "./Gallery";
-import { menuPdf, path, tel } from "../lib/site";
+import { path, tel } from "../lib/site";
 import { localPath } from "../lib/locale";
 import "./menu-list.css";
 import Ruble from "./Ruble";
 import { useLocale } from "./Locale";
-import { categoryName, formatMenuPrice, getMenu, menuCategoryOrder, menuMatchesQuery } from "../lib/menu-language";
+import { categoryName, formatMenuPrice, getMenu, isLunchTime, menuCategoryOrder, menuMatchesQuery } from "../lib/menu-language";
 const text = {
   ru: {
     brunch: "Меню бранча", menu: "Меню", search: "Поиск по меню", placeholder: "Поиск",
     filters: "Категории меню", all: "Все разделы", currency: "Цены в белорусских рублях",
     brunchCount: "Блюд бранча", count: "Найдено блюд", preview: "Посмотреть фото: ",
-    g: " г", delivery: "цена доставки", call: (dish) => "Уточнить по телефону цену блюда «" + dish + "»",
+    g: " г", per: "за ", delivery: "цена доставки", call: (dish) => "Уточнить по телефону цену блюда «" + dish + "»",
     ask: "Уточнить цену", number: (n) => n + " поз.", none: "Блюдо не найдено", reset: "Показать всё меню",
   },
   en: {
     brunch: "Brunch menu", menu: "Menu", search: "Search the menu", placeholder: "Search",
     filters: "Menu categories", all: "All categories", currency: "Prices in Belarusian rubles (BYN)",
     brunchCount: "Brunch dishes", count: "Dishes found", preview: "View photo of ",
-    g: " g", delivery: "delivery price", call: (dish) => "Call to ask the price of " + dish,
+    g: " g", per: "per ", delivery: "delivery price", call: (dish) => "Call to ask the price of " + dish,
     ask: "Call for price", number: (n) => n + (n === 1 ? " dish" : " dishes"),
     none: "No dishes found", reset: "Show the full menu",
   },
 };
 
+function menuText(lang) {
+  if (text[lang]) return text[lang];
+  return {
+    ...translateCopy(lang, text.en),
+    call: dish => tr(lang, "Call to ask the price of ") + dish,
+    number: n => n + tr(lang, n === 1 ? " dish" : " dishes"),
+  };
+}
+
 function DishPrice({ dish, t, lang }) {
+  if (dish.askWaiter) {
+    return <span className="dish-inquiry">{dish.priceContext}</span>;
+  }
   if (dish.price == null) {
     return <a className="dish-price ask" href={tel} data-action="phone_click"
       aria-label={t.call(dish.name)}>{t.ask}</a>;
@@ -36,12 +49,12 @@ function DishPrice({ dish, t, lang }) {
 
 function portion(dish, t) {
   return [
-    dish.grams ? dish.grams + t.g : dish.portion,
+    dish.grams ? (dish.byWeight ? t.per : "") + dish.grams + t.g : dish.portion,
     dish.deliveryPrice && t.delivery,
   ].filter(Boolean).join(" · ");
 }
 
-function DishList({ dishes, lang, onPreview }) {
+function DishList({ dishes, lang, onPreview, priority = false }) {
   const tap = useRef(null);
   const pending = useRef(null);
   useEffect(() => () => clearTimeout(pending.current), []);
@@ -64,11 +77,11 @@ function DishList({ dishes, lang, onPreview }) {
     }
   }
   if (!dishes.length) return null;
-  const t = text[lang];
+  const t = menuText(lang);
   const illustrated = Boolean(dishes[0].photo);
   return (
     <ul className={illustrated ? "dish-list dish-grid" : "dish-list dish-rows"}>
-      {dishes.map(dish => (
+      {dishes.map((dish, index) => (
         <li key={dish.name}>
           {illustrated && (
             <button type="button" className="dish-preview" aria-label={t.preview + dish.name}
@@ -77,14 +90,16 @@ function DishList({ dishes, lang, onPreview }) {
                 clearTimeout(pending.current);
                 onPreview(dish);
               }}>
-              <img src={path("/images/" + dish.photo + "-sm.webp")} alt="" loading="lazy" decoding="async" />
+              <img src={path("/images/" + dish.photo + "-sm.webp")} alt=""
+                loading={priority && index < 2 ? "eager" : "lazy"}
+                fetchPriority={priority && index < 2 ? "high" : "auto"} decoding="async" />
             </button>
           )}
           <div className="dish-name">
             <span>{dish.name}</span>
             {dish.detail && <small>{dish.detail}</small>}
           </div>
-          <small className="dish-portion">{portion(dish, t)}</small>
+          {!dish.askWaiter && <small className="dish-portion">{portion(dish, t)}</small>}
           <DishPrice dish={dish} t={t} lang={lang} />
         </li>
       ))}
@@ -94,21 +109,42 @@ function DishList({ dishes, lang, onPreview }) {
 
 export default function MenuList({ brunchOnly = false }) {
   const lang = useLocale();
-  const t = text[lang];
+  const t = menuText(lang);
   const search = useRef(null);
   const [expanded, setExpanded] = useState(null);
+  const [lunch, setLunch] = useState(false);
   const [chosen, setChosen] = useState(null),
     [query, setQuery] = useState("");
   useEffect(() => {
     const dish = new URLSearchParams(location.search).get("dish");
     if (dish) setQuery(dish);
   }, []);
+  useEffect(() => {
+    if (brunchOnly) return;
+    let timer;
+    function updateLunch() {
+      clearTimeout(timer);
+      const available = isLunchTime();
+      setLunch(available);
+      if (!available) setChosen(current => current === "Бизнес-ланч" ? null : current);
+      timer = setTimeout(updateLunch, 60000 - Date.now() % 60000);
+    }
+    updateLunch();
+    document.addEventListener("visibilitychange", updateLunch);
+    window.addEventListener("pageshow", updateLunch);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", updateLunch);
+      window.removeEventListener("pageshow", updateLunch);
+    };
+  }, [brunchOnly]);
   const { pool, groups } = useMemo(() => {
-    const pool = getMenu(lang).filter(d => (d.categoryKey === "Бранчи") === brunchOnly);
+    const pool = getMenu(lang).filter(d => (d.categoryKey === "Бранчи") === brunchOnly &&
+      (d.categoryKey !== "Бизнес-ланч" || lunch));
     const rank = c => menuCategoryOrder.includes(c) ? menuCategoryOrder.indexOf(c) : menuCategoryOrder.length;
     const groups = [...new Set(pool.map(d => d.categoryKey))].sort((a,b) => rank(a) - rank(b));
     return { pool, groups };
-  }, [lang, brunchOnly]);
+  }, [lang, brunchOnly, lunch]);
   const items = useMemo(() => pool.filter(
     (d) => (chosen === null || chosen === d.categoryKey) && menuMatchesQuery(d, query),
   ), [pool, chosen, query]);
@@ -136,7 +172,7 @@ export default function MenuList({ brunchOnly = false }) {
           <div className="carte-title">
             <h1>{t.menu}</h1>
             <a href={localPath("/brunch/", lang)}>
-              {lang === "en" ? "Brunch" : "Бранчи"} <Icon name="arrow" />
+              {lang !== "ru" ? tr(lang, "Brunch") : "Бранчи"} <Icon name="arrow" />
             </a>
           </div>
           <div className="carte-toolbar" ref={toolbar}>
@@ -153,7 +189,7 @@ export default function MenuList({ brunchOnly = false }) {
               <select aria-label={t.filters} value={chosen ?? ""}
                 onChange={event => selectCategory(event.target.value)}>
                 <option value="">{t.all}</option>
-                {categories.map(({ key, label }) => <option key={key} value={key}>{label}</option>)}
+                {categories.map(({ key, label }) => <option key={key} value={key}>{lang === "ru" ? key : label}</option>)}
               </select>
               <Icon name="chevron" />
             </label>
@@ -174,7 +210,7 @@ export default function MenuList({ brunchOnly = false }) {
         </span>
       </div>
       {expanded && (
-        <GalleryDialog items={pictures} initial={pictures.findIndex(p => p.dish === expanded)}
+        <GalleryDialog items={expanded.pictures} initial={expanded.index}
           onClose={() => setExpanded(null)}
           renderDish={dish => (
             <span className="dish-facts">
@@ -187,13 +223,8 @@ export default function MenuList({ brunchOnly = false }) {
         if (!dishes.length) return null;
         const list = (
           <>
-            {c === "Бизнес-ланч" && (
-              <p className="source-note">
-                {lang === "en" ? "The lunch menu changes. " : "Состав бизнес-ланча меняется. "}
-                <a href={tel}>{lang === "en" ? "Call for today’s dishes and prices" : "Уточнить блюда и цены на сегодня"}</a>
-              </p>
-            )}
-            <DishList dishes={dishes.filter(d => d.photo)} lang={lang} onPreview={setExpanded} />
+            <DishList dishes={dishes.filter(d => d.photo)} lang={lang} priority={!brunchOnly && c === groups[0]}
+              onPreview={dish => setExpanded({ pictures, index: pictures.findIndex(p => p.dish === dish) })} />
             <DishList dishes={dishes.filter(d => !d.photo)} lang={lang} />
           </>
         );
@@ -219,7 +250,7 @@ export default function MenuList({ brunchOnly = false }) {
       {!items.length && (
         <div className="no-results" role="status">
           <h3>{t.none}</h3>
-          <p>{lang === "en" ? "Try a shorter name or choose another category." : "Попробуйте часть названия или выберите другую категорию."}</p>
+          <p>{lang !== "ru" ? tr(lang, "Try a shorter name or choose another category.") : "Попробуйте часть названия или выберите другую категорию."}</p>
           <button
             className="btn btn-line"
             onClick={() => {
@@ -232,13 +263,6 @@ export default function MenuList({ brunchOnly = false }) {
           </button>
         </div>
       )}
-      <p className="source-note">
-        {brunchOnly
-          ? <a href="https://t.me/CafeDeParis_by/891">{lang === "en" ? "Restaurant brunch menu" : "Меню бранчей от ресторана"}</a>
-          : <a href={menuPdf}>{lang === "en" ? "Restaurant menu (PDF)" : "Меню ресторана (PDF)"}</a>}
-        {lang === "en" ? " · Some dish photos are illustrations. " : " · Часть фотографий блюд — иллюстрации. "}
-        <a href={tel}>{lang === "en" ? "Call to confirm prices and availability" : "Уточнить цены и наличие по телефону"}</a>
-      </p>
     </section>
   );
 }

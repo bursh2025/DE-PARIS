@@ -1,6 +1,34 @@
+import { swipe as dragImage } from "./swipe.mjs";
 import { expect, test } from "@playwright/test";
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+test("Ланч доступен только в будни с 12 до 16 по Минску", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-14T11:58:00+03:00") });
+  await page.clock.pauseAt(new Date("2026-12-14T11:59:30+03:00"));
+  await page.goto("menu/");
+  const picker = page.locator(".carte-select select");
+  const lunch = picker.locator('option[value="Бизнес-ланч"]');
+  await expect(lunch).toHaveCount(0);
+  await expect(page.locator(".dish-list li")).toHaveCount(76);
+  await expect(page.locator(".dish-inquiry")).toHaveText("Спросите у официанта");
+  await expect(page.locator(".dish-portion", { hasText: "за 100 г" })).toHaveCount(3);
+  await page.clock.fastForward(30000);
+  await expect(lunch).toHaveCount(1);
+  await picker.selectOption("Бизнес-ланч");
+  await expect(page.locator(".dish-list li")).toHaveCount(13);
+  await page.locator(".dish-preview").first().click();
+  await page.clock.fastForward("04:00:00");
+  await expect(lunch).toHaveCount(0);
+  await expect(picker).toHaveValue("");
+  await expect(page.getByRole("dialog")).toContainText("Орзо");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".dish-list li")).toHaveCount(76);
+  await page.clock.setSystemTime(new Date("2026-12-19T13:00:00+03:00"));
+  await page.reload();
+  await page.clock.fastForward(60000);
+  await expect(lunch).toHaveCount(0);
+});
 
 test("Блюда без снимка идут отдельным списком, все разделы доступны без прокрутки вбок", async ({ page }) => {
   await page.goto("menu/");
@@ -42,16 +70,9 @@ test("Фото блюда листается и закрывается жест�
   expect(box.height / 844).toBeGreaterThanOrEqual(.6);
   expect(box.height / 844).toBeLessThanOrEqual(.8);
   expect(box.y + box.height).toBeCloseTo(844, 0);
-  const session = await page.context().newCDPSession(page);
   async function swipe(dx, dy) {
     const { x, y, width, height } = await sheet.locator(".viewer-image").boundingBox();
-    for (const fraction of [0, .5, 1]) {
-      await session.send("Input.dispatchTouchEvent", {
-        type: fraction ? "touchMove" : "touchStart",
-        touchPoints: [{ x: x + width / 2 + dx * fraction, y: y + height / 2 + dy * fraction }],
-      });
-    }
-    await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await dragImage(page, x + width / 2, y + height / 2, dx, dy);
   }
   await expect(sheet).toContainText("Брускетта");
   await expect(sheet.locator(".dish-facts")).toContainText("385 г");

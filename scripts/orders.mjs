@@ -81,10 +81,10 @@ export async function receiveOrder(req, res) {
     return respond(400);
   }
   const { section, values, token, lang } = body || {};
-  if (!["gift","bankets","catering"].includes(section) || !["ru","en"].includes(lang) ||
+  if (!["gift","bankets","catering","rendez-vous"].includes(section) || !["ru","en","zh","fr"].includes(lang) ||
       !values || typeof values !== "object" || Array.isArray(values) ||
       typeof token !== "string" || !/^[0-9a-f-]{36}$/i.test(token)) return respond(400);
-  const { data, errors } = validateOrder(section, values, lang === "en");
+  const { data, errors } = validateOrder(section, values, lang !== "ru");
   if (Object.keys(errors).length) return respond(422, { errors });
   try {
     const db = openDatabase();

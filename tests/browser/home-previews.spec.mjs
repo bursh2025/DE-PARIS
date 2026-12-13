@@ -21,11 +21,12 @@ for (const variant of ["home-a", "home-b"]) {
       const dialog = page.getByRole("dialog");
       await expect(dialog).toBeVisible();
       await dialog.getByText("Далее").click();
-      await expect(dialog.locator(".viewer-bottom")).toContainText("02 /");
+      await expect(dialog.locator(".photo-dots i").nth(1)).toHaveAttribute("aria-current", "true");
       await page.keyboard.press("Escape");
       await expect(dialog).toBeHidden();
     }
-    await page.getByRole("link", { name: "English version" }).click();
+    await page.locator(".language-picker summary").click();
+    await page.locator('.language-picker a[lang="en"]').click();
     await expect(page).toHaveURL(new RegExp("/en/" + variant + "/#interior$"));
     await expect(page.locator(".edition")).not.toContainText(/[а-яё]/i);
     for (const width of [320, 390, 768, 1440]) {

@@ -45,7 +45,6 @@ main > #carte:first-child {
   border-top: 0;
   border-bottom: 1px solid var(--line);
 }
-#carte .menu-group > .source-note, #carte .menu-fold > .source-note { margin: 0 0 16px; }
 #carte .dish-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px clamp(12px, 1.65vw, 28px);
@@ -104,6 +103,7 @@ main > #carte:first-child {
   padding-block: 16px;
 }
 .dish-rows .dish-price, .dish-rows .dish-portion { text-align: right; }
+.dish-inquiry { grid-column: 2/-1; text-align: right; color: var(--muted); font-size: 14px; }
 .dish-rows li:last-child { border-bottom: none; }
 .dish-viewer .dish-facts {
   display: flex;
@@ -172,6 +172,7 @@ main > #carte:first-child {
   #carte .dish-rows li { grid-template-columns: minmax(0,1fr) auto; gap: 3px 14px; padding-block: 13px; }
   .dish-rows .dish-portion { text-align: left; }
   .dish-rows .dish-price { grid-area: 1/2/3/3; }
+  .dish-rows .dish-inquiry { grid-column: 1/-1; text-align: left; }
   .dish-rows .dish-portion:empty, .dish-grid li:has(.ask) .dish-portion:empty { display: none; }
   #carte .dish-price { font-size: 16px; }
   .dish-portion, #carte .dish-name small { font-size: 13px; }
@@ -219,7 +220,6 @@ main > #carte:first-child {
     overscroll-behavior: contain;
   }
   .dish-viewer .viewer-bottom > span { font: 500 19px/1.28 var(--sans); }
-  .dish-viewer .viewer-bottom small { display: inline-block; margin: 0 0 0 6px; }
   .dish-viewer .viewer-bottom button { flex: 1; }
   .dish-viewer button { min-height: 44px; border-radius: 10px; }
   @media (prefers-reduced-motion: no-preference) {

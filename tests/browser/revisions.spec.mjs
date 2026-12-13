@@ -14,6 +14,7 @@ test("Фотосетки команды и гостей идут подряд и
 });
 
 test("Фотография блюда из Яндекс Карт доступна из бизнес-ланча", async ({page}) => {
+  await page.clock.setFixedTime(new Date("2026-12-14T13:00:00+03:00"));
   await page.goto("menu/");
   await page.getByRole("button",{name:"Бизнес-ланч",exact:true}).click();
   await page.locator(".dish-preview").first().click();

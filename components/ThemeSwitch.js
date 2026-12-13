@@ -1,9 +1,10 @@
 "use client";
+import { tr } from "../lib/messages";
 import { useEffect, useState } from "react";
 
 const storageKey = "cafe-de-paris-theme";
 
-export default function ThemeSwitch({ en }) {
+export default function ThemeSwitch({ lang, en }) {
   const [light, setLight] = useState(false);
   useEffect(() => {
     const sync = () => setLight(document.documentElement.dataset.theme === "light");
@@ -22,7 +23,7 @@ export default function ThemeSwitch({ en }) {
     setLight(!light);
     try { localStorage.setItem(storageKey, theme); } catch {}
   }
-  const label = en ? "Light theme" : "Светлая тема";
+  const label = en ? tr(lang, "Light theme") : "Светлая тема";
   return (
     <button className="theme-switch" type="button" aria-pressed={light} aria-label={label}
       title={label} onClick={toggle}>
