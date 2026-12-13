@@ -1,0 +1,55 @@
+name: Publish cafe-de-paris-minsk
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cafe-minsk
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'bursh2025/DE-PARIS' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /cafe-de-paris-minsk
+          SITE_URL: https://bursh2025.github.io
+          INDEX_SITE: '0'
+      - name: Check static export
+        run: |
+          test -f out/.nojekyll
+          test -s out/bankets/index.html
+          test -s out/sauce-slow.mp4
+          grep -q '/cafe-de-paris-minsk/_next/' out/index.html
+      - uses: actions/checkout@v4
+        with:
+          repository: bursh2025/cafe-de-paris-minsk
+          ref: main
+          path: published
+          ssh-key: ${{ secrets.CAFE_PAGES_DEPLOY_KEY }}
+      - name: Update the static Pages repository
+        run: |
+          rsync -a --delete --exclude='/.git' --exclude='/.github' --exclude='/CNAME' out/ published/
+          cd published
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish DE-PARIS ${GITHUB_SHA}"
+            git push origin HEAD:main
+          fi
