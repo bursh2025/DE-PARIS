@@ -48,6 +48,7 @@ export default function RestaurantLayout({ children, lang, notFound = false }) {
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>
+        {!en && <link rel="stylesheet" href={path("/journal.css")} />}
         <FocusInput />
         <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('cafe-de-paris-theme')==='light')document.documentElement.dataset.theme='light'}catch{}" }} />
         {!notFound && <script dangerouslySetInnerHTML={{ __html: preferredLocaleScript }} />}

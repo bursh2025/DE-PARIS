@@ -13,6 +13,7 @@ import { selectionFor, VisitInfo } from "../../components/Sections";
 import { shots } from "../../lib/site";
 import { localPath } from "../../lib/locale";
 import menu from "../../data/menu.json";
+import { HomeJournal } from "../../components/Journal";
 
 export default function Home({ lang = "ru" }) {
   const en = lang !== "ru";
@@ -78,6 +79,7 @@ export default function Home({ lang = "ru" }) {
       <Rooms />
       <Team lang={lang} />
       <Guests lang={lang} />
+      {!en && <HomeJournal />}
       <VisitInfo lang={lang} />
     </>
   );

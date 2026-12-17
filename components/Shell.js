@@ -140,6 +140,7 @@ export function Header() {
           </a>
         ))}
         <a href={home + "#interior"}>{en ? tr(lang, "Gallery") : "Галерея"}</a>
+        {!en && <a href={path("/journal/")}>Журнал</a>}
         <a href={bookingUrl(lang)} data-action="booking_click">{en ? tr(lang, "Book a table") : "Забронировать стол"}</a>
         <a href={tel}>{phone}</a>
         <div className="menu-socials">
@@ -171,6 +172,7 @@ export function Footer() {
               {label}
             </a>
           ))}
+          {!en && <a href={path("/journal/")}>Журнал</a>}
         </nav>
         {!preview && <div className="foot-book">
           <a className="btn btn-cream" href={bookingUrl(lang)} data-action="booking_click">
